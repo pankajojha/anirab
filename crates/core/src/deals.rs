@@ -94,7 +94,7 @@ pub fn detect_deal(r: &PriceRecord, history: &[f64], threshold_pct: f64) -> Deal
         return promotion;
     }
     let m = median(history);
-    if !(m > 0.0) {
+    if m.is_nan() || m <= 0.0 {
         return promotion;
     }
     let with_median = DealResult {

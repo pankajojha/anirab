@@ -2,7 +2,8 @@
 //!
 //! Usage (from the workspace root):
 //!   cargo run --release -p site --features ssr --bin prerender -- \
-//!       [--out crates/site/dist] [--assets crates/site/assets] [--client <dx public dir>]
+//!       [--out crates/site/dist] [--assets crates/site/assets] [--client <dx public dir>] \
+//!       [--litert crates/site/litert-build]
 //!
 //! Steps:
 //! 1. Recreate the output directory (its name must be `dist`).
@@ -11,6 +12,10 @@
 //!    its generated `index.html`, which has an inline loader script, and
 //!    `.br` files), and write `assets/boot.js` pointing at its hashed files.
 //! 4. Write one HTML file per route.
+//!
+//! `--litert` (optional LiteRT ranker, task 8.13) copies the output of
+//! `npm run litert` to `dist/assets/litert/`. Without it no LiteRT files
+//! are written.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -23,11 +28,12 @@ struct Args {
     out: PathBuf,
     assets: PathBuf,
     client: Option<PathBuf>,
+    litert: Option<PathBuf>,
 }
 
 fn parse_args() -> Result<Args, String> {
     let crate_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
-    let mut args = Args { out: crate_dir.join("dist"), assets: crate_dir.join("assets"), client: None };
+    let mut args = Args { out: crate_dir.join("dist"), assets: crate_dir.join("assets"), client: None, litert: None };
     let mut it = std::env::args().skip(1);
     while let Some(flag) = it.next() {
         let mut value = || it.next().map(PathBuf::from).ok_or_else(|| format!("{flag} needs a value"));
@@ -35,6 +41,7 @@ fn parse_args() -> Result<Args, String> {
             "--out" => args.out = value()?,
             "--assets" => args.assets = value()?,
             "--client" => args.client = Some(value()?),
+            "--litert" => args.litert = Some(value()?),
             other => return Err(format!("unknown argument `{other}`")),
         }
     }
@@ -99,6 +106,13 @@ fn run() -> Result<(), String> {
     let n = copy_dir(&args.assets, &args.out.join("assets"), &skip_meta)
         .map_err(|e| format!("copy assets: {e}"))?;
     println!("copied {n} asset files");
+
+    if let Some(litert) = &args.litert {
+        // Optional LiteRT.js ranker assets (task 8.13), from `npm run litert`.
+        let n = copy_dir(litert, &args.out.join("assets/litert"), &skip_meta)
+            .map_err(|e| format!("copy LiteRT assets {}: {e}", litert.display()))?;
+        println!("copied {n} LiteRT files from {}", litert.display());
+    }
 
     let mut client_paths = None;
     if let Some(client) = &args.client {

@@ -16,6 +16,7 @@ fn main() {
     let catalog_dir = manifest_dir.join("../../data/catalog");
 
     println!("cargo:rerun-if-changed=build.rs");
+    check_renderer_bundle(&manifest_dir);
     for name in CATALOG_FILES {
         println!("cargo:rerun-if-changed={}", catalog_dir.join(name).display());
     }
@@ -30,6 +31,26 @@ fn main() {
     if let Err(errors) = validate_catalog(&raw) {
         let lines: Vec<String> = errors.iter().map(ToString::to_string).collect();
         fail(&lines);
+    }
+}
+
+/// The A2UI renderer bundle embedded as `ui://train-atlas/renderer`
+/// (`src/resources.rs`, Req 14.10) must exist and be the renderer.
+fn check_renderer_bundle(manifest_dir: &std::path::Path) {
+    let bundle = manifest_dir.join("../../a2ui-renderer/dist/index.html");
+    println!("cargo:rerun-if-changed={}", bundle.display());
+    let html = std::fs::read_to_string(&bundle).unwrap_or_else(|e| {
+        panic!(
+            "A2UI renderer bundle missing at {} ({e}).\n  \
+             Build it first: `cd a2ui-renderer && npm install && npm run build` (or `make build-renderer`).",
+            bundle.display()
+        )
+    });
+    if !html.contains("<a2ui-surface") {
+        panic!(
+            "A2UI renderer bundle at {} has no `<a2ui-surface>` element; rebuild it with `npm run build` in a2ui-renderer/.",
+            bundle.display()
+        );
     }
 }
 

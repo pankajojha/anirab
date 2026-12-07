@@ -87,6 +87,7 @@ async function geometry(optsJson) {
   const opts = JSON.parse(optsJson);
   const { url, width, height, mode } = opts;
   const points = Array.isArray(opts.points) ? opts.points : [];
+  const validPoints = points.filter((p) => Array.isArray(p));
   const topology = await loadTopology(url);
   const all = feature(topology, topology.objects.countries).features;
   const land = all.filter((f) => String(f.id ?? "") !== ANTARCTICA);
@@ -100,7 +101,7 @@ async function geometry(optsJson) {
         [pad, pad],
         [width - pad, height - pad],
       ],
-      countryFitTarget(focus, points, 8),
+      countryFitTarget(focus, validPoints, 8),
     );
     projection.clipExtent([
       [0, 0],
@@ -125,6 +126,7 @@ async function geometry(optsJson) {
     });
   }
   const projected = points.map((p) => {
+    if (!Array.isArray(p)) return null;
     const xy = projection(p);
     return xy && Number.isFinite(xy[0]) && Number.isFinite(xy[1]) ? xy : null;
   });
@@ -168,4 +170,87 @@ function resetZoom(svg) {
   if (behavior) select(svg).call(behavior.transform, zoomIdentity);
 }
 
-globalThis.TrainAtlasMap = Object.freeze({ geometry, attachZoom, zoomBy, resetZoom });
+/** SVG user units per CSS pixel, so tooltips keep a readable size. */
+function unitScale(svg, width) {
+  const rendered = svg.getBoundingClientRect().width;
+  return rendered > 0 ? width / rendered : 1;
+}
+
+/**
+ * Projects routes for the RouteMap island over a world-atlas base map.
+ *
+ * @param {string} optsJson JSON `{ url, width, height, minSpan,
+ *   routes: [GeoJSON FeatureCollection from atlas_core::geo::route_to_geojson] }`
+ * @returns {Promise<string>} JSON `{ countries: [{ id, d, area, cx, cy }],
+ *   routes: [{ line: string | null, stations: [[x, y] | null] }] }`, one
+ *   `routes` entry per input collection; `stations` follow the collection's
+ *   Point features in order. The view fits every station of every route,
+ *   including stations outside the page's country (Req 7.5).
+ */
+async function routeGeometry(optsJson) {
+  const opts = JSON.parse(optsJson);
+  const { url, width, height } = opts;
+  const collections = Array.isArray(opts.routes) ? opts.routes : [];
+  const minSpan = Number.isFinite(opts.minSpan) ? opts.minSpan : 3;
+  const topology = await loadTopology(url);
+  const land = feature(topology, topology.objects.countries).features.filter(
+    (f) => String(f.id ?? "") !== ANTARCTICA,
+  );
+
+  const coords = [];
+  for (const fc of collections) {
+    for (const f of fc.features ?? []) {
+      if (f.geometry?.type === "Point") coords.push(f.geometry.coordinates);
+    }
+  }
+  const projection = geoNaturalEarth1();
+  const pad = Math.round(Math.min(width, height) * 0.1);
+  projection.fitExtent(
+    [
+      [pad, pad],
+      [width - pad, height - pad],
+    ],
+    countryFitTarget(null, coords, minSpan),
+  );
+  projection.clipExtent([
+    [0, 0],
+    [width, height],
+  ]);
+  const path = geoPath(projection).digits(1);
+
+  const countries = [];
+  for (const f of land) {
+    const d = path(f);
+    if (!d) continue;
+    const [cx, cy] = path.centroid(largestPart(f));
+    countries.push({
+      id: String(f.id ?? ""),
+      d,
+      area: path.area(f),
+      cx: Number.isFinite(cx) ? cx : null,
+      cy: Number.isFinite(cy) ? cy : null,
+    });
+  }
+  const routes = collections.map((fc) => {
+    const features = fc.features ?? [];
+    const lineFeature = features.find((f) => f.geometry?.type === "LineString");
+    // Straight segments between stations, not great-circle arcs.
+    const line = lineFeature
+      ? lineFeature.geometry.coordinates
+          .map((p) => projection(p))
+          .filter((xy) => xy && Number.isFinite(xy[0]) && Number.isFinite(xy[1]))
+          .map((xy, i) => `${i === 0 ? "M" : "L"}${xy[0].toFixed(1)},${xy[1].toFixed(1)}`)
+          .join("")
+      : "";
+    const stations = features
+      .filter((f) => f.geometry?.type === "Point")
+      .map((f) => {
+        const xy = projection(f.geometry.coordinates);
+        return xy && Number.isFinite(xy[0]) && Number.isFinite(xy[1]) ? xy : null;
+      });
+    return { line: line || null, stations };
+  });
+  return JSON.stringify({ countries, routes });
+}
+
+globalThis.TrainAtlasMap = Object.freeze({ geometry, routeGeometry, attachZoom, zoomBy, resetZoom, unitScale });

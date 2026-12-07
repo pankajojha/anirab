@@ -22,6 +22,7 @@ path = "src/main.rs"
 atlas-core.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+chrono.workspace = true
 tokio = { workspace = true, features = ["net", "signal"] }
 anyhow.workspace = true
 async-trait.workspace = true
@@ -37,6 +38,9 @@ arc-swap = "1"
 [dev-dependencies]
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"
+# rmcp's own client for tests/client.rs: Streamable HTTP over a Unix socket
+# (hyper, already in the tree) against the real `router()`.
+rmcp = { version = "3.12", default-features = false, features = ["client", "transport-streamable-http-client-unix-socket"] }
 
 [build-dependencies]
 atlas-core.workspace = true

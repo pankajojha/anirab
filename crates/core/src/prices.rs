@@ -143,7 +143,7 @@ pub fn lowest_price_for_train(t: &Train, ds: &PriceDataset) -> Option<Money> {
         .records
         .iter()
         .filter(|p| {
-            t.route_ids.iter().any(|r| *r == p.record.route_id)
+            t.route_ids.contains(&p.record.route_id)
                 && t.service_classes.iter().any(|c| c.id == p.record.service_class_id)
         })
         .collect();

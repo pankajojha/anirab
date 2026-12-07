@@ -5,6 +5,7 @@
   "scripts": {
     "test": "playwright test",
     "lighthouse": "lhci autorun",
+    "lhci": "lhci autorun --config=./lighthouserc.cjs",
     "smoke": "bash ./smoke.sh"
   },
   "devDependencies": {

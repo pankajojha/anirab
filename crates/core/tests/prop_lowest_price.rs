@@ -53,7 +53,7 @@ fn check_train(t: &Train, ds: &PriceDataset) -> Result<(), TestCaseError> {
 
     // Equals the min of one such record (no conversion, no arithmetic).
     prop_assert!(
-        in_currency.iter().any(|m| *m == money.amount),
+        in_currency.contains(&money.amount),
         "train {}: {} is not any record's min {:?}", t.id, money.amount, in_currency
     );
     // And is <= every such record's min.

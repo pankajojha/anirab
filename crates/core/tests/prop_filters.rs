@@ -47,7 +47,7 @@ fn reference_availability(t: &Train, ds: Option<&PriceDataset>) -> BTreeSet<Avai
 fn satisfies(t: &Train, ds: Option<&PriceDataset>, f: &FilterState) -> bool {
     let country = f.country.is_empty() || t.served_countries.iter().any(|c| f.country.contains(c));
     let ty = f.r#type.is_empty() || f.r#type.contains(&t.r#type);
-    let speed = f.min_speed_kmh.map_or(true, |min| matches!(t.top_speed_kmh, Some(s) if s >= min));
+    let speed = f.min_speed_kmh.is_none_or(|min| matches!(t.top_speed_kmh, Some(s) if s >= min));
     let avail = f.availability.is_empty() || {
         let set = reference_availability(t, ds);
         f.availability.iter().any(|a| set.contains(a))

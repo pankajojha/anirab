@@ -4,10 +4,8 @@
 
 use dioxus::prelude::*;
 
-use crate::catalog_data::catalog;
-use crate::components::{Card, CardContent, CardHeader, CardTitle};
-use crate::layout::{Layout, ResponsiveGrid, Section};
-use crate::routes::{country_path, SiteRoute};
+use crate::layout::{Layout, Section};
+use crate::routes::SiteRoute;
 
 /// Root component rendered for every static route.
 #[component]
@@ -27,62 +25,23 @@ pub fn Page(route: SiteRoute) -> Element {
     }
 }
 
-#[component]
-fn HomePage() -> Element {
-    let index = atlas_core::catalog::build_country_index(catalog());
-    rsx! {
-        h1 { class: "mb-4 text-2xl font-bold md:text-3xl", "Passenger trains of the world" }
-        h2 { class: "mb-3 text-xl font-semibold", "Countries" }
-        ResponsiveGrid {
-            for entry in index {
-                Card { key: "{entry.code.as_str()}",
-                    CardHeader {
-                        CardTitle {
-                            a { href: country_path(entry.code.as_str()), class: "hover:underline", "{entry.name}" }
-                        }
-                    }
-                    CardContent { class: "text-sm text-muted-foreground",
-                        "{entry.train_count} trains, {entry.project_count} in development"
-                    }
-                }
-            }
-        }
-    }
-}
+pub mod home;
+pub use home::HomePage;
 
-#[component]
-fn TrainsPage() -> Element {
-    rsx! { h1 { class: "text-2xl font-bold md:text-3xl", "All trains" } }
-}
+pub mod trains;
+pub use trains::TrainsPage;
 
-#[component]
-fn CountryPage(code: String) -> Element {
-    let name = catalog().country(&code).map(|c| c.name.clone()).unwrap_or_else(|| code.clone());
-    rsx! { h1 { class: "text-2xl font-bold md:text-3xl", "Trains in {name}" } }
-}
+pub mod country;
+pub use country::CountryPage;
 
-#[component]
-fn TrainPage(slug: String) -> Element {
-    let name = catalog().train_by_slug(&slug).map(|t| t.name.clone()).unwrap_or_else(|| slug.clone());
-    rsx! { h1 { class: "text-2xl font-bold md:text-3xl", "{name}" } }
-}
+pub mod train;
+pub use train::TrainPage;
 
-#[component]
-fn InDevelopmentPage() -> Element {
-    rsx! { h1 { class: "text-2xl font-bold md:text-3xl", "Trains in development" } }
-}
+pub mod in_development;
+pub use in_development::InDevelopmentPage;
 
-#[component]
-fn DealsPage() -> Element {
-    rsx! { h1 { class: "text-2xl font-bold md:text-3xl", "Train deals" } }
-}
+pub mod deals;
+pub use deals::DealsPage;
 
-#[component]
-fn NotFoundPage() -> Element {
-    rsx! {
-        h1 { class: "text-2xl font-bold md:text-3xl", "Page not found" }
-        p { class: "mt-2",
-            a { href: "/", class: "underline", "Go to the home page" }
-        }
-    }
-}
+pub mod not_found;
+pub use not_found::NotFoundPage;

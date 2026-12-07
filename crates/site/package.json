@@ -6,9 +6,11 @@
   "scripts": {
     "css": "tailwindcss -i ./tailwind.css -o ./assets/tailwind.css --minify",
     "map": "esbuild ./js/map.src.js --bundle --format=esm --minify --target=es2020 --outfile=./assets/js/map.js",
-    "vendor": "node ./scripts/vendor-assets.mjs"
+    "vendor": "node ./scripts/vendor-assets.mjs",
+    "litert": "node ./scripts/build-litert.mjs"
   },
   "devDependencies": {
+    "@litertjs/core": "2.6.0",
     "@tailwindcss/cli": "4.3.5",
     "d3-geo": "3.1.2",
     "d3-selection": "3.0.1",

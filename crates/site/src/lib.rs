@@ -13,6 +13,8 @@ pub mod catalog_data;
 pub mod islands;
 pub mod layout;
 pub mod links;
+pub mod litert;
+pub mod map;
 pub mod pages;
 pub mod prices;
 pub mod routes;

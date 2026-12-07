@@ -106,3 +106,166 @@
     padding-inline: 1.5rem;
   }
 }
+
+/* World_Map and CountryMap islands (src/map/). Colors are set by class, never
+   by style attribute (CSP). Contrast (WCAG 1.4.11, >= 3:1):
+   highlight #1d4ed8 vs land #d4d4d4 = 4.5:1, vs ocean #eef3f8 = 6.2:1;
+   focused #000 vs highlight = 3.1:1, vs land = 14:1; focus ring #facc15 on #000 = 14:1. */
+@layer components {
+  .map-frame {
+    width: 100%;
+  }
+  .map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+  }
+  /* Only the map captures touch gestures, for d3-zoom pan and pinch (Req 12.4). */
+  .map-zoom-area {
+    touch-action: none;
+    cursor: grab;
+  }
+  .map-zoom-area:active {
+    cursor: grabbing;
+  }
+  .map-ocean {
+    fill: #eef3f8;
+  }
+  .map-land {
+    fill: #d4d4d4;
+    stroke: #ffffff;
+    stroke-width: 0.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .map-highlight {
+    fill: #1d4ed8;
+  }
+  .map-target {
+    cursor: pointer;
+    outline: none;
+  }
+  .map-target:hover {
+    fill: #172554;
+  }
+  .map-target:focus-visible {
+    fill: #000000;
+    stroke: #facc15;
+    stroke-width: 2.5;
+  }
+  .map-marker {
+    fill: #1d4ed8;
+    stroke: #ffffff;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+  .map-selected {
+    fill: #1d4ed8;
+    stroke: #172554;
+    stroke-width: 1;
+  }
+  .map-muted {
+    fill: #e5e5e5;
+  }
+  .map-tooltip {
+    pointer-events: none;
+  }
+  .map-tooltip-box {
+    fill: #171717;
+  }
+  .map-tooltip-text {
+    fill: #ffffff;
+    font-family: var(--font-sans);
+  }
+}
+/* RouteMap island (src/map/route.rs). Route colors are atlas_core::geo::ROUTE_PALETTE
+   (index N -> .route-color-N, assigned by assign_route_colors), all >= 3:1 against
+   the land fill #f8fafc (core::geo::MAP_BACKGROUND) and white. Set by class, never by
+   style attribute (CSP). The custom property feeds line strokes, markers, and swatches. */
+@layer components {
+  .route-color-0 { --route-color: #1d4ed8; }
+  .route-color-1 { --route-color: #b91c1c; }
+  .route-color-2 { --route-color: #15803d; }
+  .route-color-3 { --route-color: #7e22ce; }
+  .route-color-4 { --route-color: #c2410c; }
+  .route-color-5 { --route-color: #0f766e; }
+  .route-color-6 { --route-color: #be185d; }
+  .route-color-7 { --route-color: #a16207; }
+  .route-color-8 { --route-color: #4338ca; }
+  .route-color-9 { --route-color: #0369a1; }
+  .route-color-10 { --route-color: #4d7c0f; }
+  .route-color-11 { --route-color: #92400e; }
+  .route-map-ocean {
+    fill: #dbe7f3;
+  }
+  .route-map-land {
+    fill: #f8fafc;
+    stroke: #94a3b8;
+  }
+  .route-line {
+    fill: none;
+    stroke: var(--route-color, #1d4ed8);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .route-station {
+    fill: #ffffff;
+    stroke: var(--route-color, #1d4ed8);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .route-emphasized.route-line {
+    stroke-width: 6;
+  }
+  .route-emphasized.route-station {
+    stroke-width: 3;
+  }
+  .route-muted {
+    opacity: 0.2;
+  }
+  .route-station-label {
+    fill: #171717;
+    stroke: #ffffff;
+    stroke-width: 3;
+    paint-order: stroke;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    font-family: var(--font-sans);
+    pointer-events: none;
+  }
+  .route-swatch {
+    display: inline-block;
+    width: 1.25rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--route-color, #1d4ed8);
+    flex: none;
+  }
+  .route-legend-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .route-legend-btn:hover {
+    background: var(--accent);
+  }
+  .route-legend-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .route-legend-btn[aria-pressed="true"] {
+    border-color: var(--foreground);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--foreground);
+  }
+}

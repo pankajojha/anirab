@@ -21,6 +21,11 @@ pub fn island_component(name: &str) -> Option<IslandRoot> {
     const REGISTRY: &[(&str, IslandRoot)] = &[
         (crate::prices::PRICE_CELL_ISLAND, crate::prices::price_cell_island),
         (crate::prices::LOWEST_PRICE_ISLAND, crate::prices::lowest_price_island),
+        (crate::map::WORLD_MAP_ISLAND, crate::map::world_map_island),
+        (crate::map::COUNTRY_MAP_ISLAND, crate::map::country_map_island),
+        (crate::map::ROUTE_MAP_ISLAND, crate::map::route_map_island),
+        (crate::pages::deals::DEALS_LIST_ISLAND, crate::pages::deals::deals_list_island),
+        (crate::pages::trains::TRAIN_EXPLORER_ISLAND, crate::pages::trains::train_explorer_island),
     ];
     REGISTRY.iter().find(|(n, _)| *n == name).map(|(_, root)| *root)
 }

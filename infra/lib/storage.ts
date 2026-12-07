@@ -17,7 +17,7 @@ export const HISTORY_RETENTION_DAYS = 400;
  * The site bucket is never public and has no website hosting; CloudFront
  * reads it through Origin Access Control (Req 13.1). Call
  * {@link grantDistributionRead} once the distribution exists so the bucket
- * policy also allows `s3:ListBucket`, which makes missing keys return 404
+ * policy also allows `s3:ListBucket` (the OAC origin grants `s3:GetObject`), which makes missing keys return 404
  * instead of 403 (Req 13.11).
  */
 export class SiteBuckets extends Construct {
@@ -59,19 +59,20 @@ export class SiteBuckets extends Construct {
   }
 
   /**
-   * Lets the given CloudFront distribution read objects and list the site
-   * bucket. `S3BucketOrigin.withOriginAccessControl` only grants
-   * `s3:GetObject`; the extra `s3:ListBucket` turns missing-key 403s into 404s.
+   * Lets the given CloudFront distribution list the site bucket.
+   * `S3BucketOrigin.withOriginAccessControl` already adds the `s3:GetObject`
+   * statement on `bucket/*`; this adds only `s3:ListBucket` on the bucket ARN
+   * (no duplicate GetObject grant), which turns missing-key 403s into 404s.
    * Scoped to the one distribution via `AWS:SourceArn`.
    */
   public grantDistributionRead(distribution: cloudfront.IDistribution): void {
     const stack = cdk.Stack.of(this);
     this.siteBucket.addToResourcePolicy(
       new iam.PolicyStatement({
-        sid: "AllowCloudFrontReadAndList",
+        sid: "AllowCloudFrontList",
         principals: [new iam.ServicePrincipal("cloudfront.amazonaws.com")],
-        actions: ["s3:GetObject", "s3:ListBucket"],
-        resources: [this.siteBucket.bucketArn, this.siteBucket.arnForObjects("*")],
+        actions: ["s3:ListBucket"],
+        resources: [this.siteBucket.bucketArn],
         conditions: {
           StringEquals: {
             "AWS:SourceArn": stack.formatArn({

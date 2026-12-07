@@ -10,6 +10,7 @@
 //!   behind traits with in-memory fakes, plus secret redaction (task 12.3).
 
 pub mod alert;
+pub mod catalog_data;
 pub mod invalidate;
 pub mod orchestrator;
 pub mod providers;

@@ -45,7 +45,7 @@ proptest! {
             let r = &p.record;
             prop_assert!(idx.route_has_service_class(&r.route_id, &r.service_class_id));
             prop_assert!(seen.insert(r.key()), "duplicate key {}", r.key());
-            prop_assert!(r.min > 0.0 && r.max.map_or(true, |m| m >= r.min));
+            prop_assert!(r.min > 0.0 && r.max.is_none_or(|m| m >= r.min));
             prop_assert!(CURRENCIES.contains(&r.currency.as_str()));
         }
     }

@@ -26,6 +26,7 @@ pub fn render_body(route: &SiteRoute) -> String {
 pub fn render_document(route: &SiteRoute) -> String {
     let title = escape_html(&route.title(catalog()));
     let body = render_body(route);
+    let extra_head = extra_head(route);
     format!(
         "<!DOCTYPE html>\n\
 <html lang=\"en\">\n\
@@ -37,10 +38,19 @@ pub fn render_document(route: &SiteRoute) -> String {
 <link rel=\"icon\" href=\"/assets/favicon.svg\" type=\"image/svg+xml\">\n\
 <link rel=\"stylesheet\" href=\"{STYLESHEET}\">\n\
 <script type=\"module\" src=\"{BOOT_SCRIPT}\"></script>\n\
-</head>\n\
+{extra_head}</head>\n\
 <body>\n{body}\n</body>\n\
 </html>\n"
     )
+}
+
+/// Per-route `<head>` tags. The 404 page is served for any missing path, so
+/// search engines must not index it.
+fn extra_head(route: &SiteRoute) -> &'static str {
+    match route {
+        SiteRoute::NotFound => "<meta name=\"robots\" content=\"noindex\">\n",
+        _ => "",
+    }
 }
 
 /// Contents of `/assets/boot.js`. `client` holds the hashed URL paths of the

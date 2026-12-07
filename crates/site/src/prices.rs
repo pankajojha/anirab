@@ -242,7 +242,7 @@ fn availability_variant(s: AvailabilityStatus) -> BadgeVariant {
 
 /// Savings percentage with at most one decimal and no trailing ".0".
 fn format_pct(pct: f64) -> String {
-    let s = format!("{:.1}", pct);
+    let s = format!("{pct:.1}");
     s.strip_suffix(".0").map(str::to_owned).unwrap_or(s)
 }
 
