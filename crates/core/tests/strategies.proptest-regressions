@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 3cde292b52b2b51df347670019010f6cc3c534e9be0591bb89e9acbc09d01a78 # shrinks to raw = RawCatalog { countries: [Country { code: IsoAlpha2("AT"), name: "Austria", iso_numeric: "040", flag: "🇦🇹" }], operators: [Operator { id: "op-0", name: "Operator 0", homepage_url: HttpsUrl("https://example.com/operators/op-0"), countries: [IsoAlpha2("AT")] }], stations: [Station { id: "st-0", name: "Tōkyō 0", country: IsoAlpha2("AT"), lat: 0.0, lon: 114.78020577832311 }, Station { id: "st-1", name: "Tōkyō 1", country: IsoAlpha2("AT"), lat: 0.0, lon: 0.0 }], trains: [], routes: [], development_projects: [] }

@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_Route",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Route"
+  },
+  "definitions": {
+    "Route": {
+      "type": "object",
+      "required": [
+        "id",
+        "station_ids",
+        "train_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "station_ids": {
+          "description": "Ordered station ids, at least two.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "train_id": {
+          "type": "string"
+        },
+        "typical_duration_min": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

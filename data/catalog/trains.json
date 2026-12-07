@@ -1,0 +1,984 @@
+[
+  {
+    "id": "n700s",
+    "slug": "n700s",
+    "name": "Shinkansen N700S",
+    "operator_id": "jr-central",
+    "type": "high_speed",
+    "served_countries": [
+      "JP"
+    ],
+    "top_speed_kmh": 300,
+    "introduced_year": 2020,
+    "features": [
+      "Wi-Fi",
+      "Power outlets at every seat",
+      "Luggage space"
+    ],
+    "service_classes": [
+      {
+        "id": "ordinary",
+        "name": "Ordinary Car",
+        "description": "Standard reserved or non-reserved seating.",
+        "amenities": []
+      },
+      {
+        "id": "green",
+        "name": "Green Car",
+        "description": "First-class seating with wider seats.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "n700s-tokaido"
+    ],
+    "booking_url": "https://smart-ex.jp/en/",
+    "primary_currency": "JPY",
+    "source_url": "https://en.wikipedia.org/wiki/N700S_series_Shinkansen",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "e5-hayabusa",
+    "slug": "e5-hayabusa",
+    "name": "Shinkansen E5 Hayabusa",
+    "operator_id": "jr-east",
+    "type": "high_speed",
+    "served_countries": [
+      "JP"
+    ],
+    "top_speed_kmh": 320,
+    "introduced_year": 2011,
+    "features": [
+      "Wi-Fi",
+      "Power outlets"
+    ],
+    "service_classes": [
+      {
+        "id": "ordinary",
+        "name": "Ordinary Car",
+        "description": "Standard reserved seating.",
+        "amenities": []
+      },
+      {
+        "id": "green",
+        "name": "Green Car",
+        "description": "First-class seating with wider seats.",
+        "amenities": []
+      },
+      {
+        "id": "gran-class",
+        "name": "Gran Class",
+        "description": "Premium leather recliner seats in a dedicated car.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "e5-hayabusa-tohoku"
+    ],
+    "booking_url": "https://www.eki-net.com",
+    "primary_currency": "JPY",
+    "source_url": "https://en.wikipedia.org/wiki/E5_Series_Shinkansen",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "fuxing",
+    "slug": "fuxing",
+    "name": "Fuxing CR400",
+    "operator_id": "china-railway",
+    "type": "high_speed",
+    "served_countries": [
+      "CN"
+    ],
+    "top_speed_kmh": 350,
+    "introduced_year": 2017,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Dining car"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Standard 2+3 seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "2+2 seating with more legroom.",
+        "amenities": []
+      },
+      {
+        "id": "business",
+        "name": "Business Class",
+        "description": "Lie-flat premium seats.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "fuxing-beijing-shanghai",
+      "fuxing-beijing-guangzhou"
+    ],
+    "booking_url": "https://www.12306.cn/en/index.html",
+    "primary_currency": "CNY",
+    "source_url": "https://en.wikipedia.org/wiki/Fuxing_(train)",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "crh380a",
+    "slug": "crh380a",
+    "name": "Hexie CRH380A",
+    "operator_id": "china-railway",
+    "type": "high_speed",
+    "served_countries": [
+      "CN"
+    ],
+    "introduced_year": 2010,
+    "features": [
+      "Power outlets",
+      "Dining car"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Standard 2+3 seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "2+2 seating with more legroom.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "crh380a-shanghai-hangzhou"
+    ],
+    "booking_url": "https://www.12306.cn/en/index.html",
+    "primary_currency": "CNY",
+    "source_url": "https://en.wikipedia.org/wiki/CRH380A",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "tgv-inoui",
+    "slug": "tgv-inoui",
+    "name": "TGV inOui",
+    "operator_id": "sncf-voyageurs",
+    "type": "high_speed",
+    "served_countries": [
+      "FR"
+    ],
+    "top_speed_kmh": 320,
+    "introduced_year": 2017,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Bar car"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Wider seats with more legroom.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "tgv-inoui-paris-marseille",
+      "tgv-inoui-paris-strasbourg"
+    ],
+    "booking_url": "https://www.sncf-connect.com/en-en/",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/TGV_inOui",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "eurostar",
+    "slug": "eurostar",
+    "name": "Eurostar",
+    "operator_id": "eurostar",
+    "type": "high_speed",
+    "served_countries": [
+      "GB",
+      "FR",
+      "BE"
+    ],
+    "top_speed_kmh": 300,
+    "introduced_year": 1994,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Café car"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Eurostar Standard",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "plus",
+        "name": "Eurostar Plus",
+        "description": "Wider seats with a light meal.",
+        "amenities": []
+      },
+      {
+        "id": "premier",
+        "name": "Eurostar Premier",
+        "description": "Business class with lounge access and meal.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "eurostar-london-paris",
+      "eurostar-london-brussels"
+    ],
+    "booking_url": "https://www.eurostar.com",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/Eurostar",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "ice-3",
+    "slug": "ice-3",
+    "name": "ICE 3",
+    "operator_id": "deutsche-bahn",
+    "type": "high_speed",
+    "served_countries": [
+      "DE"
+    ],
+    "top_speed_kmh": 300,
+    "introduced_year": 2000,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Bistro / restaurant car"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "2nd Class",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "1st Class",
+        "description": "Wider seats with at-seat service.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "ice-3-frankfurt-koeln",
+      "ice-3-berlin-muenchen"
+    ],
+    "booking_url": "https://int.bahn.de/en",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/ICE_3",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "ice-4",
+    "slug": "ice-4",
+    "name": "ICE 4",
+    "operator_id": "deutsche-bahn",
+    "type": "high_speed",
+    "served_countries": [
+      "DE"
+    ],
+    "top_speed_kmh": 250,
+    "introduced_year": 2017,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Bistro / restaurant car",
+      "Bicycle spaces"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "2nd Class",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "1st Class",
+        "description": "Wider seats with at-seat service.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "ice-4-hamburg-frankfurt"
+    ],
+    "booking_url": "https://int.bahn.de/en",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/ICE_4",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "ave",
+    "slug": "ave",
+    "name": "AVE",
+    "operator_id": "renfe",
+    "type": "high_speed",
+    "served_countries": [
+      "ES"
+    ],
+    "top_speed_kmh": 310,
+    "introduced_year": 1992,
+    "features": [
+      "Power outlets",
+      "Cafeteria car"
+    ],
+    "service_classes": [
+      {
+        "id": "estandar",
+        "name": "Estándar",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "confort",
+        "name": "Confort",
+        "description": "Wider seats with more legroom.",
+        "amenities": []
+      },
+      {
+        "id": "premium",
+        "name": "Prémium",
+        "description": "Confort seating with flexible fare and on-board meal.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "ave-madrid-barcelona",
+      "ave-madrid-sevilla"
+    ],
+    "booking_url": "https://www.renfe.com/es/en",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/AVE",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "iryo",
+    "slug": "iryo",
+    "name": "iryo Frecciarossa 1000",
+    "operator_id": "iryo",
+    "type": "high_speed",
+    "served_countries": [
+      "ES"
+    ],
+    "top_speed_kmh": 300,
+    "introduced_year": 2022,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Café-bar"
+    ],
+    "service_classes": [
+      {
+        "id": "inicial",
+        "name": "Inicial",
+        "description": "Basic standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "singular",
+        "name": "Singular",
+        "description": "Standard seating with more flexibility.",
+        "amenities": []
+      },
+      {
+        "id": "infinita",
+        "name": "Infinita",
+        "description": "Premium seating.",
+        "amenities": []
+      },
+      {
+        "id": "infinita-bistro",
+        "name": "Infinita Bistró",
+        "description": "Premium seating with at-seat dining.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "iryo-madrid-barcelona"
+    ],
+    "booking_url": "https://iryo.eu/en",
+    "primary_currency": "EUR",
+    "source_url": "https://www.seat61.com/trains-and-routes/iryo.htm",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "frecciarossa-1000",
+    "slug": "frecciarossa-1000",
+    "name": "Frecciarossa 1000",
+    "operator_id": "trenitalia",
+    "type": "high_speed",
+    "served_countries": [
+      "IT"
+    ],
+    "top_speed_kmh": 300,
+    "introduced_year": 2015,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Bar car"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "premium",
+        "name": "Premium",
+        "description": "Wider leather seats with a welcome drink.",
+        "amenities": []
+      },
+      {
+        "id": "business",
+        "name": "Business",
+        "description": "2+1 leather seating.",
+        "amenities": []
+      },
+      {
+        "id": "executive",
+        "name": "Executive",
+        "description": "Single-row lie-back seats with meal service.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "frecciarossa-1000-milano-roma",
+      "frecciarossa-1000-roma-napoli"
+    ],
+    "booking_url": "https://www.trenitalia.com/en.html",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/Frecciarossa_1000",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "italo",
+    "slug": "italo",
+    "name": "Italo",
+    "operator_id": "italo",
+    "type": "high_speed",
+    "served_countries": [
+      "IT"
+    ],
+    "top_speed_kmh": 300,
+    "introduced_year": 2012,
+    "features": [
+      "Wi-Fi",
+      "Power outlets"
+    ],
+    "service_classes": [
+      {
+        "id": "smart",
+        "name": "Smart",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "comfort",
+        "name": "Comfort",
+        "description": "Wider leather seats.",
+        "amenities": []
+      },
+      {
+        "id": "prima",
+        "name": "Prima",
+        "description": "First-class seating with snack service.",
+        "amenities": []
+      },
+      {
+        "id": "club-executive",
+        "name": "Club Executive",
+        "description": "Premium seating with meal service.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "italo-milano-napoli"
+    ],
+    "booking_url": "https://www.italotreno.com/en",
+    "primary_currency": "EUR",
+    "source_url": "https://en.wikipedia.org/wiki/Nuovo_Trasporto_Viaggiatori",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "avanti-pendolino",
+    "slug": "avanti-pendolino",
+    "name": "Avanti West Coast Pendolino",
+    "operator_id": "avanti-west-coast",
+    "type": "intercity",
+    "served_countries": [
+      "GB"
+    ],
+    "top_speed_kmh": 201,
+    "introduced_year": 2002,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Shop"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First",
+        "description": "Wider seats with complimentary refreshments.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "avanti-pendolino-london-glasgow"
+    ],
+    "booking_url": "https://www.avantiwestcoast.co.uk",
+    "primary_currency": "GBP",
+    "source_url": "https://en.wikipedia.org/wiki/British_Rail_Class_390",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "lner-azuma",
+    "slug": "lner-azuma",
+    "name": "LNER Azuma",
+    "operator_id": "lner",
+    "type": "intercity",
+    "served_countries": [
+      "GB"
+    ],
+    "top_speed_kmh": 201,
+    "introduced_year": 2019,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Café bar"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First",
+        "description": "Wider seats with complimentary food and drink.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "lner-azuma-london-edinburgh"
+    ],
+    "booking_url": "https://www.lner.co.uk",
+    "primary_currency": "GBP",
+    "source_url": "https://en.wikipedia.org/wiki/British_Rail_Class_800",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "caledonian-sleeper",
+    "slug": "caledonian-sleeper",
+    "name": "Caledonian Sleeper",
+    "operator_id": "caledonian-sleeper",
+    "type": "sleeper",
+    "served_countries": [
+      "GB"
+    ],
+    "features": [
+      "Sleeper berths",
+      "Club car"
+    ],
+    "service_classes": [
+      {
+        "id": "seat",
+        "name": "Comfort Seat",
+        "description": "Reclining seat in a seated coach.",
+        "amenities": []
+      },
+      {
+        "id": "classic-room",
+        "name": "Classic Room",
+        "description": "Private room with bunk beds and washbasin.",
+        "amenities": []
+      },
+      {
+        "id": "club-room",
+        "name": "Club Room",
+        "description": "Private room with en-suite shower and toilet.",
+        "amenities": []
+      },
+      {
+        "id": "caledonian-double",
+        "name": "Caledonian Double",
+        "description": "Private room with a double bed and en-suite.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "caledonian-sleeper-lowlander-edinburgh"
+    ],
+    "booking_url": "https://www.sleeper.scot",
+    "primary_currency": "GBP",
+    "source_url": "https://en.wikipedia.org/wiki/Caledonian_Sleeper",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "glacier-express",
+    "slug": "glacier-express",
+    "name": "Glacier Express",
+    "operator_id": "glacier-express-ag",
+    "type": "luxury",
+    "served_countries": [
+      "CH"
+    ],
+    "introduced_year": 1930,
+    "features": [
+      "Panoramic windows",
+      "At-seat meal service"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "2nd Class",
+        "description": "Panoramic car seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "1st Class",
+        "description": "Panoramic car with wider seats.",
+        "amenities": []
+      },
+      {
+        "id": "excellence",
+        "name": "Excellence Class",
+        "description": "Premium window seats with multi-course meal.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "glacier-express-zermatt-st-moritz"
+    ],
+    "booking_url": "https://www.glacierexpress.ch/en/",
+    "primary_currency": "CHF",
+    "source_url": "https://en.wikipedia.org/wiki/Glacier_Express",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "bernina-express",
+    "slug": "bernina-express",
+    "name": "Bernina Express",
+    "operator_id": "rhb",
+    "type": "luxury",
+    "served_countries": [
+      "CH",
+      "IT"
+    ],
+    "features": [
+      "Panoramic windows"
+    ],
+    "service_classes": [
+      {
+        "id": "second",
+        "name": "2nd Class",
+        "description": "Panoramic car seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "1st Class",
+        "description": "Panoramic car with wider seats.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "bernina-express-chur-tirano"
+    ],
+    "booking_url": "https://www.rhb.ch/en/",
+    "primary_currency": "CHF",
+    "source_url": "https://en.wikipedia.org/wiki/Bernina_Express",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "vande-bharat",
+    "slug": "vande-bharat",
+    "name": "Vande Bharat Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 160,
+    "introduced_year": 2019,
+    "features": [
+      "Onboard catering",
+      "Automatic doors",
+      "Power outlets"
+    ],
+    "service_classes": [
+      {
+        "id": "cc",
+        "name": "AC Chair Car",
+        "description": "Air-conditioned reclining seats.",
+        "amenities": []
+      },
+      {
+        "id": "ec",
+        "name": "Executive Chair Car",
+        "description": "Wider rotating seats.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "vande-bharat-new-delhi-varanasi"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Vande_Bharat_Express",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "gatimaan-express",
+    "slug": "gatimaan-express",
+    "name": "Gatimaan Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 160,
+    "introduced_year": 2016,
+    "features": [
+      "Onboard catering"
+    ],
+    "service_classes": [
+      {
+        "id": "cc",
+        "name": "AC Chair Car",
+        "description": "Air-conditioned reclining seats.",
+        "amenities": []
+      },
+      {
+        "id": "ec",
+        "name": "Executive Chair Car",
+        "description": "Wider seats.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "gatimaan-express-nizamuddin-agra"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Gatimaan_Express",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "ktx",
+    "slug": "ktx",
+    "name": "KTX",
+    "operator_id": "korail",
+    "type": "high_speed",
+    "served_countries": [
+      "KR"
+    ],
+    "top_speed_kmh": 305,
+    "introduced_year": 2004,
+    "features": [
+      "Power outlets"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First",
+        "description": "Wider 2+1 seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "ktx-gyeongbu"
+    ],
+    "booking_url": "https://www.letskorail.com",
+    "primary_currency": "KRW",
+    "source_url": "https://en.wikipedia.org/wiki/Korea_Train_Express",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "srt",
+    "slug": "srt",
+    "name": "SRT",
+    "operator_id": "sr-corp",
+    "type": "high_speed",
+    "served_countries": [
+      "KR"
+    ],
+    "introduced_year": 2016,
+    "features": [
+      "Power outlets"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First",
+        "description": "Wider 2+1 seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "srt-suseo-busan"
+    ],
+    "booking_url": "https://etk.srail.kr",
+    "primary_currency": "KRW",
+    "source_url": "https://en.wikipedia.org/wiki/Super_Rapid_Train",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "nextgen-acela",
+    "slug": "nextgen-acela",
+    "name": "NextGen Acela",
+    "operator_id": "amtrak",
+    "type": "high_speed",
+    "served_countries": [
+      "US"
+    ],
+    "top_speed_kmh": 257,
+    "introduced_year": 2025,
+    "features": [
+      "Wi-Fi",
+      "Power outlets",
+      "Café car"
+    ],
+    "service_classes": [
+      {
+        "id": "business",
+        "name": "Business Class",
+        "description": "Standard Acela seating.",
+        "amenities": []
+      },
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Premium seating with at-seat service.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "nextgen-acela-boston-washington"
+    ],
+    "booking_url": "https://www.amtrak.com",
+    "primary_currency": "USD",
+    "source_url": "https://www.amtrak.com/routes/acela-train/nextgenacela",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "brightline",
+    "slug": "brightline",
+    "name": "Brightline",
+    "operator_id": "brightline",
+    "type": "intercity",
+    "served_countries": [
+      "US"
+    ],
+    "top_speed_kmh": 201,
+    "introduced_year": 2018,
+    "features": [
+      "Wi-Fi",
+      "Power outlets"
+    ],
+    "service_classes": [
+      {
+        "id": "smart",
+        "name": "Smart",
+        "description": "Standard seating.",
+        "amenities": []
+      },
+      {
+        "id": "premium",
+        "name": "Premium",
+        "description": "Wider seats with lounge access and complimentary food.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "brightline-miami-orlando"
+    ],
+    "booking_url": "https://www.gobrightline.com",
+    "primary_currency": "USD",
+    "source_url": "https://en.wikipedia.org/wiki/Brightline",
+    "last_verified": "2026-12-06"
+  },
+  {
+    "id": "california-zephyr",
+    "slug": "california-zephyr",
+    "name": "California Zephyr",
+    "operator_id": "amtrak",
+    "type": "sleeper",
+    "served_countries": [
+      "US"
+    ],
+    "features": [
+      "Sleeper berths",
+      "Dining car",
+      "Observation car"
+    ],
+    "service_classes": [
+      {
+        "id": "coach",
+        "name": "Coach",
+        "description": "Reclining seats.",
+        "amenities": []
+      },
+      {
+        "id": "roomette",
+        "name": "Roomette",
+        "description": "Private room with two seats that convert to bunks.",
+        "amenities": []
+      },
+      {
+        "id": "bedroom",
+        "name": "Bedroom",
+        "description": "Larger private room with en-suite toilet and shower.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "california-zephyr-chicago-emeryville"
+    ],
+    "booking_url": "https://www.amtrak.com",
+    "primary_currency": "USD",
+    "source_url": "https://en.wikipedia.org/wiki/California_Zephyr",
+    "last_verified": "2026-12-06"
+  }
+]

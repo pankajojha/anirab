@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_DevelopmentProject",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/DevelopmentProject"
+  },
+  "definitions": {
+    "DevelopmentProject": {
+      "type": "object",
+      "required": [
+        "country",
+        "endpoints",
+        "id",
+        "last_verified",
+        "name",
+        "planned_type",
+        "slug",
+        "source_url",
+        "sponsor",
+        "status"
+      ],
+      "properties": {
+        "construction_start": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "country": {
+          "$ref": "#/definitions/IsoAlpha2"
+        },
+        "endpoints": {
+          "description": "Planned route endpoints (origin, destination).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "id": {
+          "type": "string"
+        },
+        "in_service_train_id": {
+          "description": "Train that this project became once in service (Req 4.7).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "type": "string"
+        },
+        "original_planned_completion": {
+          "description": "Set when the planned completion date has been revised (Req 4.4).",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planned_completion": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planned_top_speed_kmh": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "planned_type": {
+          "$ref": "#/definitions/TrainType"
+        },
+        "project_url": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HttpsUrl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "source_url": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "sponsor": {
+          "description": "Operator or sponsoring authority.",
+          "type": "string"
+        },
+        "station_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "$ref": "#/definitions/ProjectStatus"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HttpsUrl": {
+      "description": "Absolute URL with the https scheme",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "IsoAlpha2": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "PartialDate": {
+      "description": "Date as YYYY, YYYY-MM, or YYYY-MM-DD",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
+    },
+    "ProjectStatus": {
+      "type": "string",
+      "enum": [
+        "announced",
+        "under_construction",
+        "testing",
+        "delayed"
+      ]
+    },
+    "TrainType": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "high_speed",
+            "intercity",
+            "regional",
+            "maglev",
+            "commuter",
+            "heritage"
+          ]
+        },
+        {
+          "description": "Sleeper / overnight.",
+          "type": "string",
+          "enum": [
+            "sleeper"
+          ]
+        },
+        {
+          "description": "Luxury / tourist.",
+          "type": "string",
+          "enum": [
+            "luxury"
+          ]
+        }
+      ]
+    }
+  }
+}

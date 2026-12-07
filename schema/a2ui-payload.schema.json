@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "A2uiPayload",
+  "description": "A2UI document served as `application/a2ui+json`.",
+  "type": "object",
+  "required": [
+    "root"
+  ],
+  "properties": {
+    "root": {
+      "$ref": "#/definitions/A2uiNode"
+    }
+  },
+  "definitions": {
+    "A2uiComponent": {
+      "description": "The fixed A2UI_Catalog of components the renderer registers (Req 15.1).",
+      "type": "string",
+      "enum": [
+        "TrainCard",
+        "CountrySummary",
+        "DealBadge",
+        "RouteList",
+        "ProjectCard",
+        "PriceCell",
+        "Text"
+      ]
+    },
+    "A2uiNode": {
+      "description": "One component instance with data-only props.",
+      "type": "object",
+      "required": [
+        "component"
+      ],
+      "properties": {
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/A2uiNode"
+          }
+        },
+        "component": {
+          "$ref": "#/definitions/A2uiComponent"
+        },
+        "props": {
+          "default": null
+        }
+      }
+    }
+  }
+}

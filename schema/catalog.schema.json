@@ -1,0 +1,526 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RawCatalog",
+  "description": "The catalog as read from `data/catalog/*.json`, before reference checks.",
+  "type": "object",
+  "required": [
+    "countries",
+    "development_projects",
+    "operators",
+    "routes",
+    "stations",
+    "trains"
+  ],
+  "properties": {
+    "countries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Country"
+      }
+    },
+    "development_projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/DevelopmentProject"
+      }
+    },
+    "operators": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Operator"
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Route"
+      }
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Station"
+      }
+    },
+    "trains": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Train"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "Comfort": {
+      "description": "Quality summary: a 1..=5 comfort rating and where it came from (Req 2.5).",
+      "type": "object",
+      "required": [
+        "rating",
+        "source"
+      ],
+      "properties": {
+        "rating": {
+          "$ref": "#/definitions/ComfortRating"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HttpsUrl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ComfortRating": {
+      "description": "Comfort rating from 1 to 5",
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 1.0
+    },
+    "Country": {
+      "type": "object",
+      "required": [
+        "code",
+        "flag",
+        "iso_numeric",
+        "name"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/IsoAlpha2"
+        },
+        "flag": {
+          "description": "Flag asset path or emoji.",
+          "type": "string"
+        },
+        "iso_numeric": {
+          "description": "ISO 3166-1 numeric code, used to match map geometry.",
+          "type": "string",
+          "pattern": "^[0-9]{3}$"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DevelopmentProject": {
+      "type": "object",
+      "required": [
+        "country",
+        "endpoints",
+        "id",
+        "last_verified",
+        "name",
+        "planned_type",
+        "slug",
+        "source_url",
+        "sponsor",
+        "status"
+      ],
+      "properties": {
+        "construction_start": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "country": {
+          "$ref": "#/definitions/IsoAlpha2"
+        },
+        "endpoints": {
+          "description": "Planned route endpoints (origin, destination).",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2
+        },
+        "id": {
+          "type": "string"
+        },
+        "in_service_train_id": {
+          "description": "Train that this project became once in service (Req 4.7).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "type": "string"
+        },
+        "original_planned_completion": {
+          "description": "Set when the planned completion date has been revised (Req 4.4).",
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planned_completion": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PartialDate"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "planned_top_speed_kmh": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "planned_type": {
+          "$ref": "#/definitions/TrainType"
+        },
+        "project_url": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HttpsUrl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "source_url": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "sponsor": {
+          "description": "Operator or sponsoring authority.",
+          "type": "string"
+        },
+        "station_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "status": {
+          "$ref": "#/definitions/ProjectStatus"
+        }
+      },
+      "additionalProperties": false
+    },
+    "HttpsUrl": {
+      "description": "Absolute URL with the https scheme",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "IsoAlpha2": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "Operator": {
+      "type": "object",
+      "required": [
+        "countries",
+        "homepage_url",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "countries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IsoAlpha2"
+          }
+        },
+        "homepage_url": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PartialDate": {
+      "description": "Date as YYYY, YYYY-MM, or YYYY-MM-DD",
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?)?$"
+    },
+    "ProjectStatus": {
+      "type": "string",
+      "enum": [
+        "announced",
+        "under_construction",
+        "testing",
+        "delayed"
+      ]
+    },
+    "Route": {
+      "type": "object",
+      "required": [
+        "id",
+        "station_ids",
+        "train_id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "station_ids": {
+          "description": "Ordered station ids, at least two.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2
+        },
+        "train_id": {
+          "type": "string"
+        },
+        "typical_duration_min": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "ServiceClass": {
+      "type": "object",
+      "required": [
+        "description",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "amenities": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Station": {
+      "type": "object",
+      "required": [
+        "country",
+        "id",
+        "lat",
+        "lon",
+        "name"
+      ],
+      "properties": {
+        "country": {
+          "$ref": "#/definitions/IsoAlpha2"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lat": {
+          "description": "WGS84 latitude, -90..=90 (Req 11.4).",
+          "type": "number",
+          "maximum": 90.0,
+          "minimum": -90.0
+        },
+        "lon": {
+          "description": "WGS84 longitude, -180..=180 (Req 11.4).",
+          "type": "number",
+          "maximum": 180.0,
+          "minimum": -180.0
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Train": {
+      "type": "object",
+      "required": [
+        "id",
+        "last_verified",
+        "name",
+        "operator_id",
+        "primary_currency",
+        "served_countries",
+        "slug",
+        "source_url",
+        "type"
+      ],
+      "properties": {
+        "booking_url": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HttpsUrl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comfort": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Comfort"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "features": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "former_project_id": {
+          "description": "Development_Project this Train came from (Req 4.7).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "introduced_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operator_id": {
+          "type": "string"
+        },
+        "primary_currency": {
+          "description": "ISO 4217 currency code used to compare this train's prices.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "route_ids": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "served_countries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IsoAlpha2"
+          }
+        },
+        "service_classes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceClass"
+          }
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "source_url": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "top_speed_kmh": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "type": {
+          "$ref": "#/definitions/TrainType"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TrainType": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "high_speed",
+            "intercity",
+            "regional",
+            "maglev",
+            "commuter",
+            "heritage"
+          ]
+        },
+        {
+          "description": "Sleeper / overnight.",
+          "type": "string",
+          "enum": [
+            "sleeper"
+          ]
+        },
+        {
+          "description": "Luxury / tourist.",
+          "type": "string",
+          "enum": [
+            "luxury"
+          ]
+        }
+      ]
+    }
+  }
+}

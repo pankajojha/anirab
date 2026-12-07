@@ -1,0 +1,32 @@
+{
+  "name": "train-atlas-infra",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "infra": "bin/infra.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "synth:offline": "cdk synth -c offline=true",
+    "deploy": "cdk deploy"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.0.0",
+    "aws-cdk": "^2.1149.0",
+    "fast-check": "^4.11.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.0"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "cargo-lambda-cdk": "^0.0.36",
+    "constructs": "^10.8.1"
+  }
+}

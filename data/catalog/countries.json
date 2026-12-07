@@ -1,0 +1,74 @@
+[
+  {
+    "code": "JP",
+    "name": "Japan",
+    "iso_numeric": "392",
+    "flag": "🇯🇵"
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "iso_numeric": "156",
+    "flag": "🇨🇳"
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "iso_numeric": "250",
+    "flag": "🇫🇷"
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "iso_numeric": "056",
+    "flag": "🇧🇪"
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "iso_numeric": "276",
+    "flag": "🇩🇪"
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "iso_numeric": "724",
+    "flag": "🇪🇸"
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "iso_numeric": "380",
+    "flag": "🇮🇹"
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "iso_numeric": "826",
+    "flag": "🇬🇧"
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "iso_numeric": "756",
+    "flag": "🇨🇭"
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "iso_numeric": "356",
+    "flag": "🇮🇳"
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "iso_numeric": "410",
+    "flag": "🇰🇷"
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "iso_numeric": "840",
+    "flag": "🇺🇸"
+  }
+]

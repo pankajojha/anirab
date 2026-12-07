@@ -1,0 +1,306 @@
+[
+  {
+    "id": "n700s-tokaido",
+    "train_id": "n700s",
+    "station_ids": [
+      "tokyo",
+      "shinagawa",
+      "shin-yokohama",
+      "nagoya",
+      "kyoto",
+      "shin-osaka"
+    ],
+    "typical_duration_min": 150
+  },
+  {
+    "id": "e5-hayabusa-tohoku",
+    "train_id": "e5-hayabusa",
+    "station_ids": [
+      "tokyo",
+      "omiya",
+      "sendai",
+      "morioka",
+      "shin-aomori"
+    ]
+  },
+  {
+    "id": "fuxing-beijing-shanghai",
+    "train_id": "fuxing",
+    "station_ids": [
+      "beijing-south",
+      "jinan-west",
+      "nanjing-south",
+      "shanghai-hongqiao"
+    ]
+  },
+  {
+    "id": "fuxing-beijing-guangzhou",
+    "train_id": "fuxing",
+    "station_ids": [
+      "beijing-west",
+      "zhengzhou-east",
+      "wuhan",
+      "changsha-south",
+      "guangzhou-south"
+    ]
+  },
+  {
+    "id": "crh380a-shanghai-hangzhou",
+    "train_id": "crh380a",
+    "station_ids": [
+      "shanghai-hongqiao",
+      "hangzhou-east"
+    ]
+  },
+  {
+    "id": "tgv-inoui-paris-marseille",
+    "train_id": "tgv-inoui",
+    "station_ids": [
+      "paris-gare-de-lyon",
+      "lyon-part-dieu",
+      "avignon-tgv",
+      "marseille-saint-charles"
+    ]
+  },
+  {
+    "id": "tgv-inoui-paris-strasbourg",
+    "train_id": "tgv-inoui",
+    "station_ids": [
+      "paris-est",
+      "strasbourg"
+    ]
+  },
+  {
+    "id": "eurostar-london-paris",
+    "train_id": "eurostar",
+    "station_ids": [
+      "london-st-pancras",
+      "paris-nord"
+    ]
+  },
+  {
+    "id": "eurostar-london-brussels",
+    "train_id": "eurostar",
+    "station_ids": [
+      "london-st-pancras",
+      "lille-europe",
+      "brussels-midi"
+    ]
+  },
+  {
+    "id": "ice-3-frankfurt-koeln",
+    "train_id": "ice-3",
+    "station_ids": [
+      "frankfurt-hbf",
+      "frankfurt-airport",
+      "montabaur",
+      "siegburg-bonn",
+      "koeln-hbf"
+    ]
+  },
+  {
+    "id": "ice-3-berlin-muenchen",
+    "train_id": "ice-3",
+    "station_ids": [
+      "berlin-hbf",
+      "erfurt-hbf",
+      "nuernberg-hbf",
+      "muenchen-hbf"
+    ]
+  },
+  {
+    "id": "ice-4-hamburg-frankfurt",
+    "train_id": "ice-4",
+    "station_ids": [
+      "hamburg-hbf",
+      "hannover-hbf",
+      "kassel-wilhelmshoehe",
+      "fulda",
+      "frankfurt-hbf"
+    ]
+  },
+  {
+    "id": "ave-madrid-barcelona",
+    "train_id": "ave",
+    "station_ids": [
+      "madrid-atocha",
+      "zaragoza-delicias",
+      "barcelona-sants"
+    ]
+  },
+  {
+    "id": "ave-madrid-sevilla",
+    "train_id": "ave",
+    "station_ids": [
+      "madrid-atocha",
+      "cordoba",
+      "sevilla-santa-justa"
+    ]
+  },
+  {
+    "id": "iryo-madrid-barcelona",
+    "train_id": "iryo",
+    "station_ids": [
+      "madrid-atocha",
+      "zaragoza-delicias",
+      "barcelona-sants"
+    ],
+    "typical_duration_min": 150
+  },
+  {
+    "id": "frecciarossa-1000-milano-roma",
+    "train_id": "frecciarossa-1000",
+    "station_ids": [
+      "milano-centrale",
+      "bologna-centrale",
+      "firenze-smn",
+      "roma-termini"
+    ]
+  },
+  {
+    "id": "frecciarossa-1000-roma-napoli",
+    "train_id": "frecciarossa-1000",
+    "station_ids": [
+      "roma-termini",
+      "napoli-centrale"
+    ]
+  },
+  {
+    "id": "italo-milano-napoli",
+    "train_id": "italo",
+    "station_ids": [
+      "milano-centrale",
+      "bologna-centrale",
+      "firenze-smn",
+      "roma-termini",
+      "napoli-centrale"
+    ]
+  },
+  {
+    "id": "avanti-pendolino-london-glasgow",
+    "train_id": "avanti-pendolino",
+    "station_ids": [
+      "london-euston",
+      "milton-keynes-central",
+      "preston",
+      "lancaster",
+      "carlisle",
+      "glasgow-central"
+    ]
+  },
+  {
+    "id": "lner-azuma-london-edinburgh",
+    "train_id": "lner-azuma",
+    "station_ids": [
+      "london-kings-cross",
+      "york",
+      "newcastle",
+      "edinburgh-waverley"
+    ]
+  },
+  {
+    "id": "caledonian-sleeper-lowlander-edinburgh",
+    "train_id": "caledonian-sleeper",
+    "station_ids": [
+      "london-euston",
+      "preston",
+      "carstairs",
+      "edinburgh-waverley"
+    ]
+  },
+  {
+    "id": "glacier-express-zermatt-st-moritz",
+    "train_id": "glacier-express",
+    "station_ids": [
+      "zermatt",
+      "brig",
+      "andermatt",
+      "disentis",
+      "chur",
+      "st-moritz"
+    ]
+  },
+  {
+    "id": "bernina-express-chur-tirano",
+    "train_id": "bernina-express",
+    "station_ids": [
+      "chur",
+      "st-moritz",
+      "poschiavo",
+      "tirano"
+    ]
+  },
+  {
+    "id": "vande-bharat-new-delhi-varanasi",
+    "train_id": "vande-bharat",
+    "station_ids": [
+      "new-delhi",
+      "kanpur-central",
+      "prayagraj-junction",
+      "varanasi-junction"
+    ],
+    "typical_duration_min": 480
+  },
+  {
+    "id": "gatimaan-express-nizamuddin-agra",
+    "train_id": "gatimaan-express",
+    "station_ids": [
+      "hazrat-nizamuddin",
+      "agra-cantt"
+    ]
+  },
+  {
+    "id": "ktx-gyeongbu",
+    "train_id": "ktx",
+    "station_ids": [
+      "seoul",
+      "daejeon",
+      "dongdaegu",
+      "busan"
+    ]
+  },
+  {
+    "id": "srt-suseo-busan",
+    "train_id": "srt",
+    "station_ids": [
+      "suseo",
+      "daejeon",
+      "dongdaegu",
+      "busan"
+    ]
+  },
+  {
+    "id": "nextgen-acela-boston-washington",
+    "train_id": "nextgen-acela",
+    "station_ids": [
+      "boston-south",
+      "providence",
+      "new-haven-union",
+      "new-york-penn",
+      "philadelphia-30th-street",
+      "baltimore-penn",
+      "washington-union"
+    ]
+  },
+  {
+    "id": "brightline-miami-orlando",
+    "train_id": "brightline",
+    "station_ids": [
+      "miami-central",
+      "fort-lauderdale",
+      "west-palm-beach",
+      "orlando-airport"
+    ]
+  },
+  {
+    "id": "california-zephyr-chicago-emeryville",
+    "train_id": "california-zephyr",
+    "station_ids": [
+      "chicago-union",
+      "denver-union",
+      "salt-lake-city",
+      "sacramento",
+      "emeryville"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+# Resolve dependencies to versions whose rust-version fits the workspace
+# MSRV (1.88). Recent aws-sdk-* releases require a newer rustc.
+[resolver]
+incompatible-rust-versions = "fallback"

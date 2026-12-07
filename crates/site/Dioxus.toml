@@ -1,0 +1,28 @@
+# dx 0.6.3 config for the WASM client bundle.
+#
+# Static pages are not produced by `dx build --ssg` (that path needs a
+# fullstack server and injects inline hydration scripts, which the site CSP
+# `script-src 'self' 'wasm-unsafe-eval'` forbids). Instead:
+#   1. `dx build --release --platform web` builds the client (this file);
+#   2. the `prerender` binary renders every route to `dist/**/index.html`
+#      and copies the client's `wasm/` output plus `assets/` into `dist/`.
+# Run `make build-site` from the workspace root.
+
+[application]
+name = "site"
+default_platform = "web"
+
+[web.app]
+title = "World Train Atlas"
+
+[web.watcher]
+reload_html = true
+watch_path = ["src", "components"]
+
+[web.resource]
+style = []
+script = []
+
+[web.resource.dev]
+style = []
+script = []

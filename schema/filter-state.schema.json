@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FilterState",
+  "description": "Search, filter, and sort state of the train list (Req 8.2–8.4).",
+  "type": "object",
+  "properties": {
+    "availability": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/AvailabilityStatus"
+      }
+    },
+    "country": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/IsoAlpha2"
+      }
+    },
+    "dir": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SortDir"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "min_speed_kmh": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "format": "uint32",
+      "minimum": 0.0
+    },
+    "q": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sort": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/SortKey"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "type": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/TrainType"
+      }
+    }
+  },
+  "definitions": {
+    "AvailabilityStatus": {
+      "type": "string",
+      "enum": [
+        "available",
+        "limited",
+        "sold_out",
+        "unknown"
+      ]
+    },
+    "IsoAlpha2": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "SortDir": {
+      "type": "string",
+      "enum": [
+        "asc",
+        "desc"
+      ]
+    },
+    "SortKey": {
+      "type": "string",
+      "enum": [
+        "name",
+        "speed",
+        "price"
+      ]
+    },
+    "TrainType": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "high_speed",
+            "intercity",
+            "regional",
+            "maglev",
+            "commuter",
+            "heritage"
+          ]
+        },
+        {
+          "description": "Sleeper / overnight.",
+          "type": "string",
+          "enum": [
+            "sleeper"
+          ]
+        },
+        {
+          "description": "Luxury / tourist.",
+          "type": "string",
+          "enum": [
+            "luxury"
+          ]
+        }
+      ]
+    }
+  }
+}

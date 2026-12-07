@@ -1,0 +1,283 @@
+[
+  {
+    "route_id": "n700s-tokaido",
+    "service_class_id": "ordinary",
+    "currency": "JPY",
+    "min": 14520,
+    "max": 14720,
+    "availability": "unknown",
+    "source": "Ekitan fare table, Tokyo to Shin-Osaka Nozomi, adult reserved seat (lower and standard season fares)",
+    "source_url": "https://www.ekitan.com/en/planner/shinkansen/section/tokyo/shin-osaka",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "n700s-tokaido",
+    "service_class_id": "green",
+    "currency": "JPY",
+    "min": 19390,
+    "max": 19590,
+    "availability": "unknown",
+    "source": "Ekitan fare table, Tokyo to Shin-Osaka Nozomi, adult Green Car including supplement",
+    "source_url": "https://www.ekitan.com/en/planner/shinkansen/section/tokyo/shin-osaka",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "e5-hayabusa-tohoku",
+    "service_class_id": "ordinary",
+    "currency": "JPY",
+    "min": 17470,
+    "max": 17910,
+    "availability": "unknown",
+    "source": "Ekitan Tokyo to Shin-Aomori fare guide and timetable, adult reserved seat on Hayabusa",
+    "source_url": "https://ekitan.com/en/planner/shinkansen/section/tokyo/shin-aomori",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "e5-hayabusa-tohoku",
+    "service_class_id": "green",
+    "currency": "JPY",
+    "min": 23980,
+    "max": 24180,
+    "availability": "unknown",
+    "source": "Ekitan Shin-Aomori to Tokyo fare table, adult Green Car including supplement",
+    "source_url": "https://ekitan.com/fr/planner/shinkansen/section/shin-aomori/tokyo",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "e5-hayabusa-tohoku",
+    "service_class_id": "gran-class",
+    "currency": "JPY",
+    "min": 30980,
+    "availability": "unknown",
+    "source": "Ekitan Shin-Aomori to Tokyo fare table, adult GranClass including supplement",
+    "source_url": "https://ekitan.com/fr/planner/shinkansen/section/shin-aomori/tokyo",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "fuxing-beijing-shanghai",
+    "service_class_id": "second",
+    "currency": "CNY",
+    "min": 525,
+    "max": 697,
+    "availability": "unknown",
+    "source": "Travel China Guide, Beijing - Shanghai G train ticket prices (updated 2026-12-03), second class seat",
+    "source_url": "https://www.travelchinaguide.com/china-trains/beijing-shanghai-highspeed.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "fuxing-beijing-shanghai",
+    "service_class_id": "first",
+    "currency": "CNY",
+    "min": 883,
+    "max": 1117,
+    "availability": "unknown",
+    "source": "Travel China Guide, Beijing - Shanghai G train ticket prices (updated 2026-12-03), first class seat",
+    "source_url": "https://www.travelchinaguide.com/china-trains/beijing-shanghai-highspeed.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "fuxing-beijing-shanghai",
+    "service_class_id": "business",
+    "currency": "CNY",
+    "min": 1744,
+    "max": 2442,
+    "availability": "unknown",
+    "source": "Travel China Guide, Beijing - Shanghai G train ticket prices (updated 2026-12-03), business class seat",
+    "source_url": "https://www.travelchinaguide.com/china-trains/beijing-shanghai-highspeed.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "fuxing-beijing-guangzhou",
+    "service_class_id": "second",
+    "currency": "CNY",
+    "min": 878,
+    "max": 1036,
+    "availability": "unknown",
+    "source": "Travel China Guide, Beijing to Guangzhou bullet train fares, second class seat",
+    "source_url": "https://www.travelchinaguide.com/china-trains/beijing-macau.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "fuxing-beijing-guangzhou",
+    "service_class_id": "first",
+    "currency": "CNY",
+    "min": 1521,
+    "max": 1658,
+    "availability": "unknown",
+    "source": "Travel China Guide, Beijing to Guangzhou bullet train fares, first class seat",
+    "source_url": "https://www.travelchinaguide.com/china-trains/beijing-macau.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "fuxing-beijing-guangzhou",
+    "service_class_id": "business",
+    "currency": "CNY",
+    "min": 2990,
+    "max": 3259,
+    "availability": "unknown",
+    "source": "Travel China Guide, Beijing to Guangzhou bullet train fares, business class seat",
+    "source_url": "https://www.travelchinaguide.com/china-trains/beijing-macau.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "crh380a-shanghai-hangzhou",
+    "service_class_id": "second",
+    "currency": "CNY",
+    "min": 65,
+    "max": 77.5,
+    "availability": "unknown",
+    "source": "Travel China Guide, Shanghai to Hangzhou high-speed train, second class seat",
+    "source_url": "https://www.travelchinaguide.com/cityguides/shanghai-to-hangzhou.htm",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "tgv-inoui-paris-marseille",
+    "service_class_id": "second",
+    "currency": "EUR",
+    "min": 35,
+    "availability": "unknown",
+    "source": "SNCF Connect TGV INOUI Paris - Marseille route page, lowest advertised fare",
+    "source_url": "https://www.sncf-connect.com/en-en/tgv-inoui/route/paris/marseille",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "eurostar-london-paris",
+    "service_class_id": "standard",
+    "currency": "EUR",
+    "min": 44,
+    "availability": "unknown",
+    "source": "SNCF Connect Eurostar fares page, Standard from EUR 44 to London",
+    "source_url": "https://www.sncf-connect.com/es-es/eurostar/tarifas",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ice-3-frankfurt-koeln",
+    "service_class_id": "second",
+    "currency": "EUR",
+    "min": 17.99,
+    "availability": "unknown",
+    "source": "Deutsche Bahn Super Sparpreis, nationwide one-way 2nd class from EUR 17.99 subject to availability",
+    "source_url": "https://www.bahn.de/angebot/sparpreis-flexpreis/super-sparpreis",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ice-3-frankfurt-koeln",
+    "service_class_id": "first",
+    "currency": "EUR",
+    "min": 23.99,
+    "availability": "unknown",
+    "source": "Deutsche Bahn Super Sparpreis, nationwide one-way 1st class from EUR 23.99 subject to availability",
+    "source_url": "https://www.bahn.de/angebot/sparpreis-flexpreis/super-sparpreis",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ice-3-berlin-muenchen",
+    "service_class_id": "second",
+    "currency": "EUR",
+    "min": 17.99,
+    "availability": "unknown",
+    "source": "Deutsche Bahn Super Sparpreis, nationwide one-way 2nd class from EUR 17.99 subject to availability",
+    "source_url": "https://www.bahn.de/angebot/sparpreis-flexpreis/super-sparpreis",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ice-3-berlin-muenchen",
+    "service_class_id": "first",
+    "currency": "EUR",
+    "min": 23.99,
+    "availability": "unknown",
+    "source": "Deutsche Bahn Super Sparpreis, nationwide one-way 1st class from EUR 23.99 subject to availability",
+    "source_url": "https://www.bahn.de/angebot/sparpreis-flexpreis/super-sparpreis",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ice-4-hamburg-frankfurt",
+    "service_class_id": "second",
+    "currency": "EUR",
+    "min": 17.99,
+    "availability": "unknown",
+    "source": "Deutsche Bahn Super Sparpreis, nationwide one-way 2nd class from EUR 17.99 subject to availability",
+    "source_url": "https://www.bahn.de/angebot/sparpreis-flexpreis/super-sparpreis",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ice-4-hamburg-frankfurt",
+    "service_class_id": "first",
+    "currency": "EUR",
+    "min": 23.99,
+    "availability": "unknown",
+    "source": "Deutsche Bahn Super Sparpreis, nationwide one-way 1st class from EUR 23.99 subject to availability",
+    "source_url": "https://www.bahn.de/angebot/sparpreis-flexpreis/super-sparpreis",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "italo-milano-napoli",
+    "service_class_id": "smart",
+    "currency": "EUR",
+    "min": 29.9,
+    "availability": "unknown",
+    "source": "Italo official Milano - Napoli route page, trains from EUR 29.90",
+    "source_url": "https://italotreno.com/it/destinazioni-orari/treni-milano-napoli",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "lner-azuma-london-edinburgh",
+    "service_class_id": "standard",
+    "currency": "GBP",
+    "min": 41.4,
+    "availability": "unknown",
+    "source": "LNER news release, London - Edinburgh Advance from GBP 41.40 each way",
+    "source_url": "https://news.lner.co.uk/news/millions-of-lner-customers-reap-benefit-of-more-choice-more-comfort-and-more-great-value-fares",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "glacier-express-zermatt-st-moritz",
+    "service_class_id": "second",
+    "currency": "CHF",
+    "min": 220,
+    "availability": "unknown",
+    "source": "Full fare Zermatt - St. Moritz: 2nd class ticket CHF 166 plus mandatory seat reservation CHF 54 (glacierexpress.ch prices, as reported Nov 2026)",
+    "source_url": "https://www.wijet.com/glacier-express/",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "glacier-express-zermatt-st-moritz",
+    "service_class_id": "first",
+    "currency": "CHF",
+    "min": 338,
+    "availability": "unknown",
+    "source": "Full fare Zermatt - St. Moritz: 1st class ticket CHF 284 plus mandatory seat reservation CHF 54",
+    "source_url": "https://www.tour-switzerland.ch/de/guides/glacier-express/",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "bernina-express-chur-tirano",
+    "service_class_id": "second",
+    "currency": "CHF",
+    "min": 109,
+    "availability": "unknown",
+    "source": "Chur - Tirano 2nd class ticket CHF 69 (RhB tariff from December 2026) plus mandatory seat reservation CHF 40 from Chur (until 23 Apr 2027)",
+    "source_url": "https://www.swissactivities.com/en-us/travel-guide/travel-tips-switzerland/bernina-express-swiss-travel-pass-half-fare-card/",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "bernina-express-chur-tirano",
+    "service_class_id": "first",
+    "currency": "CHF",
+    "min": 158,
+    "availability": "unknown",
+    "source": "Chur - Tirano 1st class ticket CHF 118 (RhB tariff from December 2026) plus mandatory seat reservation CHF 40 from Chur (until 23 Apr 2027)",
+    "source_url": "https://www.travelandtourworld.com/news/article/switzerland-to-italy-bernina-express-raises-december-fares-and-keeps-interrail-pass-perk/",
+    "verified": "2026-12-07"
+  },
+  {
+    "route_id": "ktx-gyeongbu",
+    "service_class_id": "standard",
+    "currency": "KRW",
+    "min": 54400,
+    "availability": "unknown",
+    "source": "Korail Seoul - Busan standard fare after the 1 Sept 2026 KTX/SRT merger fare cut",
+    "source_url": "https://en.sedaily.com/realestate/2026/08/05/korail-to-merge-ktx-and-srt-on-sept-1-cutting-fares-10",
+    "verified": "2026-12-07"
+  }
+]

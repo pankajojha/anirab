@@ -1,0 +1,145 @@
+{
+  "root": {
+    "component": "TrainCard",
+    "props": {
+      "action": {
+        "arguments": {
+          "slug": "tgv"
+        },
+        "tool": "get_train"
+      },
+      "availability": [
+        "available",
+        "limited"
+      ],
+      "availability_label": "Available, Limited availability",
+      "comfort": {
+        "rating": 4,
+        "source": "Seat61",
+        "text": "4/5"
+      },
+      "countries": [
+        "FR",
+        "DE"
+      ],
+      "features": [
+        "Wi-Fi",
+        "Dining car"
+      ],
+      "has_deal": true,
+      "id": "tgv",
+      "introduced": "2007",
+      "name": "TGV inOui",
+      "operator": "Rail Co",
+      "operator_link": {
+        "label": "Official booking page",
+        "url": "https://rail.example/book"
+      },
+      "price_note": "Prices are indicative. The final fare is set on the operator website.",
+      "service_classes": [
+        {
+          "amenities": [
+            "Wi-Fi",
+            "Power outlets"
+          ],
+          "description": "Reserved seats",
+          "id": "std",
+          "name": "Standard"
+        },
+        {
+          "amenities": [
+            "Wi-Fi",
+            "Power outlets"
+          ],
+          "description": "Reserved seats",
+          "id": "first",
+          "name": "First"
+        }
+      ],
+      "slug": "tgv",
+      "top_speed": "320 km/h (199 mph)",
+      "top_speed_kmh": 320,
+      "top_speed_mph": 199,
+      "type": "high_speed",
+      "type_label": "High-speed"
+    },
+    "children": [
+      {
+        "component": "PriceCell",
+        "props": {
+          "availability": "available",
+          "availability_label": "Available",
+          "currency": "EUR",
+          "is_deal": true,
+          "max": 89.0,
+          "min": 39.0,
+          "note": "Prices are indicative. The final fare is set on the operator website.",
+          "retrieved_at": "2025-01-09T23:00:00+00:00",
+          "route": "Paris Est → Frankfurt (Main) Hbf",
+          "route_id": "r1",
+          "savings_pct": 22.0,
+          "service_class": "Standard",
+          "service_class_id": "std",
+          "stale": false,
+          "text": "EUR 39.00–89.00"
+        },
+        "children": [
+          {
+            "component": "DealBadge",
+            "props": {
+              "label": "Deal",
+              "savings_pct": 22.0,
+              "text": "Deal −22%"
+            }
+          }
+        ]
+      },
+      {
+        "component": "PriceCell",
+        "props": {
+          "availability": "limited",
+          "availability_label": "Limited availability",
+          "currency": "EUR",
+          "is_deal": false,
+          "max": 139.0,
+          "min": 89.0,
+          "note": "Prices are indicative. The final fare is set on the operator website.",
+          "retrieved_at": "2025-01-07T00:00:00+00:00",
+          "route": "Paris Est → Frankfurt (Main) Hbf",
+          "route_id": "r1",
+          "service_class": "First",
+          "service_class_id": "first",
+          "stale": true,
+          "stale_label": "price may be outdated",
+          "text": "EUR 89.00–139.00"
+        }
+      },
+      {
+        "component": "RouteList",
+        "props": {
+          "routes": [
+            {
+              "destination": "Frankfurt (Main) Hbf",
+              "duration": "3 h 55 min",
+              "id": "r1",
+              "label": "Paris Est → Frankfurt (Main) Hbf",
+              "origin": "Paris Est",
+              "stations": [
+                "Paris Est",
+                "Strasbourg",
+                "Frankfurt (Main) Hbf"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "component": "Text",
+        "props": {
+          "text": "Prices are indicative. The final fare is set on the operator website.",
+          "variant": "note"
+        }
+      }
+    ]
+  }
+}

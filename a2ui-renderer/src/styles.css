@@ -1,0 +1,76 @@
+/* World Train Atlas A2UI renderer. System fonts, no external assets.
+   Colors meet WCAG AA contrast on their backgrounds; Deal and
+   Availability_Status always carry a text label as well (Req 15.6). */
+:root {
+  color-scheme: light dark;
+  --bg: var(--color-background-primary, #ffffff);
+  --surface: var(--color-background-secondary, #f6f7f9);
+  --text: var(--color-text-primary, #16181d);
+  --muted: var(--color-text-secondary, #4b5260);
+  --border: var(--color-border-primary, #d6d9df);
+  --accent: #0b5fbf;
+  --ok-bg: #e3f4e8; --ok-fg: #14532d;
+  --warn-bg: #fff4d6; --warn-fg: #713f12;
+  --bad-bg: #fde2e2; --bad-fg: #7f1d1d;
+  --unk-bg: #eceef2; --unk-fg: #374151;
+  --deal-bg: #7a1fa2; --deal-fg: #ffffff;
+  --font: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+}
+:root[data-theme="dark"] {
+  --bg: var(--color-background-primary, #15171b);
+  --surface: var(--color-background-secondary, #1f2228);
+  --text: var(--color-text-primary, #f2f3f5);
+  --muted: var(--color-text-secondary, #b3b9c4);
+  --border: var(--color-border-primary, #3a3f48);
+  --accent: #7cb4ff;
+  --ok-bg: #12351f; --ok-fg: #b7f0c8;
+  --warn-bg: #3d2e07; --warn-fg: #fde68a;
+  --bad-bg: #3f1414; --bad-fg: #fecaca;
+  --unk-bg: #2a2e35; --unk-fg: #d1d5db;
+  --deal-bg: #c084fc; --deal-fg: #1b0627;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 var(--font); }
+a2ui-surface { display: block; padding: 8px; max-width: 100%; overflow-wrap: anywhere; }
+h2, h3, p { margin: 0; }
+.heading { font-size: 1.15rem; margin-bottom: 8px; }
+.group__items { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.group__items > .note, .group__items > .text, .group__items > .group { grid-column: 1 / -1; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.card--deal { border-color: var(--deal-bg); }
+.card__title { font-size: 1rem; }
+.card__sub, .muted { color: var(--muted); font-size: 0.9em; }
+.card__body { display: flex; flex-direction: column; gap: 8px; }
+.card__actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
+.facts { margin: 0; display: grid; gap: 2px; }
+.fact { display: flex; gap: 6px; }
+.fact dt { color: var(--muted); }
+.fact dt::after { content: ":"; }
+.fact dd { margin: 0; }
+.features, .classes, .routes__list { margin: 0; padding-left: 18px; }
+.stations { margin: 4px 0 0; padding-left: 20px; color: var(--muted); }
+.note { font-size: 0.85em; color: var(--muted); font-style: italic; }
+.price { border-top: 1px dashed var(--border); padding-top: 6px; display: flex; flex-direction: column; gap: 4px; }
+.price__title { font-weight: 600; }
+.price__line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.price__amount { font-weight: 600; }
+.price__badges { display: flex; gap: 6px; }
+.stale { color: var(--warn-fg); background: var(--warn-bg); padding: 1px 6px; border-radius: 4px; width: fit-content; font-size: 0.85em; }
+.status, .deal, .project-status { display: inline-flex; gap: 4px; align-items: center; padding: 1px 8px; border-radius: 999px; font-size: 0.85em; font-weight: 600; width: fit-content; }
+.status--available { background: var(--ok-bg); color: var(--ok-fg); }
+.status--limited { background: var(--warn-bg); color: var(--warn-fg); }
+.status--sold-out { background: var(--bad-bg); color: var(--bad-fg); }
+.status--unknown { background: var(--unk-bg); color: var(--unk-fg); }
+.deal { background: var(--deal-bg); color: var(--deal-fg); }
+.project-status { background: var(--unk-bg); color: var(--unk-fg); }
+.project-status--under-construction, .project-status--testing { background: var(--ok-bg); color: var(--ok-fg); }
+.project-status--delayed { background: var(--warn-bg); color: var(--warn-fg); }
+.link { color: var(--accent); font-weight: 600; }
+.link::after { content: " ↗"; }
+.action { font: inherit; cursor: pointer; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 6px; padding: 4px 10px; }
+.action:hover { background: var(--accent); color: var(--bg); }
+.action:focus-visible, .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.surface__nav { margin-bottom: 8px; }
+.surface__status { margin-bottom: 8px; padding: 6px 8px; border-radius: 6px; background: var(--unk-bg); color: var(--unk-fg); }
+.surface__status[data-kind="error"] { background: var(--bad-bg); color: var(--bad-fg); }
+.routes { display: flex; flex-direction: column; gap: 4px; }

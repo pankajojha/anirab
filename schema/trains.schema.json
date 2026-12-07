@@ -1,0 +1,224 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_Train",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Train"
+  },
+  "definitions": {
+    "Comfort": {
+      "description": "Quality summary: a 1..=5 comfort rating and where it came from (Req 2.5).",
+      "type": "object",
+      "required": [
+        "rating",
+        "source"
+      ],
+      "properties": {
+        "rating": {
+          "$ref": "#/definitions/ComfortRating"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HttpsUrl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "ComfortRating": {
+      "description": "Comfort rating from 1 to 5",
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 1.0
+    },
+    "HttpsUrl": {
+      "description": "Absolute URL with the https scheme",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "IsoAlpha2": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "ServiceClass": {
+      "type": "object",
+      "required": [
+        "description",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "amenities": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Train": {
+      "type": "object",
+      "required": [
+        "id",
+        "last_verified",
+        "name",
+        "operator_id",
+        "primary_currency",
+        "served_countries",
+        "slug",
+        "source_url",
+        "type"
+      ],
+      "properties": {
+        "booking_url": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/HttpsUrl"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "comfort": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Comfort"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "features": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "former_project_id": {
+          "description": "Development_Project this Train came from (Req 4.7).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "introduced_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "int32"
+        },
+        "last_verified": {
+          "type": "string",
+          "format": "date"
+        },
+        "name": {
+          "type": "string"
+        },
+        "operator_id": {
+          "type": "string"
+        },
+        "primary_currency": {
+          "description": "ISO 4217 currency code used to compare this train's prices.",
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "route_ids": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "served_countries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IsoAlpha2"
+          }
+        },
+        "service_classes": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceClass"
+          }
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "source_url": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "top_speed_kmh": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "format": "uint32",
+          "minimum": 0.0
+        },
+        "type": {
+          "$ref": "#/definitions/TrainType"
+        }
+      },
+      "additionalProperties": false
+    },
+    "TrainType": {
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": [
+            "high_speed",
+            "intercity",
+            "regional",
+            "maglev",
+            "commuter",
+            "heritage"
+          ]
+        },
+        {
+          "description": "Sleeper / overnight.",
+          "type": "string",
+          "enum": [
+            "sleeper"
+          ]
+        },
+        {
+          "description": "Luxury / tourist.",
+          "type": "string",
+          "enum": [
+            "luxury"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_RawPriceRecord",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/RawPriceRecord"
+  },
+  "definitions": {
+    "AvailabilityStatus": {
+      "type": "string",
+      "enum": [
+        "available",
+        "limited",
+        "sold_out",
+        "unknown"
+      ]
+    },
+    "RawPriceRecord": {
+      "description": "A fare observation as returned by a Provider, before validation.",
+      "type": "object",
+      "required": [
+        "currency",
+        "min",
+        "route_id",
+        "service_class_id"
+      ],
+      "properties": {
+        "availability": {
+          "default": "unknown",
+          "allOf": [
+            {
+              "$ref": "#/definitions/AvailabilityStatus"
+            }
+          ]
+        },
+        "currency": {
+          "type": "string"
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min": {
+          "type": "number",
+          "format": "double"
+        },
+        "promotion": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "route_id": {
+          "type": "string"
+        },
+        "service_class_id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

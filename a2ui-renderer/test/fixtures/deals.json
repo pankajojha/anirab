@@ -1,0 +1,94 @@
+{
+  "root": {
+    "component": "Text",
+    "props": {
+      "text": "2 deals",
+      "variant": "heading"
+    },
+    "children": [
+      {
+        "component": "PriceCell",
+        "props": {
+          "action": {
+            "arguments": {
+              "slug": "ice"
+            },
+            "tool": "get_train"
+          },
+          "availability": "sold_out",
+          "availability_label": "Sold out",
+          "currency": "EUR",
+          "is_deal": true,
+          "max": 79.0,
+          "min": 29.0,
+          "note": "Prices are indicative. The final fare is set on the operator website.",
+          "retrieved_at": "2025-01-09T22:00:00+00:00",
+          "route": "Frankfurt (Main) Hbf → Paris Est",
+          "route_id": "r2",
+          "savings_pct": 31.0,
+          "service_class": "Standard",
+          "service_class_id": "std",
+          "slug": "ice",
+          "stale": false,
+          "text": "EUR 29.00–79.00",
+          "train": "ICE 3"
+        },
+        "children": [
+          {
+            "component": "DealBadge",
+            "props": {
+              "label": "Deal",
+              "savings_pct": 31.0,
+              "text": "Deal −31%"
+            }
+          }
+        ]
+      },
+      {
+        "component": "PriceCell",
+        "props": {
+          "action": {
+            "arguments": {
+              "slug": "tgv"
+            },
+            "tool": "get_train"
+          },
+          "availability": "available",
+          "availability_label": "Available",
+          "currency": "EUR",
+          "is_deal": true,
+          "max": 89.0,
+          "min": 39.0,
+          "note": "Prices are indicative. The final fare is set on the operator website.",
+          "retrieved_at": "2025-01-09T23:00:00+00:00",
+          "route": "Paris Est → Frankfurt (Main) Hbf",
+          "route_id": "r1",
+          "savings_pct": 22.0,
+          "service_class": "Standard",
+          "service_class_id": "std",
+          "slug": "tgv",
+          "stale": false,
+          "text": "EUR 39.00–89.00",
+          "train": "TGV inOui"
+        },
+        "children": [
+          {
+            "component": "DealBadge",
+            "props": {
+              "label": "Deal",
+              "savings_pct": 22.0,
+              "text": "Deal −22%"
+            }
+          }
+        ]
+      },
+      {
+        "component": "Text",
+        "props": {
+          "text": "Prices are indicative. The final fare is set on the operator website.",
+          "variant": "note"
+        }
+      }
+    ]
+  }
+}

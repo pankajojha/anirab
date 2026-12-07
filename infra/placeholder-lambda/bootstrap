@@ -1,0 +1,5 @@
+#!/bin/sh
+# Placeholder used only when Rust bundling is skipped (-c skipBundling=true or
+# -c offline=true). Never deployed to production: real synth uses RustFunction.
+echo "placeholder lambda: build with cargo-lambda for a real deployment" >&2
+exit 1

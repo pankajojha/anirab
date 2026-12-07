@@ -1,0 +1,165 @@
+[
+  {
+    "id": "jr-central",
+    "name": "Central Japan Railway Company (JR Central)",
+    "homepage_url": "https://global.jr-central.co.jp/en/",
+    "countries": [
+      "JP"
+    ]
+  },
+  {
+    "id": "jr-east",
+    "name": "East Japan Railway Company (JR East)",
+    "homepage_url": "https://www.jreast.co.jp",
+    "countries": [
+      "JP"
+    ]
+  },
+  {
+    "id": "china-railway",
+    "name": "China State Railway Group",
+    "homepage_url": "https://www.12306.cn/en/index.html",
+    "countries": [
+      "CN"
+    ]
+  },
+  {
+    "id": "sncf-voyageurs",
+    "name": "SNCF Voyageurs",
+    "homepage_url": "https://www.sncf.com/en",
+    "countries": [
+      "FR"
+    ]
+  },
+  {
+    "id": "eurostar",
+    "name": "Eurostar",
+    "homepage_url": "https://www.eurostar.com",
+    "countries": [
+      "GB",
+      "FR",
+      "BE"
+    ]
+  },
+  {
+    "id": "deutsche-bahn",
+    "name": "Deutsche Bahn",
+    "homepage_url": "https://www.bahn.com",
+    "countries": [
+      "DE"
+    ]
+  },
+  {
+    "id": "renfe",
+    "name": "Renfe",
+    "homepage_url": "https://www.renfe.com",
+    "countries": [
+      "ES"
+    ]
+  },
+  {
+    "id": "iryo",
+    "name": "iryo (ILSA)",
+    "homepage_url": "https://iryo.eu",
+    "countries": [
+      "ES"
+    ]
+  },
+  {
+    "id": "trenitalia",
+    "name": "Trenitalia",
+    "homepage_url": "https://www.trenitalia.com",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "id": "italo",
+    "name": "Italo (Nuovo Trasporto Viaggiatori)",
+    "homepage_url": "https://www.italotreno.com",
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "id": "avanti-west-coast",
+    "name": "Avanti West Coast",
+    "homepage_url": "https://www.avantiwestcoast.co.uk",
+    "countries": [
+      "GB"
+    ]
+  },
+  {
+    "id": "lner",
+    "name": "London North Eastern Railway (LNER)",
+    "homepage_url": "https://www.lner.co.uk",
+    "countries": [
+      "GB"
+    ]
+  },
+  {
+    "id": "caledonian-sleeper",
+    "name": "Caledonian Sleeper",
+    "homepage_url": "https://www.sleeper.scot",
+    "countries": [
+      "GB"
+    ]
+  },
+  {
+    "id": "glacier-express-ag",
+    "name": "Glacier Express AG",
+    "homepage_url": "https://www.glacierexpress.ch/en/",
+    "countries": [
+      "CH"
+    ]
+  },
+  {
+    "id": "rhb",
+    "name": "Rhaetian Railway (RhB)",
+    "homepage_url": "https://www.rhb.ch/en/",
+    "countries": [
+      "CH",
+      "IT"
+    ]
+  },
+  {
+    "id": "indian-railways",
+    "name": "Indian Railways",
+    "homepage_url": "https://indianrailways.gov.in",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "id": "korail",
+    "name": "Korail",
+    "homepage_url": "https://info.korail.com",
+    "countries": [
+      "KR"
+    ]
+  },
+  {
+    "id": "sr-corp",
+    "name": "SR Corporation",
+    "homepage_url": "https://etk.srail.kr",
+    "countries": [
+      "KR"
+    ]
+  },
+  {
+    "id": "amtrak",
+    "name": "Amtrak",
+    "homepage_url": "https://www.amtrak.com",
+    "countries": [
+      "US"
+    ]
+  },
+  {
+    "id": "brightline",
+    "name": "Brightline",
+    "homepage_url": "https://www.gobrightline.com",
+    "countries": [
+      "US"
+    ]
+  }
+]

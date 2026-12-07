@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HistorySnapshot",
+  "description": "One day of Price_History, stored as `history/YYYY-MM-DD.json`.",
+  "type": "object",
+  "required": [
+    "date",
+    "records"
+  ],
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PriceRecord"
+      }
+    }
+  },
+  "definitions": {
+    "AvailabilityStatus": {
+      "type": "string",
+      "enum": [
+        "available",
+        "limited",
+        "sold_out",
+        "unknown"
+      ]
+    },
+    "PriceRecord": {
+      "description": "A validated fare observation (Req 9.4).",
+      "type": "object",
+      "required": [
+        "availability",
+        "currency",
+        "min",
+        "promotion",
+        "provider_id",
+        "retrieved_at",
+        "route_id",
+        "service_class_id"
+      ],
+      "properties": {
+        "availability": {
+          "$ref": "#/definitions/AvailabilityStatus"
+        },
+        "currency": {
+          "description": "ISO 4217 code.",
+          "type": "string"
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min": {
+          "type": "number",
+          "format": "double"
+        },
+        "promotion": {
+          "type": "boolean"
+        },
+        "provider_id": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "route_id": {
+          "type": "string"
+        },
+        "service_class_id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

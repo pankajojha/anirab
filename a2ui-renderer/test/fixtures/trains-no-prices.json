@@ -1,0 +1,114 @@
+{
+  "root": {
+    "component": "Text",
+    "props": {
+      "text": "2 trains",
+      "variant": "heading"
+    },
+    "children": [
+      {
+        "component": "TrainCard",
+        "props": {
+          "action": {
+            "arguments": {
+              "slug": "tgv"
+            },
+            "tool": "get_train"
+          },
+          "availability": [
+            "unknown"
+          ],
+          "availability_label": "Availability unknown",
+          "countries": [
+            "FR",
+            "DE"
+          ],
+          "has_deal": false,
+          "id": "tgv",
+          "introduced": "2007",
+          "name": "TGV inOui",
+          "operator": "Rail Co",
+          "operator_link": {
+            "label": "Official booking page",
+            "url": "https://rail.example/book"
+          },
+          "price_note": "Prices are indicative. The final fare is set on the operator website.",
+          "slug": "tgv",
+          "top_speed": "320 km/h (199 mph)",
+          "top_speed_kmh": 320,
+          "top_speed_mph": 199,
+          "type": "high_speed",
+          "type_label": "High-speed"
+        },
+        "children": [
+          {
+            "component": "PriceCell",
+            "props": {
+              "availability": "unknown",
+              "availability_label": "Availability unknown",
+              "label": "From",
+              "note": "Prices are indicative. The final fare is set on the operator website.",
+              "stale": false,
+              "text": "Price not available"
+            }
+          }
+        ]
+      },
+      {
+        "component": "TrainCard",
+        "props": {
+          "action": {
+            "arguments": {
+              "slug": "ice"
+            },
+            "tool": "get_train"
+          },
+          "availability": [
+            "unknown"
+          ],
+          "availability_label": "Availability unknown",
+          "countries": [
+            "DE",
+            "FR"
+          ],
+          "has_deal": false,
+          "id": "ice",
+          "introduced": "2007",
+          "name": "ICE 3",
+          "operator": "Rail Co",
+          "operator_link": {
+            "label": "Operator website",
+            "url": "https://rail.example/"
+          },
+          "price_note": "Prices are indicative. The final fare is set on the operator website.",
+          "slug": "ice",
+          "top_speed": "320 km/h (199 mph)",
+          "top_speed_kmh": 320,
+          "top_speed_mph": 199,
+          "type": "high_speed",
+          "type_label": "High-speed"
+        },
+        "children": [
+          {
+            "component": "PriceCell",
+            "props": {
+              "availability": "unknown",
+              "availability_label": "Availability unknown",
+              "label": "From",
+              "note": "Prices are indicative. The final fare is set on the operator website.",
+              "stale": false,
+              "text": "Price not available"
+            }
+          }
+        ]
+      },
+      {
+        "component": "Text",
+        "props": {
+          "text": "Prices are indicative. The final fare is set on the operator website.",
+          "variant": "note"
+        }
+      }
+    ]
+  }
+}

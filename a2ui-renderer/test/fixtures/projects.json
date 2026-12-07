@@ -1,0 +1,38 @@
+{
+  "root": {
+    "component": "Text",
+    "props": {
+      "text": "1 train in development",
+      "variant": "heading"
+    },
+    "children": [
+      {
+        "component": "ProjectCard",
+        "props": {
+          "construction_start": "2024",
+          "country": "FR",
+          "country_name": "France",
+          "endpoints": [
+            "Bordeaux",
+            "Toulouse"
+          ],
+          "id": "lgv-so",
+          "name": "LGV Sud-Ouest",
+          "original_planned_completion": "2030-06",
+          "planned_completion": "2032",
+          "planned_top_speed": "320 km/h (199 mph)",
+          "planned_type": "high_speed",
+          "planned_type_label": "High-speed",
+          "project_link": {
+            "label": "Official project page",
+            "url": "https://project.example/"
+          },
+          "slug": "lgv-so",
+          "sponsor": "SNCF Réseau",
+          "status": "under_construction",
+          "status_label": "Under construction"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+[package]
+# Package name `core` matches the spec (`cargo test -p core`). The library is
+# named `atlas_core` so it never shadows Rust's built-in `core` crate.
+name = "core"
+description = "Shared domain types and pure logic for World Train Atlas"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "atlas_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "schema-export"
+path = "src/bin/schema_export.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+chrono.workspace = true
+url.workspace = true
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true

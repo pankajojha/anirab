@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PriceDataset",
+  "description": "Contents of `data/prices.json`: one record per route|class.",
+  "type": "object",
+  "required": [
+    "deal_threshold_pct",
+    "generated_at",
+    "records",
+    "schema_version"
+  ],
+  "properties": {
+    "deal_threshold_pct": {
+      "type": "number",
+      "format": "double"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PublishedPrice"
+      }
+    },
+    "schema_version": {
+      "description": "Always `crate::PRICE_DATASET_SCHEMA_VERSION`.",
+      "type": "integer",
+      "format": "uint8",
+      "minimum": 0.0
+    }
+  },
+  "definitions": {
+    "AvailabilityStatus": {
+      "type": "string",
+      "enum": [
+        "available",
+        "limited",
+        "sold_out",
+        "unknown"
+      ]
+    },
+    "DealReason": {
+      "oneOf": [
+        {
+          "description": "The Provider marked the record as a promotion.",
+          "type": "string",
+          "enum": [
+            "promotion"
+          ]
+        },
+        {
+          "description": "The minimum price is at least the threshold below the 30-day median.",
+          "type": "string",
+          "enum": [
+            "price_drop"
+          ]
+        }
+      ]
+    },
+    "PublishedPrice": {
+      "description": "A validated record as published in `data/prices.json`, with deal fields.",
+      "type": "object",
+      "required": [
+        "availability",
+        "currency",
+        "is_deal",
+        "min",
+        "promotion",
+        "provider_id",
+        "retrieved_at",
+        "route_id",
+        "service_class_id"
+      ],
+      "properties": {
+        "availability": {
+          "$ref": "#/definitions/AvailabilityStatus"
+        },
+        "currency": {
+          "description": "ISO 4217 code.",
+          "type": "string"
+        },
+        "deal_reason": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/DealReason"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "is_deal": {
+          "type": "boolean"
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "median_min_30d": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "min": {
+          "type": "number",
+          "format": "double"
+        },
+        "promotion": {
+          "type": "boolean"
+        },
+        "provider_id": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "route_id": {
+          "type": "string"
+        },
+        "savings_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "format": "double"
+        },
+        "service_class_id": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

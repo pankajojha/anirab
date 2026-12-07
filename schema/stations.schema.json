@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_Station",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Station"
+  },
+  "definitions": {
+    "IsoAlpha2": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "Station": {
+      "type": "object",
+      "required": [
+        "country",
+        "id",
+        "lat",
+        "lon",
+        "name"
+      ],
+      "properties": {
+        "country": {
+          "$ref": "#/definitions/IsoAlpha2"
+        },
+        "id": {
+          "type": "string"
+        },
+        "lat": {
+          "description": "WGS84 latitude, -90..=90 (Req 11.4).",
+          "type": "number",
+          "maximum": 90.0,
+          "minimum": -90.0
+        },
+        "lon": {
+          "description": "WGS84 longitude, -180..=180 (Req 11.4).",
+          "type": "number",
+          "maximum": 180.0,
+          "minimum": -180.0
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

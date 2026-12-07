@@ -1,0 +1,22 @@
+{
+  "name": "train-atlas-site-assets",
+  "private": true,
+  "description": "Tailwind build and vendored static assets for crates/site",
+  "type": "module",
+  "scripts": {
+    "css": "tailwindcss -i ./tailwind.css -o ./assets/tailwind.css --minify",
+    "map": "esbuild ./js/map.src.js --bundle --format=esm --minify --target=es2020 --outfile=./assets/js/map.js",
+    "vendor": "node ./scripts/vendor-assets.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "d3-geo": "3.1.2",
+    "d3-selection": "3.0.1",
+    "d3-zoom": "3.0.1",
+    "esbuild": "0.25.12",
+    "flag-icons": "7.6.0",
+    "tailwindcss": "4.3.5",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}

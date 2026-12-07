@@ -1,0 +1,695 @@
+[
+  {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "country": "JP",
+    "lat": 35.6812,
+    "lon": 139.7671
+  },
+  {
+    "id": "shinagawa",
+    "name": "Shinagawa",
+    "country": "JP",
+    "lat": 35.6285,
+    "lon": 139.7387
+  },
+  {
+    "id": "shin-yokohama",
+    "name": "Shin-Yokohama",
+    "country": "JP",
+    "lat": 35.5075,
+    "lon": 139.6176
+  },
+  {
+    "id": "nagoya",
+    "name": "Nagoya",
+    "country": "JP",
+    "lat": 35.1709,
+    "lon": 136.8815
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "country": "JP",
+    "lat": 34.9858,
+    "lon": 135.7588
+  },
+  {
+    "id": "shin-osaka",
+    "name": "Shin-Osaka",
+    "country": "JP",
+    "lat": 34.7335,
+    "lon": 135.5003
+  },
+  {
+    "id": "omiya",
+    "name": "Ōmiya",
+    "country": "JP",
+    "lat": 35.9064,
+    "lon": 139.6238
+  },
+  {
+    "id": "sendai",
+    "name": "Sendai",
+    "country": "JP",
+    "lat": 38.2601,
+    "lon": 140.8822
+  },
+  {
+    "id": "morioka",
+    "name": "Morioka",
+    "country": "JP",
+    "lat": 39.7016,
+    "lon": 141.1367
+  },
+  {
+    "id": "shin-aomori",
+    "name": "Shin-Aomori",
+    "country": "JP",
+    "lat": 40.827,
+    "lon": 140.6932
+  },
+  {
+    "id": "beijing-south",
+    "name": "Beijing South",
+    "country": "CN",
+    "lat": 39.8652,
+    "lon": 116.3786
+  },
+  {
+    "id": "jinan-west",
+    "name": "Jinan West",
+    "country": "CN",
+    "lat": 36.67,
+    "lon": 116.89
+  },
+  {
+    "id": "nanjing-south",
+    "name": "Nanjing South",
+    "country": "CN",
+    "lat": 31.9686,
+    "lon": 118.7978
+  },
+  {
+    "id": "shanghai-hongqiao",
+    "name": "Shanghai Hongqiao",
+    "country": "CN",
+    "lat": 31.1945,
+    "lon": 121.3205
+  },
+  {
+    "id": "beijing-west",
+    "name": "Beijing West",
+    "country": "CN",
+    "lat": 39.8946,
+    "lon": 116.322
+  },
+  {
+    "id": "zhengzhou-east",
+    "name": "Zhengzhou East",
+    "country": "CN",
+    "lat": 34.759,
+    "lon": 113.772
+  },
+  {
+    "id": "wuhan",
+    "name": "Wuhan",
+    "country": "CN",
+    "lat": 30.607,
+    "lon": 114.424
+  },
+  {
+    "id": "changsha-south",
+    "name": "Changsha South",
+    "country": "CN",
+    "lat": 28.149,
+    "lon": 113.064
+  },
+  {
+    "id": "guangzhou-south",
+    "name": "Guangzhou South",
+    "country": "CN",
+    "lat": 22.989,
+    "lon": 113.269
+  },
+  {
+    "id": "hangzhou-east",
+    "name": "Hangzhou East",
+    "country": "CN",
+    "lat": 30.291,
+    "lon": 120.213
+  },
+  {
+    "id": "paris-gare-de-lyon",
+    "name": "Paris Gare de Lyon",
+    "country": "FR",
+    "lat": 48.8443,
+    "lon": 2.3744
+  },
+  {
+    "id": "lyon-part-dieu",
+    "name": "Lyon Part-Dieu",
+    "country": "FR",
+    "lat": 45.7606,
+    "lon": 4.8594
+  },
+  {
+    "id": "avignon-tgv",
+    "name": "Avignon TGV",
+    "country": "FR",
+    "lat": 43.9218,
+    "lon": 4.786
+  },
+  {
+    "id": "marseille-saint-charles",
+    "name": "Marseille Saint-Charles",
+    "country": "FR",
+    "lat": 43.3027,
+    "lon": 5.3806
+  },
+  {
+    "id": "paris-est",
+    "name": "Paris Est",
+    "country": "FR",
+    "lat": 48.8768,
+    "lon": 2.3592
+  },
+  {
+    "id": "strasbourg",
+    "name": "Strasbourg",
+    "country": "FR",
+    "lat": 48.585,
+    "lon": 7.7349
+  },
+  {
+    "id": "paris-nord",
+    "name": "Paris Nord",
+    "country": "FR",
+    "lat": 48.8809,
+    "lon": 2.3553
+  },
+  {
+    "id": "lille-europe",
+    "name": "Lille Europe",
+    "country": "FR",
+    "lat": 50.6393,
+    "lon": 3.0757
+  },
+  {
+    "id": "brussels-midi",
+    "name": "Brussels-Midi",
+    "country": "BE",
+    "lat": 50.8357,
+    "lon": 4.3365
+  },
+  {
+    "id": "london-st-pancras",
+    "name": "London St Pancras International",
+    "country": "GB",
+    "lat": 51.532,
+    "lon": -0.1263
+  },
+  {
+    "id": "frankfurt-hbf",
+    "name": "Frankfurt (Main) Hbf",
+    "country": "DE",
+    "lat": 50.1071,
+    "lon": 8.6638
+  },
+  {
+    "id": "frankfurt-airport",
+    "name": "Frankfurt Airport long-distance station",
+    "country": "DE",
+    "lat": 50.053,
+    "lon": 8.5698
+  },
+  {
+    "id": "montabaur",
+    "name": "Montabaur",
+    "country": "DE",
+    "lat": 50.4446,
+    "lon": 7.8257
+  },
+  {
+    "id": "siegburg-bonn",
+    "name": "Siegburg/Bonn",
+    "country": "DE",
+    "lat": 50.794,
+    "lon": 7.203
+  },
+  {
+    "id": "koeln-hbf",
+    "name": "Köln Hbf",
+    "country": "DE",
+    "lat": 50.943,
+    "lon": 6.9589
+  },
+  {
+    "id": "berlin-hbf",
+    "name": "Berlin Hbf",
+    "country": "DE",
+    "lat": 52.5251,
+    "lon": 13.3694
+  },
+  {
+    "id": "erfurt-hbf",
+    "name": "Erfurt Hbf",
+    "country": "DE",
+    "lat": 50.9726,
+    "lon": 11.0384
+  },
+  {
+    "id": "nuernberg-hbf",
+    "name": "Nürnberg Hbf",
+    "country": "DE",
+    "lat": 49.4456,
+    "lon": 11.0827
+  },
+  {
+    "id": "muenchen-hbf",
+    "name": "München Hbf",
+    "country": "DE",
+    "lat": 48.1402,
+    "lon": 11.56
+  },
+  {
+    "id": "hamburg-hbf",
+    "name": "Hamburg Hbf",
+    "country": "DE",
+    "lat": 53.553,
+    "lon": 10.0069
+  },
+  {
+    "id": "hannover-hbf",
+    "name": "Hannover Hbf",
+    "country": "DE",
+    "lat": 52.3767,
+    "lon": 9.741
+  },
+  {
+    "id": "kassel-wilhelmshoehe",
+    "name": "Kassel-Wilhelmshöhe",
+    "country": "DE",
+    "lat": 51.313,
+    "lon": 9.4466
+  },
+  {
+    "id": "fulda",
+    "name": "Fulda",
+    "country": "DE",
+    "lat": 50.5546,
+    "lon": 9.6838
+  },
+  {
+    "id": "madrid-atocha",
+    "name": "Madrid Puerta de Atocha",
+    "country": "ES",
+    "lat": 40.4066,
+    "lon": -3.6892
+  },
+  {
+    "id": "zaragoza-delicias",
+    "name": "Zaragoza-Delicias",
+    "country": "ES",
+    "lat": 41.6582,
+    "lon": -0.9113
+  },
+  {
+    "id": "barcelona-sants",
+    "name": "Barcelona Sants",
+    "country": "ES",
+    "lat": 41.3791,
+    "lon": 2.1403
+  },
+  {
+    "id": "cordoba",
+    "name": "Córdoba",
+    "country": "ES",
+    "lat": 37.8885,
+    "lon": -4.7895
+  },
+  {
+    "id": "sevilla-santa-justa",
+    "name": "Sevilla-Santa Justa",
+    "country": "ES",
+    "lat": 37.3916,
+    "lon": -5.9754
+  },
+  {
+    "id": "milano-centrale",
+    "name": "Milano Centrale",
+    "country": "IT",
+    "lat": 45.4861,
+    "lon": 9.2046
+  },
+  {
+    "id": "bologna-centrale",
+    "name": "Bologna Centrale",
+    "country": "IT",
+    "lat": 44.5058,
+    "lon": 11.343
+  },
+  {
+    "id": "firenze-smn",
+    "name": "Firenze Santa Maria Novella",
+    "country": "IT",
+    "lat": 43.7765,
+    "lon": 11.248
+  },
+  {
+    "id": "roma-termini",
+    "name": "Roma Termini",
+    "country": "IT",
+    "lat": 41.901,
+    "lon": 12.5016
+  },
+  {
+    "id": "napoli-centrale",
+    "name": "Napoli Centrale",
+    "country": "IT",
+    "lat": 40.853,
+    "lon": 14.2722
+  },
+  {
+    "id": "tirano",
+    "name": "Tirano",
+    "country": "IT",
+    "lat": 46.2154,
+    "lon": 10.1656
+  },
+  {
+    "id": "london-euston",
+    "name": "London Euston",
+    "country": "GB",
+    "lat": 51.5282,
+    "lon": -0.1337
+  },
+  {
+    "id": "milton-keynes-central",
+    "name": "Milton Keynes Central",
+    "country": "GB",
+    "lat": 52.0344,
+    "lon": -0.7741
+  },
+  {
+    "id": "preston",
+    "name": "Preston",
+    "country": "GB",
+    "lat": 53.7565,
+    "lon": -2.7079
+  },
+  {
+    "id": "lancaster",
+    "name": "Lancaster",
+    "country": "GB",
+    "lat": 54.0487,
+    "lon": -2.8075
+  },
+  {
+    "id": "carlisle",
+    "name": "Carlisle",
+    "country": "GB",
+    "lat": 54.8906,
+    "lon": -2.9334
+  },
+  {
+    "id": "glasgow-central",
+    "name": "Glasgow Central",
+    "country": "GB",
+    "lat": 55.859,
+    "lon": -4.2581
+  },
+  {
+    "id": "london-kings-cross",
+    "name": "London King's Cross",
+    "country": "GB",
+    "lat": 51.5308,
+    "lon": -0.1238
+  },
+  {
+    "id": "york",
+    "name": "York",
+    "country": "GB",
+    "lat": 53.958,
+    "lon": -1.093
+  },
+  {
+    "id": "newcastle",
+    "name": "Newcastle",
+    "country": "GB",
+    "lat": 54.9683,
+    "lon": -1.6174
+  },
+  {
+    "id": "edinburgh-waverley",
+    "name": "Edinburgh Waverley",
+    "country": "GB",
+    "lat": 55.952,
+    "lon": -3.189
+  },
+  {
+    "id": "carstairs",
+    "name": "Carstairs",
+    "country": "GB",
+    "lat": 55.6909,
+    "lon": -3.6686
+  },
+  {
+    "id": "zermatt",
+    "name": "Zermatt",
+    "country": "CH",
+    "lat": 46.0244,
+    "lon": 7.7476
+  },
+  {
+    "id": "brig",
+    "name": "Brig",
+    "country": "CH",
+    "lat": 46.3195,
+    "lon": 7.9883
+  },
+  {
+    "id": "andermatt",
+    "name": "Andermatt",
+    "country": "CH",
+    "lat": 46.6357,
+    "lon": 8.5943
+  },
+  {
+    "id": "disentis",
+    "name": "Disentis/Mustér",
+    "country": "CH",
+    "lat": 46.7034,
+    "lon": 8.8545
+  },
+  {
+    "id": "chur",
+    "name": "Chur",
+    "country": "CH",
+    "lat": 46.8533,
+    "lon": 9.529
+  },
+  {
+    "id": "st-moritz",
+    "name": "St. Moritz",
+    "country": "CH",
+    "lat": 46.498,
+    "lon": 9.8458
+  },
+  {
+    "id": "poschiavo",
+    "name": "Poschiavo",
+    "country": "CH",
+    "lat": 46.3249,
+    "lon": 10.059
+  },
+  {
+    "id": "new-delhi",
+    "name": "New Delhi",
+    "country": "IN",
+    "lat": 28.643,
+    "lon": 77.2194
+  },
+  {
+    "id": "kanpur-central",
+    "name": "Kanpur Central",
+    "country": "IN",
+    "lat": 26.4545,
+    "lon": 80.3506
+  },
+  {
+    "id": "prayagraj-junction",
+    "name": "Prayagraj Junction",
+    "country": "IN",
+    "lat": 25.447,
+    "lon": 81.825
+  },
+  {
+    "id": "varanasi-junction",
+    "name": "Varanasi Junction",
+    "country": "IN",
+    "lat": 25.3268,
+    "lon": 82.9866
+  },
+  {
+    "id": "hazrat-nizamuddin",
+    "name": "Hazrat Nizamuddin",
+    "country": "IN",
+    "lat": 28.588,
+    "lon": 77.253
+  },
+  {
+    "id": "agra-cantt",
+    "name": "Agra Cantt",
+    "country": "IN",
+    "lat": 27.158,
+    "lon": 77.99
+  },
+  {
+    "id": "seoul",
+    "name": "Seoul",
+    "country": "KR",
+    "lat": 37.5547,
+    "lon": 126.9707
+  },
+  {
+    "id": "daejeon",
+    "name": "Daejeon",
+    "country": "KR",
+    "lat": 36.3324,
+    "lon": 127.4342
+  },
+  {
+    "id": "dongdaegu",
+    "name": "Dongdaegu",
+    "country": "KR",
+    "lat": 35.8797,
+    "lon": 128.6286
+  },
+  {
+    "id": "busan",
+    "name": "Busan",
+    "country": "KR",
+    "lat": 35.1151,
+    "lon": 129.0422
+  },
+  {
+    "id": "suseo",
+    "name": "Suseo",
+    "country": "KR",
+    "lat": 37.4875,
+    "lon": 127.1015
+  },
+  {
+    "id": "boston-south",
+    "name": "Boston South Station",
+    "country": "US",
+    "lat": 42.3522,
+    "lon": -71.0552
+  },
+  {
+    "id": "providence",
+    "name": "Providence",
+    "country": "US",
+    "lat": 41.8291,
+    "lon": -71.4133
+  },
+  {
+    "id": "new-haven-union",
+    "name": "New Haven Union Station",
+    "country": "US",
+    "lat": 41.2977,
+    "lon": -72.9266
+  },
+  {
+    "id": "new-york-penn",
+    "name": "New York Penn Station",
+    "country": "US",
+    "lat": 40.7506,
+    "lon": -73.9935
+  },
+  {
+    "id": "philadelphia-30th-street",
+    "name": "Philadelphia 30th Street Station",
+    "country": "US",
+    "lat": 39.9557,
+    "lon": -75.182
+  },
+  {
+    "id": "baltimore-penn",
+    "name": "Baltimore Penn Station",
+    "country": "US",
+    "lat": 39.3073,
+    "lon": -76.6156
+  },
+  {
+    "id": "washington-union",
+    "name": "Washington Union Station",
+    "country": "US",
+    "lat": 38.8973,
+    "lon": -77.0063
+  },
+  {
+    "id": "miami-central",
+    "name": "MiamiCentral",
+    "country": "US",
+    "lat": 25.7783,
+    "lon": -80.1956
+  },
+  {
+    "id": "fort-lauderdale",
+    "name": "Fort Lauderdale",
+    "country": "US",
+    "lat": 26.121,
+    "lon": -80.145
+  },
+  {
+    "id": "west-palm-beach",
+    "name": "West Palm Beach",
+    "country": "US",
+    "lat": 26.716,
+    "lon": -80.055
+  },
+  {
+    "id": "orlando-airport",
+    "name": "Orlando International Airport",
+    "country": "US",
+    "lat": 28.431,
+    "lon": -81.308
+  },
+  {
+    "id": "chicago-union",
+    "name": "Chicago Union Station",
+    "country": "US",
+    "lat": 41.8787,
+    "lon": -87.6403
+  },
+  {
+    "id": "denver-union",
+    "name": "Denver Union Station",
+    "country": "US",
+    "lat": 39.7527,
+    "lon": -105.0003
+  },
+  {
+    "id": "salt-lake-city",
+    "name": "Salt Lake City",
+    "country": "US",
+    "lat": 40.7623,
+    "lon": -111.9077
+  },
+  {
+    "id": "sacramento",
+    "name": "Sacramento Valley Station",
+    "country": "US",
+    "lat": 38.5843,
+    "lon": -121.5006
+  },
+  {
+    "id": "emeryville",
+    "name": "Emeryville",
+    "country": "US",
+    "lat": 37.8405,
+    "lon": -122.2919
+  }
+]

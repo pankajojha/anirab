@@ -1,0 +1,49 @@
+[package]
+name = "site"
+description = "World Train Atlas static website (Dioxus + rust-ui, SSG)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+# Two targets share one component tree:
+# - `site` (src/main.rs): the WASM client bundle built by `dx build --platform web`.
+#   It mounts interactive islands into the pre-rendered HTML.
+# - `prerender` (src/bin/prerender.rs, host only, feature `ssr`): renders every
+#   static route to `dist/**/index.html` with dioxus-ssr and assembles `dist/`.
+
+[lib]
+name = "site"
+path = "src/lib.rs"
+
+[[bin]]
+name = "site"
+path = "src/main.rs"
+
+[[bin]]
+name = "prerender"
+path = "src/bin/prerender.rs"
+required-features = ["ssr"]
+
+[features]
+default = []
+ssr = ["dioxus/ssr"]
+
+[dependencies]
+atlas-core.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+dioxus = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dioxus = { workspace = true, features = ["web"] }
+wasm-bindgen.workspace = true
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { workspace = true, features = ["Response", "EventTarget", "Location", "SvgElement"] }
+
+[build-dependencies]
+atlas-core.workspace = true

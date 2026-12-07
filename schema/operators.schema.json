@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Array_of_Operator",
+  "type": "array",
+  "items": {
+    "$ref": "#/definitions/Operator"
+  },
+  "definitions": {
+    "HttpsUrl": {
+      "description": "Absolute URL with the https scheme",
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "IsoAlpha2": {
+      "description": "ISO 3166-1 alpha-2 country code",
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "Operator": {
+      "type": "object",
+      "required": [
+        "countries",
+        "homepage_url",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "countries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/IsoAlpha2"
+          }
+        },
+        "homepage_url": {
+          "$ref": "#/definitions/HttpsUrl"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

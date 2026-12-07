@@ -1,0 +1,17 @@
+{
+  "name": "train-atlas-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "lighthouse": "lhci autorun",
+    "smoke": "bash ./smoke.sh"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.0"
+  }
+}
