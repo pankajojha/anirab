@@ -980,5 +980,660 @@
     "primary_currency": "USD",
     "source_url": "https://en.wikipedia.org/wiki/California_Zephyr",
     "last_verified": "2026-12-06"
+  },
+  {
+    "id": "rajdhani-express",
+    "slug": "rajdhani-express",
+    "name": "Rajdhani Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 1969,
+    "features": [
+      "Meals included in fare",
+      "Fully air-conditioned",
+      "Connects New Delhi with state capitals"
+    ],
+    "service_classes": [
+      {
+        "id": "1a",
+        "name": "First AC",
+        "description": "Air-conditioned two- and four-berth compartments.",
+        "amenities": []
+      },
+      {
+        "id": "2a",
+        "name": "Second AC",
+        "description": "Air-conditioned open bays with berths.",
+        "amenities": []
+      },
+      {
+        "id": "3a",
+        "name": "Third AC",
+        "description": "Air-conditioned open bays with berths.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "rajdhani-express-new-delhi-howrah"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Rajdhani_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "shatabdi-express",
+    "slug": "shatabdi-express",
+    "name": "Shatabdi Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 1988,
+    "features": [
+      "Same-day daytime intercity service",
+      "Meals included in fare",
+      "Air-conditioned chair cars"
+    ],
+    "service_classes": [
+      {
+        "id": "cc",
+        "name": "AC Chair Car",
+        "description": "Air-conditioned reclining seats.",
+        "amenities": []
+      },
+      {
+        "id": "ec",
+        "name": "Executive Chair Car",
+        "description": "Wider seats with more legroom.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "shatabdi-express-new-delhi-bhopal"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Shatabdi_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "duronto-express",
+    "slug": "duronto-express",
+    "name": "Duronto Express",
+    "operator_id": "indian-railways",
+    "type": "sleeper",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 140,
+    "introduced_year": 2009,
+    "features": [
+      "Long-distance non-stop or few-stop overnight service"
+    ],
+    "service_classes": [
+      {
+        "id": "1a",
+        "name": "First AC",
+        "description": "Air-conditioned compartments with berths.",
+        "amenities": []
+      },
+      {
+        "id": "2a",
+        "name": "Second AC",
+        "description": "Air-conditioned open bays with berths.",
+        "amenities": []
+      },
+      {
+        "id": "3a",
+        "name": "Third AC",
+        "description": "Air-conditioned open bays with berths.",
+        "amenities": []
+      },
+      {
+        "id": "sl",
+        "name": "Sleeper Class",
+        "description": "Non-air-conditioned berths.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "duronto-express-sealdah-new-delhi"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Duronto_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "garib-rath",
+    "slug": "garib-rath",
+    "name": "Garib Rath Express",
+    "operator_id": "indian-railways",
+    "type": "sleeper",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 2006,
+    "features": [
+      "Low-fare air-conditioned travel",
+      "Long-distance overnight service"
+    ],
+    "service_classes": [
+      {
+        "id": "3a",
+        "name": "Third AC",
+        "description": "Low-fare air-conditioned berths.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "garib-rath-saharsa-amritsar"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Garib_Rath_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "jan-shatabdi",
+    "slug": "jan-shatabdi",
+    "name": "Jan Shatabdi Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 2002,
+    "features": [
+      "Same-day daytime intercity service",
+      "Lower-fare version of the Shatabdi"
+    ],
+    "service_classes": [
+      {
+        "id": "cc",
+        "name": "AC Chair Car",
+        "description": "Air-conditioned reclining seats.",
+        "amenities": []
+      },
+      {
+        "id": "2s",
+        "name": "Second Sitting",
+        "description": "Non-air-conditioned seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "jan-shatabdi-howrah-patna"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Jan_Shatabdi_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "humsafar-express",
+    "slug": "humsafar-express",
+    "name": "Humsafar Express",
+    "operator_id": "indian-railways",
+    "type": "sleeper",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 2016,
+    "features": [
+      "Fully air-conditioned",
+      "Long-distance overnight service"
+    ],
+    "service_classes": [
+      {
+        "id": "3a",
+        "name": "Third AC",
+        "description": "Air-conditioned berths.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "humsafar-express-gorakhpur-anand-vihar"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Humsafar_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "tejas-express",
+    "slug": "tejas-express",
+    "name": "Tejas Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 2017,
+    "features": [
+      "Fully air-conditioned",
+      "Onboard catering",
+      "Operated with IRCTC"
+    ],
+    "service_classes": [
+      {
+        "id": "cc",
+        "name": "AC Chair Car",
+        "description": "Air-conditioned reclining seats.",
+        "amenities": []
+      },
+      {
+        "id": "ec",
+        "name": "Executive Chair Car",
+        "description": "Wider seats with more legroom.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "tejas-express-mumbai-madgaon"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Tejas_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "sampark-kranti-express",
+    "slug": "sampark-kranti-express",
+    "name": "Sampark Kranti Express",
+    "operator_id": "indian-railways",
+    "type": "intercity",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 130,
+    "introduced_year": 2004,
+    "features": [
+      "Fast connections to Delhi from many cities"
+    ],
+    "service_classes": [
+      {
+        "id": "2a",
+        "name": "Second AC",
+        "description": "Air-conditioned open bays with berths.",
+        "amenities": []
+      },
+      {
+        "id": "3a",
+        "name": "Third AC",
+        "description": "Air-conditioned open bays with berths.",
+        "amenities": []
+      },
+      {
+        "id": "sl",
+        "name": "Sleeper Class",
+        "description": "Non-air-conditioned berths.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "sampark-kranti-express-nizamuddin-yesvantpur"
+    ],
+    "booking_url": "https://www.irctc.co.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Sampark_Kranti_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "namo-bharat",
+    "slug": "namo-bharat",
+    "name": "Namo Bharat",
+    "operator_id": "ncrtc",
+    "type": "commuter",
+    "served_countries": [
+      "IN"
+    ],
+    "top_speed_kmh": 160,
+    "introduced_year": 2023,
+    "features": [
+      "Regional rapid rail",
+      "Automatic doors",
+      "Standard gauge, ETCS signalling"
+    ],
+    "service_classes": [
+      {
+        "id": "standard",
+        "name": "Standard",
+        "description": "Standard seating coaches.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "namo-bharat-sarai-kale-khan-modipuram"
+    ],
+    "booking_url": "https://www.ncrtc.in",
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Namo_Bharat",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "darjeeling-himalayan-railway",
+    "slug": "darjeeling-himalayan-railway",
+    "name": "Darjeeling Himalayan Railway",
+    "operator_id": "indian-railways",
+    "type": "heritage",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 1881,
+    "features": [
+      "UNESCO World Heritage Site",
+      "610 mm narrow gauge",
+      "Steam and diesel services"
+    ],
+    "service_classes": [
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Reserved seating on the Darjeeling toy train.",
+        "amenities": []
+      },
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Unreserved seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "darjeeling-himalayan-railway-njp-darjeeling"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Darjeeling_Himalayan_Railway",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "kalka-shimla-railway",
+    "slug": "kalka-shimla-railway",
+    "name": "Kalka-Shimla Railway",
+    "operator_id": "indian-railways",
+    "type": "heritage",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 1903,
+    "features": [
+      "UNESCO World Heritage Site",
+      "Narrow gauge mountain railway"
+    ],
+    "service_classes": [
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Reserved seating.",
+        "amenities": []
+      },
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Unreserved seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "kalka-shimla-railway-kalka-shimla"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Kalka%E2%80%93Shimla_Railway",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "nilgiri-mountain-railway",
+    "slug": "nilgiri-mountain-railway",
+    "name": "Nilgiri Mountain Railway",
+    "operator_id": "indian-railways",
+    "type": "heritage",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 1899,
+    "features": [
+      "UNESCO World Heritage Site",
+      "Only rack railway in India",
+      "Metre gauge"
+    ],
+    "service_classes": [
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Reserved seating.",
+        "amenities": []
+      },
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Reserved seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "nilgiri-mountain-railway-mettupalayam-udagamandalam"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Nilgiri_Mountain_Railway",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "matheran-hill-railway",
+    "slug": "matheran-hill-railway",
+    "name": "Matheran Hill Railway",
+    "operator_id": "indian-railways",
+    "type": "heritage",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 1907,
+    "features": [
+      "2 ft narrow gauge",
+      "Hill-station toy train"
+    ],
+    "service_classes": [
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Reserved seating.",
+        "amenities": []
+      },
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Unreserved seating.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "matheran-hill-railway-neral-matheran"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Matheran_Hill_Railway",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "palace-on-wheels",
+    "slug": "palace-on-wheels",
+    "name": "Palace on Wheels",
+    "operator_id": "indian-railways",
+    "type": "luxury",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 1982,
+    "features": [
+      "Luxury tourist train",
+      "Rajasthan itinerary",
+      "Operated with RTDC"
+    ],
+    "service_classes": [
+      {
+        "id": "deluxe",
+        "name": "Deluxe Cabin",
+        "description": "Private cabin with attached bath.",
+        "amenities": []
+      },
+      {
+        "id": "suite",
+        "name": "Super Deluxe Suite",
+        "description": "Larger private suite.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "palace-on-wheels-rajasthan"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Palace_on_Wheels",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "maharajas-express",
+    "slug": "maharajas-express",
+    "name": "Maharajas' Express",
+    "operator_id": "irctc",
+    "type": "luxury",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 2010,
+    "features": [
+      "Luxury tourist train",
+      "Multiple itineraries across India"
+    ],
+    "service_classes": [
+      {
+        "id": "deluxe",
+        "name": "Deluxe Cabin",
+        "description": "Private cabin.",
+        "amenities": []
+      },
+      {
+        "id": "suite",
+        "name": "Suite",
+        "description": "Private suite.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "maharajas-express-treasures-of-india"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Maharajas%27_Express",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "deccan-odyssey",
+    "slug": "deccan-odyssey",
+    "name": "Deccan Odyssey",
+    "operator_id": "indian-railways",
+    "type": "luxury",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 2004,
+    "features": [
+      "Luxury tourist train",
+      "Maharashtra itineraries",
+      "Operated with MTDC"
+    ],
+    "service_classes": [
+      {
+        "id": "deluxe",
+        "name": "Deluxe Cabin",
+        "description": "Private cabin.",
+        "amenities": []
+      },
+      {
+        "id": "suite",
+        "name": "Presidential Suite",
+        "description": "Largest suite.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "deccan-odyssey-maharashtra-splendour"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Deccan_Odyssey",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "golden-chariot",
+    "slug": "golden-chariot",
+    "name": "Golden Chariot",
+    "operator_id": "kstdc",
+    "type": "luxury",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 2008,
+    "features": [
+      "Luxury tourist train",
+      "Karnataka and Goa itinerary"
+    ],
+    "service_classes": [
+      {
+        "id": "deluxe",
+        "name": "Deluxe Cabin",
+        "description": "Private cabin.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "golden-chariot-pride-of-the-south"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Golden_Chariot",
+    "last_verified": "2026-12-07"
+  },
+  {
+    "id": "mumbai-suburban",
+    "slug": "mumbai-suburban",
+    "name": "Mumbai Suburban Railway",
+    "operator_id": "indian-railways",
+    "type": "commuter",
+    "served_countries": [
+      "IN"
+    ],
+    "introduced_year": 1853,
+    "features": [
+      "Electric multiple units",
+      "Western, Central and Harbour lines"
+    ],
+    "service_classes": [
+      {
+        "id": "first",
+        "name": "First Class",
+        "description": "Less crowded first-class coaches.",
+        "amenities": []
+      },
+      {
+        "id": "second",
+        "name": "Second Class",
+        "description": "Standard second-class coaches.",
+        "amenities": []
+      }
+    ],
+    "route_ids": [
+      "mumbai-suburban-csmt-kalyan",
+      "mumbai-suburban-churchgate-virar"
+    ],
+    "primary_currency": "INR",
+    "source_url": "https://en.wikipedia.org/wiki/Mumbai_Suburban_Railway",
+    "last_verified": "2026-12-07"
   }
 ]

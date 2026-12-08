@@ -4,6 +4,8 @@
 
 @source "./src/**/*.rs";
 @source "./components/**/*.rs";
+/* Classes used by the Worker-rendered India timetable pages (edge/src). */
+@source "../../edge/src/**/*.ts";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -17,27 +19,74 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-:root {
+/* ------------------------------------------------------------------------
+   Themes. Every theme is one set of custom properties on html[data-theme].
+   Purple is the default (also the no-JavaScript look): the `:root` block
+   below holds the shared, non-themed tokens plus the Purple palette.
+   /assets/theme.js sets data-theme from localStorage before first paint.
+   Check the numbers with `npm run contrast` (scripts/check-contrast.mjs
+   parses this file; it fails the build if a pair drops below its minimum).
+
+   Contrast ratios (WCAG 2.2 relative luminance). Text pairs need >= 4.5:1,
+   UI pairs (focus ring, input border, logo mark) >= 3:1.
+   Pair                          Purple Midnight Light  Teal  Sunset
+   foreground / background          13.1    15.8    17.1    13.0    13.9
+   card-foreground / card           17.7    14.3    17.9    15.9    17.0
+   muted-foreground / background    7.2     9.1     7.2     6.8     7.9
+   muted-foreground / card          9.7     8.2     7.6     8.3     9.7
+   muted-foreground / muted         8.5     7.4     6.9     7.6     8.8
+   card-foreground / muted          15.5    12.8    16.3    14.4    15.5
+   secondary-foreground / secondary 9.7     10.0    14.5    10.9    12.0
+   accent-foreground / accent       12.9    11.4    16.3    13.9    14.6
+   primary-foreground / primary     9.0     10.3    14.6    7.5     6.2
+   link / background                6.7     10.3    6.4     5.6     5.8
+   link / card                      9.0     9.2     6.7     6.8     7.1
+   header-foreground / header       14.0    16.6    17.9    9.4     8.4
+   header-foreground / header-hover 10.6    13.0    16.3    6.4     6.4
+   header-foreground / header-current8.1     10.0    14.5    5.1     5.2
+   hero-foreground / hero-from      11.0    14.3    13.0    9.4     7.5
+   hero-foreground / hero-to        7.0     10.3    13.5    5.5     5.0
+   ring / background (UI)           8.1     11.3    6.4     7.8     8.6
+   ring / card (UI)                 11.0    10.2    6.7     9.6     10.5
+   header-ring / header (UI)        11.3    11.9    6.7     7.5     6.7
+   input / background (UI)          3.7     4.6     4.5     3.7     4.1
+   input / card (UI)                5.0     4.2     4.8     4.5     5.0
+   logo-heart / header (UI)         5.7     8.1     4.6     4.4     5.0
+   ------------------------------------------------------------------------ */
+:root,
+html[data-theme="purple"] {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.92 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  /* Darker than upstream (0.556) so small text keeps >= 4.5:1 on muted backgrounds. */
-  --muted-foreground: oklch(0.48 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  color-scheme: light;
+  --background: #e4d9f7;
+  --foreground: #1e0f3a;
+  --card: #ffffff;
+  --card-foreground: #1e0f3a;
+  --primary: #5b21b6;
+  --primary-foreground: #ffffff;
+  --secondary: #d2c2f0;
+  --secondary-foreground: #2a1450;
+  --muted: #f3edfc;
+  --muted-foreground: #4c3a73;
+  --accent: #ece3fb;
+  --accent-foreground: #2a1450;
+  --border: #b9a5e0;
+  --input: #7b5fb8;
+  --ring: #4c1d95;
+  --link: #5b21b6;
+  --header: #3b0f72;
+  --header-foreground: #ffffff;
+  --header-hover: #55208f;
+  --header-current: #6b2fa8;
+  --header-ring: #fde68a;
+  --header-border: #8f63cf;
+  --hero-from: #4c1d95;
+  --hero-to: #7e22ce;
+  --hero-foreground: #ffffff;
+  --logo-heart: #ff7aa8;
+  /* Non-themed status tokens. */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-light: oklch(0.95 0.08 27.325);
   --destructive-dark: oklch(0.35 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.8 0 0);
-  --ring: oklch(0.45 0.15 250);
   --success-light: oklch(0.95 0.08 145);
   --success-dark: oklch(0.35 0.16 145);
   --warning-light: oklch(0.95 0.08 55);
@@ -45,7 +94,122 @@
   --info-light: oklch(0.95 0.08 250);
   --info-dark: oklch(0.35 0.18 250);
 }
-
+html[data-theme="midnight"] {
+  color-scheme: dark;
+  --background: #0b1020;
+  --foreground: #e8eaf8;
+  --card: #151b30;
+  --card-foreground: #e8eaf8;
+  --primary: #9fbfff;
+  --primary-foreground: #0b1020;
+  --secondary: #2a3558;
+  --secondary-foreground: #e8eaf8;
+  --muted: #1c2440;
+  --muted-foreground: #aab3d6;
+  --accent: #222c4d;
+  --accent-foreground: #e8eaf8;
+  --border: #34406a;
+  --input: #6d7cab;
+  --ring: #fbbf24;
+  --link: #9fbfff;
+  --header: #060913;
+  --header-foreground: #e8eaf8;
+  --header-hover: #1a2240;
+  --header-current: #2a3558;
+  --header-ring: #fbbf24;
+  --header-border: #4a5788;
+  --hero-from: #1e1b4b;
+  --hero-to: #312e81;
+  --hero-foreground: #f1f2fc;
+  --logo-heart: #ff7aa8;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --primary: #1e293b;
+  --primary-foreground: #ffffff;
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --border: #cbd5e1;
+  --input: #64748b;
+  --ring: #1d4ed8;
+  --link: #1d4ed8;
+  --header: #ffffff;
+  --header-foreground: #0f172a;
+  --header-hover: #f1f5f9;
+  --header-current: #e2e8f0;
+  --header-ring: #1d4ed8;
+  --header-border: #94a3b8;
+  --hero-from: #e0e7ff;
+  --hero-to: #f3e8ff;
+  --hero-foreground: #1e1b4b;
+  --logo-heart: #db2777;
+}
+html[data-theme="teal"] {
+  color-scheme: light;
+  --background: #d3eeea;
+  --foreground: #052725;
+  --card: #ffffff;
+  --card-foreground: #052725;
+  --primary: #0f5f5a;
+  --primary-foreground: #ffffff;
+  --secondary: #b3dfd9;
+  --secondary-foreground: #052725;
+  --muted: #eaf7f5;
+  --muted-foreground: #2c5553;
+  --accent: #e2f4f1;
+  --accent-foreground: #052725;
+  --border: #86c4bd;
+  --input: #3a827c;
+  --ring: #064e4a;
+  --link: #0b6660;
+  --header: #0b4f4b;
+  --header-foreground: #ffffff;
+  --header-hover: #146a65;
+  --header-current: #1a7a74;
+  --header-ring: #fde68a;
+  --header-border: #5fb3ab;
+  --hero-from: #0b4f4b;
+  --hero-to: #0f766e;
+  --hero-foreground: #ffffff;
+  --logo-heart: #ff8fb0;
+}
+html[data-theme="sunset"] {
+  color-scheme: light;
+  --background: #ffe3d0;
+  --foreground: #35110a;
+  --card: #ffffff;
+  --card-foreground: #35110a;
+  --primary: #b3330b;
+  --primary-foreground: #ffffff;
+  --secondary: #ffcfae;
+  --secondary-foreground: #35110a;
+  --muted: #fff2e8;
+  --muted-foreground: #6e3419;
+  --accent: #ffeadb;
+  --accent-foreground: #35110a;
+  --border: #eeaa84;
+  --input: #a85a33;
+  --ring: #7a1d00;
+  --link: #a1300a;
+  --header: #8f2a0a;
+  --header-foreground: #ffffff;
+  --header-hover: #a8390f;
+  --header-current: #b84a1c;
+  --header-ring: #fde68a;
+  --header-border: #e0875f;
+  --hero-from: #9a2f0c;
+  --hero-to: #b45309;
+  --hero-foreground: #ffffff;
+  --logo-heart: #ffb3c8;
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -65,6 +229,17 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-header-hover: var(--header-hover);
+  --color-header-current: var(--header-current);
+  --color-header-ring: var(--header-ring);
+  --color-header-border: var(--header-border);
+  --color-link: var(--link);
+  --color-logo-heart: var(--logo-heart);
+  --color-hero-from: var(--hero-from);
+  --color-hero-to: var(--hero-to);
+  --color-hero-foreground: var(--hero-foreground);
   --color-success-light: var(--success-light);
   --color-success-dark: var(--success-dark);
   --color-warning-light: var(--warning-light);
@@ -90,6 +265,17 @@
   svg {
     max-width: 100%;
   }
+  /* Heading links (card titles) are stand-alone targets: keep them >= 24px tall. */
+  h2 > a,
+  h3 > a {
+    display: inline-block;
+    padding-block: 0.125rem;
+  }
+  /* theme.js swaps `no-js` for `js` in <head>. Controls that need script stay
+     hidden without it. */
+  html.no-js .js-only {
+    display: none;
+  }
   /* Hide the default disclosure marker on the mobile menu button. */
   summary::-webkit-details-marker {
     display: none;
@@ -110,17 +296,57 @@
 /* World_Map and CountryMap islands (src/map/). Colors are set by class, never
    by style attribute (CSP). Contrast (WCAG 1.4.11, >= 3:1):
    highlight #1d4ed8 vs land #d4d4d4 = 4.5:1, vs ocean #eef3f8 = 6.2:1;
-   focused #000 vs highlight = 3.1:1, vs land = 14:1; focus ring #facc15 on #000 = 14:1. */
+   focused #000 vs highlight = 3.1:1, vs land = 14:1; focus ring #facc15 on #000 = 14:1.
+   The map keeps the same light palette in every theme (the route palette below is
+   only verified against light land), so on Midnight it is a light panel; its frame
+   border uses --input (>= 3:1 against every theme background, table above).
+
+   Size: the island reserves its box before hydration with aspect-ratio (no layout
+   shift) and caps its height with --map-max-h (260px below 768px, 420px from
+   768px). Width = cap x aspect ratio, centered. */
 @layer components {
-  .map-frame {
+  .map-island {
+    --map-ar: 1.6;
+    --map-max-h: 260px;
     width: 100%;
+    max-width: calc(var(--map-max-h) * var(--map-ar));
+    margin-inline: auto;
+  }
+  /* Reserve the box until the SVG is in place. A block box does not grow past
+     its aspect-ratio height, so the reservation is dropped once the frame
+     exists (the SVG then keeps the same ratio by itself). */
+  .map-island:not(:has(.map-frame)) {
+    aspect-ratio: var(--map-ar);
+  }
+  .map-island[data-island="world-map"] {
+    --map-ar: 1.92; /* 960 x 500 */
+  }
+  @media (min-width: 48rem) {
+    .map-island {
+      --map-max-h: 420px;
+    }
+  }
+  /* Pre-hydration status text must not stretch the reserved box. */
+  .map-island > p {
+    padding: 0.5rem 0;
+  }
+  .map-frame {
+    position: relative;
+    width: 100%;
+  }
+  /* Zoom buttons float over the bottom-left corner so the island keeps the
+     height of the map alone. */
+  .map-controls {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
   }
   .map-svg {
     display: block;
     width: 100%;
     height: auto;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
+    border: 1px solid var(--input);
   }
   /* Only the map captures touch gestures, for d3-zoom pan and pinch (Req 12.4). */
   .map-zoom-area {
@@ -267,5 +493,551 @@
     border-color: var(--foreground);
     font-weight: 600;
     box-shadow: inset 0 0 0 1px var(--foreground);
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Shared component classes for server-rendered pages (the India timetable
+   pages built in edge/src). Use these instead of guessing Tailwind utilities;
+   they follow the active theme through the CSS variables above.
+
+     .tt-card        Bordered surface (card background and text colour).
+     .tt-table       Timetable <table>: full width, sticky header row, zebra
+                     rows, cell text wraps on narrow screens. Put the table in
+                     <div class="tt-table-wrap" tabindex="0" role="region"
+                     aria-label="..."> to get a keyboard-focusable horizontal
+                     scroll region (the header then sticks inside the region).
+     .tt-badge       Small pill label (status, class, day of week).
+     .tt-muted       De-emphasised text (muted-foreground).
+     .tt-link        Themed underlined link (link colour, visible focus ring).
+     .tt-grid        Responsive card grid: auto-fill columns of at least 16rem.
+     .tt-hero        Banner panel with the theme gradient and light text. Links
+                     inside inherit the banner text colour.
+   Contrast of the underlying pairs is in the table at the top of this file.
+   ------------------------------------------------------------------------ */
+@layer components {
+  .tt-card {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1rem;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  .tt-muted {
+    color: var(--muted-foreground);
+  }
+  .tt-link {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-radius: 0.25rem;
+  }
+  .tt-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .tt-link:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .tt-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+  }
+  .tt-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .tt-hero {
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    color: var(--hero-foreground);
+    border-radius: var(--radius-xl);
+    padding: clamp(1rem, 4vw, 2.5rem);
+  }
+  .tt-hero a:not(.tt-btn) {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .tt-table-wrap {
+    /* relative: makes the region the containing block of the .sr-only
+       caption and labels, so they cannot widen the page. */
+    position: relative;
+    overflow: auto;
+    max-width: 100%;
+    max-height: 75vh;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .tt-table-wrap:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .tt-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--card);
+    color: var(--card-foreground);
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .tt-table th,
+  .tt-table td {
+    padding: 0.5rem 0.625rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    /* Break only words that cannot fit (long station names), never times
+       such as 16:41 or short headers. */
+    overflow-wrap: break-word;
+  }
+  .tt-table thead th {
+    white-space: nowrap;
+  }
+  .tt-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--secondary);
+    color: var(--secondary-foreground);
+    font-weight: 600;
+  }
+  .tt-table tbody tr:nth-child(even) {
+    background: var(--muted);
+  }
+  @media (max-width: 40rem) {
+    .tt-table th,
+    .tt-table td {
+      padding: 0.375rem 0.375rem;
+      font-size: 0.8125rem;
+    }
+    /* Station or train names wrap so the time columns stay on screen. */
+    .tt-table tbody > tr > :nth-child(2) {
+      /* Table cells ignore max-width; a preferred width makes names wrap. */
+      width: 8rem;
+      min-width: 7rem;
+    }
+  }
+}
+
+/* Header, theme switcher, hero, lookup form, artwork (src/layout.rs, src/art.rs). */
+@layer components {
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    border-radius: var(--radius-md);
+    color: var(--header-foreground);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+  }
+  .logo-heart {
+    fill: var(--logo-heart);
+  }
+  .logo-train {
+    fill: #ffffff;
+  }
+  .logo-train-detail {
+    fill: #7a1d46;
+  }
+  .hdr-link {
+    display: block;
+    min-height: 2.25rem;
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.75rem;
+    color: var(--header-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .hdr-link:hover {
+    background: var(--header-hover);
+  }
+  .hdr-link[aria-current="page"] {
+    background: var(--header-current);
+  }
+  .hdr-focus:focus-visible {
+    outline: 2px solid var(--header-ring);
+    outline-offset: 2px;
+  }
+  .hdr-menu-btn {
+    display: flex;
+    min-height: 2.5rem;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--header-border);
+    border-radius: var(--radius-md);
+    padding: 0 0.75rem;
+    color: var(--header-foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .hdr-menu-btn:hover {
+    background: var(--header-hover);
+  }
+  .hdr-panel {
+    position: absolute;
+    right: 0;
+    z-index: 40;
+    margin-top: 0.5rem;
+    width: 16rem;
+    max-width: calc(100vw - 2rem);
+    border: 1px solid var(--header-border);
+    border-radius: var(--radius-md);
+    background: var(--header);
+    padding: 0.5rem;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+  .theme-switcher {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .theme-switcher legend {
+    padding: 0;
+    color: var(--header-foreground);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .theme-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .theme-opt {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    min-width: 2rem;
+    justify-content: center;
+    border-radius: 9999px;
+    padding: 0.125rem;
+    color: var(--header-foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .theme-opt-labelled {
+    border-radius: var(--radius-md);
+    padding: 0.25rem 0.5rem 0.25rem 0.25rem;
+    justify-content: flex-start;
+    flex: 1 1 45%;
+  }
+  .theme-opt input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .theme-opt:hover {
+    background: var(--header-hover);
+  }
+  .theme-opt:has(input:focus-visible) {
+    outline: 2px solid var(--header-ring);
+    outline-offset: 2px;
+  }
+  .theme-swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    border-radius: 9999px;
+    border: 2px solid var(--header-foreground);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+    color: transparent;
+  }
+  /* Selected: a check mark (not colour alone) and a thicker ring. */
+  .theme-opt:has(input:checked) .theme-swatch {
+    color: #ffffff;
+    text-shadow: 0 0 2px #000000, 0 0 2px #000000;
+    box-shadow: 0 0 0 2px var(--header), 0 0 0 4px var(--header-foreground);
+  }
+  /* Two-tone swatches: page colour over header colour. */
+  .theme-swatch-purple { background: linear-gradient(135deg, #e4d9f7 50%, #3b0f72 50%); }
+  .theme-swatch-midnight { background: linear-gradient(135deg, #0b1020 50%, #9fbfff 50%); }
+  .theme-swatch-light { background: linear-gradient(135deg, #ffffff 50%, #94a3b8 50%); }
+  .theme-swatch-teal { background: linear-gradient(135deg, #d3eeea 50%, #0b4f4b 50%); }
+  .theme-swatch-sunset { background: linear-gradient(135deg, #ffe3d0 50%, #8f2a0a 50%); }
+  /* The check mark sits on the page-colour half only for light halves; the
+     text-shadow keeps it visible on all five swatches. */
+
+  .tt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .tt-btn:hover {
+    filter: brightness(1.1);
+  }
+  .tt-btn:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .tt-lookup {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+  .tt-lookup label {
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .tt-lookup input {
+    flex: 1 1 8rem;
+    min-width: 0;
+    max-width: 14rem;
+    min-height: 2.5rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--card-foreground);
+    padding: 0.25rem 0.75rem;
+    font-size: 1rem;
+  }
+  .tt-lookup input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .hero-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+  }
+  .train-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .train-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 3;
+    object-fit: cover;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  /* The Deals strip fills in after the price JSON arrives: reserve its rows. */
+  .deals-slot {
+    min-height: 14rem;
+  }
+  @media (min-width: 48rem) {
+    .deals-slot {
+      min-height: 9rem;
+    }
+  }
+  .home-split {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (min-width: 75rem) {
+    .home-split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 52rem);
+    }
+  }
+  /* The filter panel starts open from 768px and collapsed below (src/pages/trains.rs). */
+  .filters-summary {
+    display: flex;
+    min-height: 2.5rem;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    background: var(--card);
+    color: var(--card-foreground);
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .filters-summary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Support form, docs page. Pages: src/pages/support.rs, src/pages/docs.rs. */
+@layer components {
+  .form-control {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--foreground);
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+  }
+  .form-control:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Honeypot: off-screen and clipped, still in the DOM for bots. A class, not
+     a style attribute (CSP). */
+  .hp-field {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: 1px solid transparent;
+  }
+  .btn-secondary {
+    background: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--input);
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-secondary:hover { background: var(--muted); }
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .docs-hero {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: var(--card-foreground);
+    padding: 1.5rem;
+  }
+  /* Code lives in a labelled, focusable region; long lines wrap so nothing
+     scrolls sideways on a phone. */
+  .code-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+  .code-region {
+    width: 100%;
+    max-width: 100%;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .code-region:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  .code-block {
+    margin: 0;
+    padding: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    -webkit-user-select: all;
+    user-select: all;
+  }
+  .inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.875em;
+    background: var(--muted);
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.3rem;
+    overflow-wrap: anywhere;
+  }
+  .client-card {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: var(--card-foreground);
+    padding: 1rem;
+  }
+  .steps {
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
+    list-style: decimal;
+    font-size: 0.875rem;
+  }
+  .steps > li + li {
+    margin-top: 0.375rem;
+  }
+  .docs-table {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    text-align: left;
+  }
+  .docs-table th,
+  .docs-table td {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .docs-table thead th {
+    background: var(--card);
   }
 }

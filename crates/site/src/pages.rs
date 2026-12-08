@@ -18,6 +18,11 @@ pub fn Page(route: SiteRoute) -> Element {
         SiteRoute::Train { slug } => rsx! { TrainPage { slug } },
         SiteRoute::InDevelopment => rsx! { InDevelopmentPage {} },
         SiteRoute::Deals => rsx! { DealsPage {} },
+        SiteRoute::Credits => rsx! { CreditsPage {} },
+        SiteRoute::Support => rsx! { SupportPage {} },
+        SiteRoute::SupportSent => rsx! { SupportSentPage {} },
+        SiteRoute::SupportError => rsx! { SupportErrorPage {} },
+        SiteRoute::Docs => rsx! { DocsPage {} },
         SiteRoute::NotFound => rsx! { NotFoundPage {} },
     };
     rsx! {
@@ -25,6 +30,7 @@ pub fn Page(route: SiteRoute) -> Element {
     }
 }
 
+pub mod lookup;
 pub mod home;
 pub use home::HomePage;
 
@@ -45,3 +51,9 @@ pub use deals::DealsPage;
 
 pub mod not_found;
 pub use not_found::NotFoundPage;
+pub mod credits;
+pub use credits::CreditsPage;
+pub mod support;
+pub use support::{SupportErrorPage, SupportPage, SupportSentPage};
+pub mod docs;
+pub use docs::DocsPage;

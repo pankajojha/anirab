@@ -1,4 +1,4 @@
-//! World Train Atlas static website.
+//! "i love train" static website (World Train Atlas).
 //!
 //! The same component tree is used twice:
 //! - the `prerender` binary (feature `ssr`) renders every [`routes::SiteRoute`]
@@ -9,12 +9,16 @@
 #[path = "../components/mod.rs"]
 pub mod components;
 
+pub mod art;
 pub mod catalog_data;
+pub mod gallery;
 pub mod islands;
 pub mod layout;
 pub mod links;
 pub mod litert;
 pub mod map;
+pub mod media;
+pub mod media_check;
 pub mod pages;
 pub mod prices;
 pub mod routes;

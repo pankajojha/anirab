@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "explainer",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/pankajojha/workspace/anirab-com/docs/architecture/candidate.archify.md",
+    "sha256": "e2c3e41aa65bc75d92218f6f9b2fdaa1224de12f1fc23732c4cd93fe1a43d65e",
+    "bytes": 13580
+  },
+  "artifact": {
+    "path": "/Users/pankajojha/workspace/anirab-com/docs/architecture/cloudflare-architecture.html",
+    "sha256": "21675fb64094ddfee72cc96fbd90896af794de15219b8b43e6ebbb822b7739a4",
+    "bytes": 1573890
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "not-run"
+  },
+  "diagnostics": [
+    {
+      "code": "explainer/writing-paragraph-length",
+      "severity": "warning",
+      "message": "This paragraph has 7 sentences and 104 reading units; long paragraphs are what the page should replace.",
+      "subject": {
+        "input": "/Users/pankajojha/workspace/anirab-com/docs/architecture/candidate.archify.md",
+        "line": 124,
+        "component": "prose",
+        "panelId": "timetable"
+      },
+      "evidence": {
+        "reason": "This paragraph has 7 sentences and 104 reading units; long paragraphs are what the page should replace.",
+        "example": "把并列要点写成列表，把先后动作写成 @steps，把方案差异写成对比表。 / Turn parallel points into a list, ordered actions into @steps and option differences into a comparison.",
+        "rule": "paragraph-length",
+        "units": 104,
+        "limit": 120
+      },
+      "supportedFixes": [
+        "Split the paragraph into a list, steps or a comparison; keep at most two or three short sentences of prose."
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/pankajojha/workspace/anirab-com/docs/architecture/cloudflare-architecture.finalize.json",
+    "summaryReceipt": "/Users/pankajojha/workspace/anirab-com/docs/architecture/cloudflare-architecture.finalize-summary.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-07T06:38:41.535Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1252,
+  "browserCheck": {
+    "requested": false,
+    "ran": false
+  }
+}

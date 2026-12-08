@@ -1,0 +1,23 @@
+{
+  "name": "train-atlas",
+  "private": true,
+  "type": "module",
+  "description": "World Train Atlas on Cloudflare: static site (Workers Static Assets), MCP server, KV prices, D1 history, daily Cron refresh",
+  "scripts": {
+    "build:wasm": "cargo build -p edge --release --target wasm32-unknown-unknown && cp ../target/wasm32-unknown-unknown/release/edge.wasm src/edge.wasm",
+    "build": "npm run build:wasm && npm run prepare:assets && cf build",
+    "dev": "npm run build:wasm && npm run prepare:assets && cf dev",
+    "deploy": "npm run build:wasm && npm run prepare:assets && cf deploy",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "cf workers types && tsc --noEmit",
+    "prepare:assets": "node scripts/prepare-assets.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.9",
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^24.19.4",
+    "cf": "^1.0.0-rc.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

@@ -280,17 +280,17 @@ Build the shared Rust `core` crate first (schemas, validation, pricing, deals, s
 - [x] 15. Checkpoint: infrastructure synthesizes and tests pass
   - Run `cargo test`, `cargo lambda build`, `cdk synth`, and `cdk test`; ask the user if questions arise.
 
-- [ ] 16. End-to-end, quality, MCP, and deployment checks
-  - [-] 16.1 Write Playwright end-to-end tests
+- [x] 16. End-to-end, quality, MCP, and deployment checks
+  - [x] 16.1 Write Playwright end-to-end tests
     - Country selection from index and World_Map, keyboard navigation, tooltips, legend emphasis, filters updating and restoring from the URL, touch pan and pinch
     - _Requirements: 1.3, 6.2, 6.3, 6.5, 7.4, 8.4, 12.4_
-  - [-] 16.2 Write responsive layout and accessibility tests
+  - [x] 16.2 Write responsive layout and accessibility tests
     - Viewports 320/768/1280/2560 px with no horizontal scroll; single-column cards and menu button under 768 px; `@axe-core/playwright` WCAG 2.2 AA on every page type
     - _Requirements: 12.1, 12.2, 12.3, 12.6_
-  - [-] 16.3 Add Lighthouse CI
+  - [x] 16.3 Add Lighthouse CI
     - Home page, mobile preset, assert performance ≥ 0.85
     - _Requirements: 12.5_
-  - [-] 16.4 Add the deploy and post-deploy smoke scripts
+  - [x] 16.4 Add the deploy and post-deploy smoke scripts
     - `deploy`: build core, site (SSG), MCP and refresh (`cargo lambda`), then `cdk deploy` with `alertEmail` context
     - `smoke`: HTTP → HTTPS, `www` → apex with path and query, security headers, 404 status for an unknown path, `/data/prices.json` returns 200 JSON, `POST /mcp` returns a JSON-RPC result and the `ui://` resource loads
     - _Requirements: 13.2, 13.5, 13.6, 13.7, 13.11, 14.1, 14.10, 9.6_

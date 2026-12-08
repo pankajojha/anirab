@@ -1,0 +1,25 @@
+[package]
+name = "edge"
+description = "World Train Atlas Cloudflare edge core: MCP JSON-RPC and price refresh compiled to a plain Wasm module for the Worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+# `cdylib` is the Wasm module the Worker imports (`edge/src/edge.wasm`);
+# `rlib` lets native tests call the same functions.
+[lib]
+name = "edge"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+atlas-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+
+[build-dependencies]
+atlas-core.workspace = true

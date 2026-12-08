@@ -94,7 +94,7 @@ fn one_page_per_country_and_train() {
     let cat = catalog();
 
     let mut missing = Vec::new();
-    for fixed in ["index.html", "trains/index.html", "in-development/index.html", "deals/index.html", "404.html"] {
+    for fixed in ["index.html", "trains/index.html", "in-development/index.html", "deals/index.html", "credits/index.html", "support/index.html", "support/sent/index.html", "support/error/index.html", "docs/index.html", "404.html"] {
         if !dist.join(fixed).is_file() {
             missing.push(fixed.to_owned());
         }
@@ -220,4 +220,83 @@ fn is_absolute_classifies_urls() {
     for rel in ["/trains", "train/eurostar", "#main", "?q=a:b", "/a:b", "", "data"] {
         assert!(!is_absolute(rel), "{rel}");
     }
+}
+
+/// Contract with the Worker that renders the India timetable pages: it fetches
+/// `/shell.html` and replaces the title and content markers. Also checks the
+/// theme script is wired into every page the way the CSP and no-flash design need.
+#[test]
+#[ignore = "needs `make build-site`; run via `make test-site-dist`"]
+fn shell_template_and_theme_script() {
+    let dist = dist_dir();
+    assert!(dist.join("assets/theme.js").is_file(), "assets/theme.js missing");
+    assert!(dist.join("assets/img/bullet.svg").is_file(), "artwork missing");
+    let shell = fs::read_to_string(dist.join("shell.html")).expect("shell.html");
+    assert!(shell.contains("<title>{{TITLE}} \u{b7} i love train</title>"), "title marker");
+    assert_eq!(shell.matches("<!--PAGE-CONTENT-->").count(), 1);
+    assert!(shell.contains("<meta name=\"robots\" content=\"noindex\">"));
+    let doc = Html::parse_document(&shell);
+    let main = doc.select(&Selector::parse("main#main").unwrap()).next().expect("main#main");
+    assert_eq!(main.inner_html(), "<!--PAGE-CONTENT-->", "main holds only the content marker");
+    for sel in ["header a[href=\"/\"][aria-label=\"i love train, home\"]", "header a[href=\"/in\"]", "footer", "input[data-theme-option]"] {
+        assert!(doc.select(&Selector::parse(sel).unwrap()).next().is_some(), "shell lacks {sel}");
+    }
+    for rel_path in html_files(&dist) {
+        let text = fs::read_to_string(dist.join(&rel_path)).unwrap();
+        let doc = Html::parse_document(&text);
+        let head_scripts: Vec<_> = doc.select(&Selector::parse("head script").unwrap()).collect();
+        // theme.js and boot.js everywhere; support.js / docs.js (deferred) only on their page.
+        let page_script = match rel_path.as_str() {
+            "support/index.html" => Some("/assets/support.js"),
+            "docs/index.html" => Some("/assets/docs.js"),
+            _ => None,
+        };
+        assert_eq!(head_scripts.len(), 2 + usize::from(page_script.is_some()), "{rel_path}: theme.js, boot.js and the page script");
+        if let Some(src) = page_script {
+            assert_eq!(head_scripts[2].value().attr("src"), Some(src), "{rel_path}");
+            assert!(head_scripts[2].value().attr("defer").is_some(), "{rel_path}: page script is deferred");
+            assert!(dist.join(src.trim_start_matches('/')).is_file(), "{src} missing from dist");
+        }
+        let theme = head_scripts[0].value();
+        assert_eq!(theme.attr("src"), Some("/assets/theme.js"), "{rel_path}");
+        assert!(theme.attr("type").is_none() && theme.attr("defer").is_none() && theme.attr("async").is_none(), "{rel_path}: theme.js must be a blocking classic script");
+        assert!(text.find("/assets/theme.js").unwrap() < text.find("/assets/tailwind.css").unwrap(), "{rel_path}");
+        assert!(!text.contains("World Train Atlas"), "{rel_path}: old brand");
+        assert!(text.contains("aria-label=\"i love train, home\""), "{rel_path}: logo name");
+    }
+}
+
+/// Photos, credits, support form and docs page in the built site.
+#[test]
+#[ignore = "needs `make build-site`; run via `make test-site-dist`"]
+fn media_support_and_docs_pages() {
+    let dist = dist_dir();
+    let read = |f: &str| fs::read_to_string(dist.join(f)).unwrap_or_else(|e| panic!("read {f}: {e}"));
+    let media: serde_json::Value = serde_json::from_str(&fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/media.json")).unwrap()).unwrap();
+    let credits = read("credits/index.html");
+    for (slug, entry) in media.as_object().unwrap() {
+        let page = read(&format!("train/{slug}/index.html"));
+        assert!(page.contains("Report a correction") && page.contains(&format!("/support?topic=data-correction&train={slug}")), "{slug}");
+        for p in entry["photos"].as_array().unwrap() {
+            for k in ["file", "thumb"] {
+                assert!(dist.join("assets").join(p[k].as_str().unwrap()).is_file(), "{slug}: {k}");
+            }
+            assert!(page.contains("via ") && page.contains(p["source_url"].as_str().unwrap()), "{slug}: credit line");
+            assert!(credits.contains(p["source_url"].as_str().unwrap()), "{slug}: on /credits");
+        }
+        if !entry["videos"].as_array().unwrap().is_empty() {
+            assert!(page.contains("Videos"), "{slug}: videos section");
+        }
+    }
+    let footer = read("index.html");
+    assert!(footer.contains("href=\"/support\"") && footer.contains("href=\"/credits\"") && footer.contains("href=\"/docs\""));
+    let support = Html::parse_document(&read("support/index.html"));
+    let form = Selector::parse("form[method=post][action=\"/api/support\"]").unwrap();
+    assert!(support.select(&form).next().is_some(), "support form");
+    assert!(!read("support/index.html").contains("mailto:"));
+    assert!(read("support/sent/index.html").contains("Thanks, we got your message"));
+    assert!(read("support/error/index.html").contains("Sorry, we could not send your message"));
+    assert!(read("docs/index.html").contains("https://anirab.com/mcp"));
+    let india = read("country/in/index.html");
+    assert!(india.contains("href=\"/in\"") && india.contains("href=\"/in/types\""));
 }

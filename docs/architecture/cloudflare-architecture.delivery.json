@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e4fb7bb5-672c-4d5d-a109-52a5facc2790",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "/Users/pankajojha/workspace/anirab-com/docs/architecture/candidate.archify.md",
+  "output": "/Users/pankajojha/workspace/anirab-com/docs/architecture/cloudflare-architecture.html",
+  "specification": {
+    "sha256": "e2c3e41aa65bc75d92218f6f9b2fdaa1224de12f1fc23732c4cd93fe1a43d65e",
+    "bytes": 13580
+  },
+  "artifact": {
+    "sha256": "21675fb64094ddfee72cc96fbd90896af794de15219b8b43e6ebbb822b7739a4",
+    "bytes": 1573890
+  },
+  "explainer": {
+    "preparedSha256": "9e68101c870bea74fa5aaa303ab160200d9d6cfedf9b16e7d10a8a7dcde19965",
+    "dependencies": [
+      {
+        "kind": "diagram-spec",
+        "id": "edge-map",
+        "inline": true,
+        "sha256": "c521aa1b3b4d9b598a52430a2a51846c4c6ec766949c5c8aeeecbbb3a9b97e3f",
+        "bytes": 2227
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "mcp-flow",
+        "inline": true,
+        "sha256": "d399234a7f565d60f7949f74133c9bb9be1827262e1c8aaf84fdaadaf47c3b82",
+        "bytes": 1276
+      },
+      {
+        "kind": "diagram-spec",
+        "id": "refresh-flow",
+        "inline": true,
+        "sha256": "e4f621da3ac89704670e1a5f68654330b8e8bb131b5ab4a935963b55db571f2c",
+        "bytes": 1345
+      }
+    ]
+  }
+}

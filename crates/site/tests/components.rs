@@ -345,3 +345,50 @@ fn project_status_badges_contain_text_for_every_status() {
         assert!(html.contains(&format!("Status: {}", project_status_label(s))), "{s:?}: {html}");
     }
 }
+
+// ---------------------------------------------------------------------------
+// Brand, theme switcher, nav, India lookup
+// ---------------------------------------------------------------------------
+
+#[test]
+fn layout_has_logo_theme_switcher_and_india_nav() {
+    use site::layout::{Layout, Section, THEMES};
+    let html = dioxus::ssr::render_element(rsx! { Layout { current: Section::Home, "body" } });
+    assert!(html.contains("aria-label=\"i love train, home\""), "{html}");
+    assert!(!html.contains("World Train Atlas"));
+    assert!(html.contains("href=\"/in\"") && html.contains("India timetable"));
+    assert_eq!(THEMES[0].0, "purple", "purple is the default");
+    for (value, label) in THEMES {
+        // Rendered in the header bar and in the mobile menu.
+        assert_eq!(html.matches(&format!("value=\"{value}\"")).count(), 2, "{value}");
+        assert!(html.contains(label), "{label}");
+    }
+    assert_eq!(html.matches("name=\"theme-bar\"").count(), THEMES.len());
+    assert_eq!(html.matches("name=\"theme-menu\"").count(), THEMES.len());
+    assert!(html.contains("<legend") && html.contains("js-only"));
+    assert!(!html.contains("style=") && !html.contains("<script"));
+}
+
+#[test]
+fn home_and_trains_pages_offer_the_india_number_lookup() {
+    use site::pages::{HomePage, TrainsPage};
+    for html in [
+        dioxus::ssr::render_element(rsx! { HomePage {} }),
+        dioxus::ssr::render_element(rsx! { TrainsPage {} }),
+    ] {
+        assert!(html.contains("action=\"/in/train\"") && html.contains("name=\"number\""));
+        assert!(html.contains("Find an Indian train by number"));
+    }
+}
+
+#[test]
+fn train_cards_use_decorative_lazy_art_matching_the_type() {
+    use atlas_core::schema::TrainType;
+    use site::art::{train_art, BULLET, STEAM};
+    assert_eq!(train_art(TrainType::HighSpeed), BULLET);
+    assert_eq!(train_art(TrainType::Heritage), STEAM);
+    let html = dioxus::ssr::render_element(rsx! { site::pages::TrainsPage {} });
+    assert!(html.contains("class=\"train-art -mt-4\"") && html.contains("alt=\"\"") && html.contains("loading=\"lazy\""));
+    // Trains with a photo show its thumbnail instead of the illustration.
+    assert!(html.contains("class=\"train-photo -mt-4\"") && html.contains("-thumb.jpg"), "photo thumbnails on cards");
+}

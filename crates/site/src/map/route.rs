@@ -203,8 +203,8 @@ fn RouteSvg(model: Rc<RouteMapModel>) -> Element {
                 }
             }
             ZoomControls { svg_id: SVG_ID }
-            RouteLegend { entries, multiple, legend }
         }
+        RouteLegend { entries, multiple, legend }
     }
 }
 

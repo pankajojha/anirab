@@ -302,5 +302,193 @@
       "sacramento",
       "emeryville"
     ]
+  },
+  {
+    "id": "rajdhani-express-new-delhi-howrah",
+    "train_id": "rajdhani-express",
+    "station_ids": [
+      "new-delhi",
+      "kanpur-central",
+      "prayagraj-junction",
+      "howrah-junction"
+    ]
+  },
+  {
+    "id": "shatabdi-express-new-delhi-bhopal",
+    "train_id": "shatabdi-express",
+    "station_ids": [
+      "new-delhi",
+      "agra-cantt",
+      "gwalior-junction",
+      "jhansi-junction",
+      "rani-kamalapati"
+    ]
+  },
+  {
+    "id": "duronto-express-sealdah-new-delhi",
+    "train_id": "duronto-express",
+    "station_ids": [
+      "sealdah",
+      "new-delhi"
+    ]
+  },
+  {
+    "id": "garib-rath-saharsa-amritsar",
+    "train_id": "garib-rath",
+    "station_ids": [
+      "saharsa-junction",
+      "patna-junction",
+      "varanasi-junction",
+      "lucknow-charbagh",
+      "new-delhi",
+      "amritsar-junction"
+    ]
+  },
+  {
+    "id": "jan-shatabdi-howrah-patna",
+    "train_id": "jan-shatabdi",
+    "station_ids": [
+      "howrah-junction",
+      "patna-junction"
+    ]
+  },
+  {
+    "id": "humsafar-express-gorakhpur-anand-vihar",
+    "train_id": "humsafar-express",
+    "station_ids": [
+      "gorakhpur-junction",
+      "anand-vihar-terminal"
+    ]
+  },
+  {
+    "id": "tejas-express-mumbai-madgaon",
+    "train_id": "tejas-express",
+    "station_ids": [
+      "mumbai-csmt",
+      "madgaon"
+    ]
+  },
+  {
+    "id": "sampark-kranti-express-nizamuddin-yesvantpur",
+    "train_id": "sampark-kranti-express",
+    "station_ids": [
+      "hazrat-nizamuddin",
+      "yesvantpur-junction"
+    ]
+  },
+  {
+    "id": "namo-bharat-sarai-kale-khan-modipuram",
+    "train_id": "namo-bharat",
+    "station_ids": [
+      "sarai-kale-khan",
+      "new-ashok-nagar",
+      "anand-vihar-rrts",
+      "ghaziabad-rrts",
+      "duhai-depot",
+      "meerut-south",
+      "modipuram"
+    ]
+  },
+  {
+    "id": "darjeeling-himalayan-railway-njp-darjeeling",
+    "train_id": "darjeeling-himalayan-railway",
+    "station_ids": [
+      "new-jalpaiguri",
+      "kurseong",
+      "ghum",
+      "darjeeling"
+    ]
+  },
+  {
+    "id": "kalka-shimla-railway-kalka-shimla",
+    "train_id": "kalka-shimla-railway",
+    "station_ids": [
+      "kalka",
+      "shimla"
+    ]
+  },
+  {
+    "id": "nilgiri-mountain-railway-mettupalayam-udagamandalam",
+    "train_id": "nilgiri-mountain-railway",
+    "station_ids": [
+      "mettupalayam",
+      "coonoor",
+      "udagamandalam"
+    ]
+  },
+  {
+    "id": "matheran-hill-railway-neral-matheran",
+    "train_id": "matheran-hill-railway",
+    "station_ids": [
+      "neral",
+      "matheran"
+    ]
+  },
+  {
+    "id": "palace-on-wheels-rajasthan",
+    "train_id": "palace-on-wheels",
+    "station_ids": [
+      "new-delhi",
+      "jaipur-junction",
+      "sawai-madhopur",
+      "chittaurgarh",
+      "udaipur-city",
+      "jaisalmer",
+      "jodhpur-junction",
+      "bharatpur-junction",
+      "agra-cantt"
+    ]
+  },
+  {
+    "id": "maharajas-express-treasures-of-india",
+    "train_id": "maharajas-express",
+    "station_ids": [
+      "new-delhi",
+      "agra-cantt",
+      "sawai-madhopur",
+      "jaipur-junction"
+    ]
+  },
+  {
+    "id": "deccan-odyssey-maharashtra-splendour",
+    "train_id": "deccan-odyssey",
+    "station_ids": [
+      "mumbai-csmt",
+      "nashik-road",
+      "chhatrapati-sambhajinagar",
+      "madgaon"
+    ]
+  },
+  {
+    "id": "golden-chariot-pride-of-the-south",
+    "train_id": "golden-chariot",
+    "station_ids": [
+      "bengaluru-city",
+      "mysuru-junction",
+      "hosapete-junction",
+      "badami",
+      "vasco-da-gama"
+    ]
+  },
+  {
+    "id": "mumbai-suburban-csmt-kalyan",
+    "train_id": "mumbai-suburban",
+    "station_ids": [
+      "mumbai-csmt",
+      "dadar",
+      "thane",
+      "kalyan-junction"
+    ]
+  },
+  {
+    "id": "mumbai-suburban-churchgate-virar",
+    "train_id": "mumbai-suburban",
+    "station_ids": [
+      "churchgate",
+      "mumbai-central",
+      "bandra",
+      "borivali",
+      "virar"
+    ]
   }
 ]

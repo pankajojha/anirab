@@ -161,5 +161,29 @@
     "countries": [
       "US"
     ]
+  },
+  {
+    "id": "ncrtc",
+    "name": "National Capital Region Transport Corporation (NCRTC)",
+    "homepage_url": "https://www.ncrtc.in",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "id": "irctc",
+    "name": "Indian Railway Catering and Tourism Corporation (IRCTC)",
+    "homepage_url": "https://www.irctc.co.in",
+    "countries": [
+      "IN"
+    ]
+  },
+  {
+    "id": "kstdc",
+    "name": "Karnataka State Tourism Development Corporation (KSTDC)",
+    "homepage_url": "https://kstdc.co",
+    "countries": [
+      "IN"
+    ]
   }
 ]

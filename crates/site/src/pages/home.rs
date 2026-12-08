@@ -7,6 +7,7 @@ use crate::catalog_data::catalog;
 use crate::components::Card;
 use crate::layout::ResponsiveGrid;
 use crate::map::WorldMapMount;
+use crate::pages::lookup::TrainNumberLookup;
 use crate::routes::country_path;
 
 /// `id` of the country index grid; the World_Map no-JS fallback links here.
@@ -36,9 +37,34 @@ pub fn projects_label(n: usize) -> String {
 pub fn HomePage() -> Element {
     let index = build_country_index(catalog());
     rsx! {
-        h1 { class: "mb-4 text-2xl font-bold md:text-3xl", "Passenger trains of the world" }
-        section { "aria-labelledby": "world-map-heading", class: "mb-8",
-            h2 { id: "world-map-heading", class: "mb-3 text-xl font-semibold", "World map" }
+        section { class: "tt-hero mb-6",
+            div { class: "grid items-center gap-4 md:grid-cols-[3fr_2fr]",
+                div {
+                    h1 { class: "mb-2 text-2xl font-bold md:text-4xl", "Passenger trains of the world" }
+                    p { class: "max-w-prose text-base md:text-lg",
+                        "Bullet trains, mountain railways, steam heritage lines and Indian expresses, country by country, with speeds, classes and indicative fares."
+                    }
+                }
+                // Decorative banner: the heading above carries the meaning.
+                crate::art::TrainArt { src: crate::art::BULLET, class: "hero-art", eager: true }
+            }
+        }
+        section { "aria-labelledby": "world-map-heading", class: "home-split mb-8",
+            div { class: "flex flex-col gap-4",
+                h2 { id: "world-map-heading", class: "text-xl font-semibold", "World map" }
+                p { class: "text-muted-foreground",
+                    "Select a highlighted country to see its trains, or drag and zoom the map. Everything is also listed under Countries below."
+                }
+                div { class: "tt-card",
+                    h3 { class: "mb-2 text-lg font-semibold", "Find an Indian train by number" }
+                    TrainNumberLookup {}
+                    p { class: "tt-muted mt-2 text-sm",
+                        "Or browse the "
+                        a { href: "/in", class: "tt-link", "India timetable" }
+                        "."
+                    }
+                }
+            }
             WorldMapMount {}
         }
         // Deals strip slot: filled by task 8.11 (featured Deals, Req 10.5).

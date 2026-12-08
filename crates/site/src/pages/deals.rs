@@ -163,6 +163,8 @@ pub fn DealsListMount(#[props(optional)] limit: Option<usize>) -> Element {
         div {
             "data-island": DEALS_LIST_ISLAND,
             "data-limit": limit_attr,
+            // The compact strip fills in after the price JSON loads: reserve its rows.
+            class: if limit.is_some() { "deals-slot" } else { "" },
             p { "data-island-fallback": "", class: "text-muted-foreground",
                 "{DEALS_NEED_JS} "
                 a { href: "/deals", class: "underline", "View the deals page" }
@@ -198,7 +200,7 @@ pub fn DealsStrip() -> Element {
         section { "aria-labelledby": "deals-heading", class: "mb-8",
             div { class: "mb-3 flex flex-wrap items-baseline justify-between gap-2",
                 h2 { id: "deals-heading", class: "text-xl font-semibold", "Deals" }
-                a { href: "/deals", class: "text-sm underline", "{SEE_ALL_DEALS}" }
+                a { href: "/deals", class: "inline-block py-1 text-sm underline", "{SEE_ALL_DEALS}" }
             }
             DealsListMount { limit: HOME_DEALS_LIMIT }
         }

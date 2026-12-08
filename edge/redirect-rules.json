@@ -1,0 +1,1 @@
+[{"description":"www.anirab.com to anirab.com (path and query kept)","expression":"(http.host eq \"www.anirab.com\")","action":"redirect","action_parameters":{"from_value":{"status_code":301,"target_url":{"expression":"concat(\"https://anirab.com\", http.request.uri.path)"},"preserve_query_string":true}},"enabled":true}]

@@ -691,5 +691,383 @@
     "country": "US",
     "lat": 37.8405,
     "lon": -122.2919
+  },
+  {
+    "id": "howrah-junction",
+    "name": "Howrah Junction",
+    "country": "IN",
+    "lat": 22.5839,
+    "lon": 88.3425
+  },
+  {
+    "id": "sealdah",
+    "name": "Sealdah",
+    "country": "IN",
+    "lat": 22.5685,
+    "lon": 88.3704
+  },
+  {
+    "id": "gwalior-junction",
+    "name": "Gwalior Junction",
+    "country": "IN",
+    "lat": 26.2124,
+    "lon": 78.1822
+  },
+  {
+    "id": "jhansi-junction",
+    "name": "Jhansi Junction",
+    "country": "IN",
+    "lat": 25.447,
+    "lon": 78.58
+  },
+  {
+    "id": "rani-kamalapati",
+    "name": "Rani Kamalapati (Habibganj)",
+    "country": "IN",
+    "lat": 23.2237,
+    "lon": 77.433
+  },
+  {
+    "id": "saharsa-junction",
+    "name": "Saharsa Junction",
+    "country": "IN",
+    "lat": 25.878,
+    "lon": 86.597
+  },
+  {
+    "id": "patna-junction",
+    "name": "Patna Junction",
+    "country": "IN",
+    "lat": 25.6,
+    "lon": 85.138
+  },
+  {
+    "id": "lucknow-charbagh",
+    "name": "Lucknow Charbagh",
+    "country": "IN",
+    "lat": 26.831,
+    "lon": 80.923
+  },
+  {
+    "id": "amritsar-junction",
+    "name": "Amritsar Junction",
+    "country": "IN",
+    "lat": 31.637,
+    "lon": 74.865
+  },
+  {
+    "id": "gorakhpur-junction",
+    "name": "Gorakhpur Junction",
+    "country": "IN",
+    "lat": 26.759,
+    "lon": 83.373
+  },
+  {
+    "id": "anand-vihar-terminal",
+    "name": "Anand Vihar Terminal",
+    "country": "IN",
+    "lat": 28.65,
+    "lon": 77.316
+  },
+  {
+    "id": "mumbai-csmt",
+    "name": "Mumbai CSMT",
+    "country": "IN",
+    "lat": 18.94,
+    "lon": 72.835
+  },
+  {
+    "id": "madgaon",
+    "name": "Madgaon Junction",
+    "country": "IN",
+    "lat": 15.27,
+    "lon": 73.958
+  },
+  {
+    "id": "yesvantpur-junction",
+    "name": "Yesvantpur Junction",
+    "country": "IN",
+    "lat": 13.023,
+    "lon": 77.55
+  },
+  {
+    "id": "dadar",
+    "name": "Dadar",
+    "country": "IN",
+    "lat": 19.019,
+    "lon": 72.843
+  },
+  {
+    "id": "thane",
+    "name": "Thane",
+    "country": "IN",
+    "lat": 19.186,
+    "lon": 72.971
+  },
+  {
+    "id": "kalyan-junction",
+    "name": "Kalyan Junction",
+    "country": "IN",
+    "lat": 19.236,
+    "lon": 73.13
+  },
+  {
+    "id": "churchgate",
+    "name": "Churchgate",
+    "country": "IN",
+    "lat": 18.933,
+    "lon": 72.827
+  },
+  {
+    "id": "mumbai-central",
+    "name": "Mumbai Central",
+    "country": "IN",
+    "lat": 18.969,
+    "lon": 72.819
+  },
+  {
+    "id": "bandra",
+    "name": "Bandra",
+    "country": "IN",
+    "lat": 19.054,
+    "lon": 72.84
+  },
+  {
+    "id": "borivali",
+    "name": "Borivali",
+    "country": "IN",
+    "lat": 19.229,
+    "lon": 72.858
+  },
+  {
+    "id": "virar",
+    "name": "Virar",
+    "country": "IN",
+    "lat": 19.456,
+    "lon": 72.811
+  },
+  {
+    "id": "sarai-kale-khan",
+    "name": "Sarai Kale Khan (Namo Bharat)",
+    "country": "IN",
+    "lat": 28.5877,
+    "lon": 77.2593
+  },
+  {
+    "id": "new-ashok-nagar",
+    "name": "New Ashok Nagar (Namo Bharat)",
+    "country": "IN",
+    "lat": 28.5895,
+    "lon": 77.303
+  },
+  {
+    "id": "anand-vihar-rrts",
+    "name": "Anand Vihar (Namo Bharat)",
+    "country": "IN",
+    "lat": 28.6469,
+    "lon": 77.3158
+  },
+  {
+    "id": "ghaziabad-rrts",
+    "name": "Ghaziabad (Namo Bharat)",
+    "country": "IN",
+    "lat": 28.66,
+    "lon": 77.429
+  },
+  {
+    "id": "duhai-depot",
+    "name": "Duhai Depot (Namo Bharat)",
+    "country": "IN",
+    "lat": 28.7375,
+    "lon": 77.488
+  },
+  {
+    "id": "meerut-south",
+    "name": "Meerut South (Namo Bharat)",
+    "country": "IN",
+    "lat": 28.949,
+    "lon": 77.72
+  },
+  {
+    "id": "modipuram",
+    "name": "Modipuram (Namo Bharat)",
+    "country": "IN",
+    "lat": 29.075,
+    "lon": 77.73
+  },
+  {
+    "id": "new-jalpaiguri",
+    "name": "New Jalpaiguri",
+    "country": "IN",
+    "lat": 26.68,
+    "lon": 88.44
+  },
+  {
+    "id": "kurseong",
+    "name": "Kurseong",
+    "country": "IN",
+    "lat": 26.88,
+    "lon": 88.278
+  },
+  {
+    "id": "ghum",
+    "name": "Ghum",
+    "country": "IN",
+    "lat": 27.0087,
+    "lon": 88.2639
+  },
+  {
+    "id": "darjeeling",
+    "name": "Darjeeling",
+    "country": "IN",
+    "lat": 27.043,
+    "lon": 88.262
+  },
+  {
+    "id": "kalka",
+    "name": "Kalka",
+    "country": "IN",
+    "lat": 30.8387,
+    "lon": 76.9392
+  },
+  {
+    "id": "shimla",
+    "name": "Shimla",
+    "country": "IN",
+    "lat": 31.1032,
+    "lon": 77.17
+  },
+  {
+    "id": "mettupalayam",
+    "name": "Mettupalayam",
+    "country": "IN",
+    "lat": 11.299,
+    "lon": 76.938
+  },
+  {
+    "id": "coonoor",
+    "name": "Coonoor",
+    "country": "IN",
+    "lat": 11.343,
+    "lon": 76.795
+  },
+  {
+    "id": "udagamandalam",
+    "name": "Udagamandalam (Ooty)",
+    "country": "IN",
+    "lat": 11.409,
+    "lon": 76.696
+  },
+  {
+    "id": "neral",
+    "name": "Neral Junction",
+    "country": "IN",
+    "lat": 19.031,
+    "lon": 73.318
+  },
+  {
+    "id": "matheran",
+    "name": "Matheran",
+    "country": "IN",
+    "lat": 18.984,
+    "lon": 73.268
+  },
+  {
+    "id": "jaipur-junction",
+    "name": "Jaipur Junction",
+    "country": "IN",
+    "lat": 26.9197,
+    "lon": 75.7875
+  },
+  {
+    "id": "sawai-madhopur",
+    "name": "Sawai Madhopur Junction",
+    "country": "IN",
+    "lat": 26.0,
+    "lon": 76.358
+  },
+  {
+    "id": "chittaurgarh",
+    "name": "Chittaurgarh Junction",
+    "country": "IN",
+    "lat": 24.8896,
+    "lon": 74.6254
+  },
+  {
+    "id": "udaipur-city",
+    "name": "Udaipur City",
+    "country": "IN",
+    "lat": 24.5731,
+    "lon": 73.6925
+  },
+  {
+    "id": "jaisalmer",
+    "name": "Jaisalmer",
+    "country": "IN",
+    "lat": 26.916,
+    "lon": 70.916
+  },
+  {
+    "id": "jodhpur-junction",
+    "name": "Jodhpur Junction",
+    "country": "IN",
+    "lat": 26.2886,
+    "lon": 73.0173
+  },
+  {
+    "id": "bharatpur-junction",
+    "name": "Bharatpur Junction",
+    "country": "IN",
+    "lat": 27.215,
+    "lon": 77.489
+  },
+  {
+    "id": "nashik-road",
+    "name": "Nashik Road",
+    "country": "IN",
+    "lat": 19.95,
+    "lon": 73.833
+  },
+  {
+    "id": "chhatrapati-sambhajinagar",
+    "name": "Chhatrapati Sambhajinagar (Aurangabad)",
+    "country": "IN",
+    "lat": 19.863,
+    "lon": 75.319
+  },
+  {
+    "id": "bengaluru-city",
+    "name": "KSR Bengaluru City",
+    "country": "IN",
+    "lat": 12.978,
+    "lon": 77.57
+  },
+  {
+    "id": "mysuru-junction",
+    "name": "Mysuru Junction",
+    "country": "IN",
+    "lat": 12.315,
+    "lon": 76.642
+  },
+  {
+    "id": "hosapete-junction",
+    "name": "Hosapete (Hospet) Junction",
+    "country": "IN",
+    "lat": 15.269,
+    "lon": 76.392
+  },
+  {
+    "id": "badami",
+    "name": "Badami",
+    "country": "IN",
+    "lat": 15.914,
+    "lon": 75.683
+  },
+  {
+    "id": "vasco-da-gama",
+    "name": "Vasco da Gama",
+    "country": "IN",
+    "lat": 15.3947,
+    "lon": 73.8084
   }
 ]

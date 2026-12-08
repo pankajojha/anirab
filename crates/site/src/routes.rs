@@ -15,6 +15,14 @@ pub enum SiteRoute {
     Train { slug: String },
     InDevelopment,
     Deals,
+    /// Photo and video attributions.
+    Credits,
+    /// Contact form and its two static result pages.
+    Support,
+    SupportSent,
+    SupportError,
+    /// How to connect an AI assistant to the MCP server.
+    Docs,
     NotFound,
 }
 
@@ -28,6 +36,11 @@ impl SiteRoute {
             SiteRoute::Train { slug } => train_path(slug),
             SiteRoute::InDevelopment => "/in-development".into(),
             SiteRoute::Deals => "/deals".into(),
+            SiteRoute::Credits => "/credits".into(),
+            SiteRoute::Support => "/support".into(),
+            SiteRoute::SupportSent => "/support/sent".into(),
+            SiteRoute::SupportError => "/support/error".into(),
+            SiteRoute::Docs => "/docs".into(),
             SiteRoute::NotFound => "/404.html".into(),
         }
     }
@@ -44,7 +57,7 @@ impl SiteRoute {
     /// Document title.
     pub fn title(&self, catalog: &Catalog) -> String {
         let page = match self {
-            SiteRoute::Home => return "World Train Atlas".into(),
+            SiteRoute::Home => return "i love train".into(),
             SiteRoute::Trains => "All trains".to_owned(),
             SiteRoute::Country { code } => {
                 let name = catalog.country(code).map(|c| c.name.clone()).unwrap_or_else(|| code.clone());
@@ -55,9 +68,14 @@ impl SiteRoute {
             }
             SiteRoute::InDevelopment => "Trains in development".to_owned(),
             SiteRoute::Deals => "Train deals".to_owned(),
+            SiteRoute::Credits => "Photo and video credits".to_owned(),
+            SiteRoute::Support => "Support".to_owned(),
+            SiteRoute::SupportSent => "Message sent".to_owned(),
+            SiteRoute::SupportError => "Message not sent".to_owned(),
+            SiteRoute::Docs => "Connect to your AI assistant (MCP)".to_owned(),
             SiteRoute::NotFound => "Page not found".to_owned(),
         };
-        format!("{page} | World Train Atlas")
+        format!("{page} \u{b7} i love train")
     }
 }
 
@@ -77,6 +95,11 @@ pub fn all_routes(catalog: &Catalog) -> Vec<SiteRoute> {
         SiteRoute::Trains,
         SiteRoute::InDevelopment,
         SiteRoute::Deals,
+        SiteRoute::Credits,
+        SiteRoute::Support,
+        SiteRoute::SupportSent,
+        SiteRoute::SupportError,
+        SiteRoute::Docs,
         SiteRoute::NotFound,
     ];
     routes.extend(
@@ -102,6 +125,11 @@ mod tests {
         assert_eq!(SiteRoute::Train { slug: "eurostar".into() }.output_file(), "train/eurostar/index.html");
         assert_eq!(SiteRoute::InDevelopment.output_file(), "in-development/index.html");
         assert_eq!(SiteRoute::Deals.output_file(), "deals/index.html");
+        assert_eq!(SiteRoute::Credits.output_file(), "credits/index.html");
+        assert_eq!(SiteRoute::Support.output_file(), "support/index.html");
+        assert_eq!(SiteRoute::SupportSent.output_file(), "support/sent/index.html");
+        assert_eq!(SiteRoute::SupportError.path(), "/support/error");
+        assert_eq!(SiteRoute::Docs.output_file(), "docs/index.html");
     }
 
     #[test]
@@ -111,6 +139,6 @@ mod tests {
         let files: std::collections::BTreeSet<_> = routes.iter().map(SiteRoute::output_file).collect();
         assert_eq!(files.len(), routes.len(), "output files are unique");
         let countries = build_country_index(catalog).len();
-        assert_eq!(routes.len(), 5 + countries + catalog.trains().len());
+        assert_eq!(routes.len(), 10 + countries + catalog.trains().len());
     }
 }

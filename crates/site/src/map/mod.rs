@@ -315,9 +315,9 @@ fn Tooltip(
 /// Zoom buttons, for keyboard and mouse users without pinch or Ctrl+wheel.
 #[component]
 fn ZoomControls(svg_id: &'static str) -> Element {
-    const BTN: &str = "inline-flex h-9 min-w-9 items-center justify-center rounded-md border border-input bg-background px-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+    const BTN: &str = "inline-flex h-9 min-w-9 items-center shadow-sm justify-center rounded-md border border-input bg-background px-2 text-sm font-medium hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
     rsx! {
-        div { class: "mt-2 flex gap-2", "role": "group", "aria-label": "Map zoom",
+        div { class: "map-controls flex gap-2", "role": "group", "aria-label": "Map zoom",
             button { r#type: "button", class: BTN, "aria-label": "Zoom in", onclick: move |_| interop::zoom_by(svg_id, 1.6), "+" }
             button { r#type: "button", class: BTN, "aria-label": "Zoom out", onclick: move |_| interop::zoom_by(svg_id, 1.0 / 1.6), "−" }
             button { r#type: "button", class: BTN, onclick: move |_| interop::reset_zoom(svg_id), "Reset map" }

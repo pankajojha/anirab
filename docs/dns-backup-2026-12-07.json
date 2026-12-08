@@ -1,0 +1,146 @@
+[
+  {
+    "id": "6dc5c29284309ef60ab40adb46136126",
+    "name": "anirab.com",
+    "type": "A",
+    "content": "50.63.202.52",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.934959Z",
+    "modified_on": "2026-10-31T11:10:28.934959Z"
+  },
+  {
+    "id": "7e487294e3c9b00d72ad4990aebef4e2",
+    "name": "mail.anirab.com",
+    "type": "A",
+    "content": "107.180.1.246",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.945375Z",
+    "modified_on": "2026-10-31T11:10:28.945375Z"
+  },
+  {
+    "id": "1642366a342123865f46a7d96601cf9b",
+    "name": "cpanel.anirab.com",
+    "type": "CNAME",
+    "content": "anirab.com",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:29.000279Z",
+    "modified_on": "2026-10-31T11:10:29.000279Z"
+  },
+  {
+    "id": "db3b6034f931873d3ae8f761fe1fcbe8",
+    "name": "_domainconnect.anirab.com",
+    "type": "CNAME",
+    "content": "_domainconnect.domains.squarespace.com",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.955479Z",
+    "modified_on": "2026-10-31T11:10:28.955479Z"
+  },
+  {
+    "id": "e834db32dd132911524f5a96fed5901f",
+    "name": "ftp.anirab.com",
+    "type": "CNAME",
+    "content": "anirab.com",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.97618Z",
+    "modified_on": "2026-10-31T11:10:28.97618Z"
+  },
+  {
+    "id": "7d5002d2eb659127587c7489db09ccac",
+    "name": "www.anirab.com",
+    "type": "CNAME",
+    "content": "anirab.com",
+    "proxiable": true,
+    "proxied": true,
+    "ttl": 1,
+    "settings": {
+      "flatten_cname": false
+    },
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.965712Z",
+    "modified_on": "2026-10-31T11:10:28.965712Z"
+  },
+  {
+    "id": "8296889081a404174b5de5cea6748eeb",
+    "name": "anirab.com",
+    "type": "MX",
+    "content": "mail.anirab.com",
+    "priority": 0,
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.925801Z",
+    "modified_on": "2026-10-31T11:10:28.925801Z"
+  },
+  {
+    "id": "eb1e2cdaae6388fc9eee7439d672b216",
+    "name": "anirab.com",
+    "type": "TXT",
+    "content": "\"google-site-verification=IPs1lokeAXQvoFDb3M1JedOwYqCdSlYf6nSuTsa9-Cg\"",
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.992853Z",
+    "modified_on": "2026-10-31T11:10:28.992853Z"
+  },
+  {
+    "id": "20b4badde290cc19f241f68bb9c9368b",
+    "name": "anirab.com",
+    "type": "TXT",
+    "content": "\"v=spf1 a mx ptr include:secureserver.net ~all\"",
+    "proxiable": false,
+    "proxied": false,
+    "ttl": 1,
+    "settings": {},
+    "meta": {},
+    "comment": null,
+    "tags": [],
+    "created_on": "2026-10-31T11:10:28.986146Z",
+    "modified_on": "2026-10-31T11:10:28.986146Z"
+  }
+]

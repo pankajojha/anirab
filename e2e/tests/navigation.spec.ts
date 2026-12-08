@@ -28,6 +28,9 @@ test("every country in the index has a Country_Page", async ({ page, request }) 
 });
 
 test("server emulates CloudFront: CSP header, 404 page, fresh prices", async ({ page, request, health }) => {
+  // Checks the local fixture server (strict CSP, a seeded deal). A deployed
+  // site is covered by `make smoke` instead.
+  test.skip(!!process.env.BASE_URL, "local e2e server only");
   const home = await request.get("/");
   expect(home.headers()["content-security-policy"]).toBe(CSP_EXPECTED);
 

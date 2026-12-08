@@ -161,10 +161,10 @@ fn ProjectEntry(view: ProjectView) -> Element {
                     }
                     p { class: "mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm",
                         if let Some(url) = v.project_url.clone() {
-                            ExternalLink { href: url, class: "underline", "{OFFICIAL_PROJECT_PAGE}" }
+                            ExternalLink { href: url, class: "inline-block py-1 underline", "{OFFICIAL_PROJECT_PAGE}" }
                         }
                         span {
-                            ExternalLink { href: v.source_url.clone(), class: "underline", "Source" }
+                            ExternalLink { href: v.source_url.clone(), class: "inline-block py-1 underline", "Source" }
                             ", last verified "
                             time { datetime: "{v.last_verified}", "{v.last_verified}" }
                         }

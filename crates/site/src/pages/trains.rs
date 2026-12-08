@@ -271,7 +271,8 @@ fn TrainResultCard(view: TrainView, price: String) -> Element {
         None => "Deal".to_owned(),
     });
     rsx! {
-        Card { size: crate::components::CardSize::Sm,
+        Card { size: crate::components::CardSize::Sm, class: "overflow-hidden",
+            crate::art::TrainVisual { slug: view.slug.clone(), art: crate::art::train_art(view.r#type), class: "-mt-4" }
             CardHeader {
                 CardTitle { level: 3, class: "text-lg",
                     a { href: train_path(&view.slug), class: "underline-offset-4 hover:underline", "{view.name}" }
@@ -306,6 +307,10 @@ pub fn TrainsPage() -> Element {
     let count = result_count_label(views.len(), 0);
     rsx! {
         h1 { class: "mb-4 text-2xl font-bold md:text-3xl", "All trains" }
+        section { "aria-labelledby": "lookup-heading", class: "tt-card mb-6",
+            h2 { id: "lookup-heading", class: "mb-2 text-lg font-semibold", "Find an Indian train by number" }
+            crate::pages::lookup::TrainNumberLookup {}
+        }
         div {
             "data-island": TRAIN_EXPLORER_ISLAND,
             // Page opt-in for the LiteRT ranker; only emitted when built with
@@ -325,6 +330,17 @@ pub fn TrainsPage() -> Element {
             }
         }
     }
+}
+
+/// True from 768 px (Tailwind `md`); the filter panel starts open there.
+#[cfg(target_arch = "wasm32")]
+fn wide_screen() -> bool {
+    web_sys::window().and_then(|w| w.inner_width().ok()).and_then(|v| v.as_f64()).is_some_and(|w| w >= 768.0)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn wide_screen() -> bool {
+    true
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -351,7 +367,7 @@ fn replace_url(_url: &str) {}
 #[component]
 fn FilterCheckbox(id: String, label: String, checked: bool, onchange: EventHandler<bool>) -> Element {
     rsx! {
-        label { r#for: "{id}", class: "flex items-center gap-2 text-sm",
+        label { r#for: "{id}", class: "flex min-h-7 items-center gap-2 text-sm",
             input {
                 id: "{id}",
                 r#type: "checkbox",
@@ -445,101 +461,107 @@ pub fn train_explorer_island() -> Element {
                         },
                     }
                 }
-                div { class: "grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4",
-                    fieldset { class: FIELDSET,
-                        legend { class: LEGEND, "Country" }
-                        for (code, name) in countries {
-                            FilterCheckbox {
-                                key: "{code.as_str()}",
-                                id: format!("filter-country-{}", code.as_str().to_ascii_lowercase()),
-                                label: name,
-                                checked: current.country.contains(&code),
-                                onchange: {
-                                    let code = code.clone();
-                                    move |on: bool| {
-                                        let mut next = state.read().clone();
-                                        next.country = toggle(&next.country, &code, on);
-                                        state.set(next);
+                // Collapsed below 768 px so the results stay near the top on phones.
+                details { class: "filters", open: wide_screen(),
+                    summary { class: "filters-summary", "Filters and sorting" }
+                    div { class: "mt-3",
+                        div { class: "grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4",
+                            fieldset { class: FIELDSET,
+                                legend { class: LEGEND, "Country" }
+                                for (code, name) in countries {
+                                    FilterCheckbox {
+                                        key: "{code.as_str()}",
+                                        id: format!("filter-country-{}", code.as_str().to_ascii_lowercase()),
+                                        label: name,
+                                        checked: current.country.contains(&code),
+                                        onchange: {
+                                            let code = code.clone();
+                                            move |on: bool| {
+                                                let mut next = state.read().clone();
+                                                next.country = toggle(&next.country, &code, on);
+                                                state.set(next);
+                                            }
+                                        },
                                     }
-                                },
+                                }
                             }
-                        }
-                    }
-                    fieldset { class: FIELDSET,
-                        legend { class: LEGEND, "Train type" }
-                        for t in TrainType::ALL {
-                            FilterCheckbox {
-                                key: "{t.as_str()}",
-                                id: format!("filter-type-{}", t.as_str()),
-                                label: train_type_label(t).to_owned(),
-                                checked: current.r#type.contains(&t),
-                                onchange: move |on: bool| {
-                                    let mut next = state.read().clone();
-                                    next.r#type = toggle(&next.r#type, &t, on);
-                                    state.set(next);
-                                },
+                            fieldset { class: FIELDSET,
+                                legend { class: LEGEND, "Train type" }
+                                for t in TrainType::ALL {
+                                    FilterCheckbox {
+                                        key: "{t.as_str()}",
+                                        id: format!("filter-type-{}", t.as_str()),
+                                        label: train_type_label(t).to_owned(),
+                                        checked: current.r#type.contains(&t),
+                                        onchange: move |on: bool| {
+                                            let mut next = state.read().clone();
+                                            next.r#type = toggle(&next.r#type, &t, on);
+                                            state.set(next);
+                                        },
+                                    }
+                                }
                             }
-                        }
-                    }
-                    fieldset { class: FIELDSET,
-                        legend { class: LEGEND, "Availability" }
-                        for a in AvailabilityStatus::ALL {
-                            FilterCheckbox {
-                                key: "{a.as_str()}",
-                                id: format!("filter-availability-{}", a.as_str()),
-                                label: availability_label(a).to_owned(),
-                                checked: current.availability.contains(&a),
-                                onchange: move |on: bool| {
-                                    let mut next = state.read().clone();
-                                    next.availability = toggle(&next.availability, &a, on);
-                                    state.set(next);
-                                },
+                            fieldset { class: FIELDSET,
+                                legend { class: LEGEND, "Availability" }
+                                for a in AvailabilityStatus::ALL {
+                                    FilterCheckbox {
+                                        key: "{a.as_str()}",
+                                        id: format!("filter-availability-{}", a.as_str()),
+                                        label: availability_label(a).to_owned(),
+                                        checked: current.availability.contains(&a),
+                                        onchange: move |on: bool| {
+                                            let mut next = state.read().clone();
+                                            next.availability = toggle(&next.availability, &a, on);
+                                            state.set(next);
+                                        },
+                                    }
+                                }
                             }
-                        }
-                    }
-                    div { class: "flex flex-col gap-3",
-                        div { class: "flex flex-col gap-1",
-                            label { r#for: "filter-min-speed", class: "text-sm font-semibold", "Minimum top speed" }
-                            Select {
-                                id: "filter-min-speed",
-                                options: speed_options,
-                                placeholder: "Any speed",
-                                value: current.min_speed_kmh.map(|s| s.to_string()),
-                                onchange: move |e: FormEvent| {
-                                    let next = with_min_speed(&state.read(), &e.value());
-                                    state.set(next);
-                                },
+                            div { class: "flex flex-col gap-3",
+                                div { class: "flex flex-col gap-1",
+                                    label { r#for: "filter-min-speed", class: "text-sm font-semibold", "Minimum top speed" }
+                                    Select {
+                                        id: "filter-min-speed",
+                                        options: speed_options,
+                                        placeholder: "Any speed",
+                                        value: current.min_speed_kmh.map(|s| s.to_string()),
+                                        onchange: move |e: FormEvent| {
+                                            let next = with_min_speed(&state.read(), &e.value());
+                                            state.set(next);
+                                        },
+                                    }
+                                }
+                                div { class: "flex flex-col gap-1",
+                                    label { r#for: "sort-key", class: "text-sm font-semibold", "Sort by" }
+                                    Select {
+                                        id: "sort-key",
+                                        options: sort_options,
+                                        placeholder: "Default order",
+                                        value: sort_key_value(current.sort).to_owned(),
+                                        onchange: move |e: FormEvent| {
+                                            let next = with_sort(&state.read(), &e.value());
+                                            state.set(next);
+                                        },
+                                    }
+                                }
+                                div { class: "flex flex-col gap-1",
+                                    label { r#for: "sort-dir", class: "text-sm font-semibold", "Sort direction" }
+                                    Select {
+                                        id: "sort-dir",
+                                        options: dir_options,
+                                        value: dir_value.to_owned(),
+                                        onchange: move |e: FormEvent| {
+                                            let next = with_dir(&state.read(), &e.value());
+                                            state.set(next);
+                                        },
+                                    }
+                                }
+                                Button {
+                                    variant: ButtonVariant::Outline,
+                                    onclick: move |_| state.set(clear_all()),
+                                    "{CLEAR_ALL_FILTERS}"
+                                }
                             }
-                        }
-                        div { class: "flex flex-col gap-1",
-                            label { r#for: "sort-key", class: "text-sm font-semibold", "Sort by" }
-                            Select {
-                                id: "sort-key",
-                                options: sort_options,
-                                placeholder: "Default order",
-                                value: sort_key_value(current.sort).to_owned(),
-                                onchange: move |e: FormEvent| {
-                                    let next = with_sort(&state.read(), &e.value());
-                                    state.set(next);
-                                },
-                            }
-                        }
-                        div { class: "flex flex-col gap-1",
-                            label { r#for: "sort-dir", class: "text-sm font-semibold", "Sort direction" }
-                            Select {
-                                id: "sort-dir",
-                                options: dir_options,
-                                value: dir_value.to_owned(),
-                                onchange: move |e: FormEvent| {
-                                    let next = with_dir(&state.read(), &e.value());
-                                    state.set(next);
-                                },
-                            }
-                        }
-                        Button {
-                            variant: ButtonVariant::Outline,
-                            onclick: move |_| state.set(clear_all()),
-                            "{CLEAR_ALL_FILTERS}"
                         }
                     }
                 }

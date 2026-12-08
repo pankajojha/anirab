@@ -3,3 +3,5 @@ node_modules/
 crates/site/dist/
 crates/site/target/
 .DS_Store
+edge/scripts/timetable/out/
+.cloudflare/

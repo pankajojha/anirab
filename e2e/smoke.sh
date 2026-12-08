@@ -33,8 +33,9 @@ SKIP_SITE_CHECKS="${SKIP_SITE_CHECKS:-0}"
 SKIP_MCP_CHECKS="${SKIP_MCP_CHECKS:-0}"
 
 EXPECTED_HSTS="max-age=63072000; includeSubDomains; preload"
-# Must match CONTENT_SECURITY_POLICY in infra/lib/distribution.ts.
-EXPECTED_CSP="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+# Production policy on Cloudflare (edge/src/http.ts), which also allows the
+# Cloudflare Web Analytics beacon. Override for other deployments.
+EXPECTED_CSP="${EXPECTED_CSP:-default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'}"
 RENDERER_URI="ui://train-atlas/renderer"
 RENDERER_MIME="text/html;profile=mcp-app"
 EXPECTED_TOOLS=5

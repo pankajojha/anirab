@@ -6,10 +6,14 @@
 //! embedded with `include_str!` in `src/catalog_data.rs`, so the site only
 //! ever renders a catalog that passed this check.
 
+use std::collections::HashSet;
 use std::path::PathBuf;
 
 use atlas_core::catalog::validate_catalog;
 use atlas_core::schema::{RawCatalog, CATALOG_FILES};
+
+#[path = "src/media_check.rs"]
+mod media_check;
 
 fn main() {
     let manifest_dir = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("CARGO_MANIFEST_DIR"));
@@ -30,6 +34,18 @@ fn main() {
     if let Err(errors) = validate_catalog(&raw) {
         let lines: Vec<String> = errors.iter().map(ToString::to_string).collect();
         fail(&lines);
+    }
+
+    // Media gate: every photo/video in data/media.json has a real train, files,
+    // https credits and an allowed licence.
+    let media_path = manifest_dir.join("../../data/media.json");
+    println!("cargo:rerun-if-changed={}", media_path.display());
+    println!("cargo:rerun-if-changed={}", manifest_dir.join("assets/img/photos").display());
+    let media = std::fs::read_to_string(&media_path).unwrap_or_else(|e| fail(&[format!("data/media.json: {e}")]));
+    let slugs: HashSet<String> = raw.trains.iter().map(|t| t.slug.clone()).collect();
+    let errors = media_check::check(&media, &slugs, &manifest_dir.join("assets"));
+    if !errors.is_empty() {
+        fail(&errors);
     }
 }
 

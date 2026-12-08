@@ -44,9 +44,15 @@ pub struct ComfortView {
 /// Everything the Train detail page renders.
 #[derive(Debug, Clone, PartialEq)]
 pub struct TrainView {
+    pub slug: String,
     pub name: String,
     pub operator: String,
     pub type_label: String,
+    /// Decorative illustration matching the Train_Type.
+    pub art: &'static str,
+    /// Freely licensed photos and videos of this Train (`data/media.json`).
+    pub photos: Vec<crate::media::Photo>,
+    pub videos: Vec<crate::media::Video>,
     pub countries: Vec<CountryLink>,
     /// "320 km/h (199 mph)" or "Not available".
     pub top_speed: String,
@@ -102,9 +108,13 @@ impl TrainView {
             })
             .collect();
         TrainView {
+            slug: train.slug.clone(),
             name: train.name.clone(),
             operator: format_optional(operator, |o| o.name.clone()),
             type_label: train_type_label(train.r#type).to_owned(),
+            art: crate::art::train_art(train.r#type),
+            photos: crate::media::for_train(&train.slug).map(|m| m.photos.clone()).unwrap_or_default(),
+            videos: crate::media::for_train(&train.slug).map(|m| m.videos.clone()).unwrap_or_default(),
             countries: train
                 .served_countries
                 .iter()
@@ -162,6 +172,11 @@ pub fn TrainDetail(view: TrainView) -> Element {
             header { class: "flex flex-col gap-2",
                 h1 { class: "text-2xl font-bold md:text-3xl", "{v.name}" }
                 p { class: "text-muted-foreground", "{v.type_label} train operated by {v.operator}" }
+                if v.photos.is_empty() {
+                    crate::art::TrainArt { src: v.art, class: "hero-art max-w-lg", eager: true }
+                } else {
+                    crate::gallery::PhotoGallery { photos: v.photos.clone() }
+                }
                 p { class: "flex flex-wrap gap-3",
                     match v.operator_homepage.clone() {
                         Some(home) => rsx! {
@@ -179,6 +194,9 @@ pub fn TrainDetail(view: TrainView) -> Element {
                 }
             }
 
+            p { class: "mt-4 text-sm",
+                a { href: crate::pages::support::correction_href(&v.slug), class: "underline", "data-report-correction": "", "Report a correction" }
+            }
             section { class: SECTION, "aria-labelledby": "specs-heading",
                 h2 { id: "specs-heading", class: H2, "Specifications" }
                 dl { class: "grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2",
@@ -221,6 +239,12 @@ pub fn TrainDetail(view: TrainView) -> Element {
                 }
             }
 
+            if !v.videos.is_empty() {
+                section { class: SECTION, "aria-labelledby": "videos-heading",
+                    h2 { id: "videos-heading", class: H2, "Videos" }
+                    crate::gallery::VideoList { videos: v.videos.clone() }
+                }
+            }
             section { class: SECTION, "aria-labelledby": "features-heading",
                 h2 { id: "features-heading", class: H2, "Onboard features" }
                 if v.features.is_empty() {
@@ -354,6 +378,12 @@ mod tests {
         catalog().train_by_slug("n700s").expect("n700s in catalog").clone()
     }
 
+    #[test]
+    fn report_correction_links_to_prefilled_support_form() {
+        let html = render(TrainView::build(&sample(), catalog()));
+        assert!(html.contains("href=\"/support?topic=data-correction&train=n700s\""), "{html}");
+        assert!(html.contains("Report a correction"));
+    }
     #[test]
     fn formats_durations() {
         assert_eq!(format_duration(45), "45 min");

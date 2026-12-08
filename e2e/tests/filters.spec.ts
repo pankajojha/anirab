@@ -1,11 +1,17 @@
 // /trains search, filters, and sort (Req 8.4, 8.5): every change updates
 // the query string, a reload restores the view from it, and "Clear all
 // filters" resets both the view and the URL.
-import { expect, test, waitForExplorer, type Page } from "./support/page-health";
+import type { Page } from "@playwright/test";
+import { expect, test, waitForExplorer } from "./support/page-health";
 
 const status = (page: Page) => page.locator('[role="status"][aria-live="polite"]');
 const cardTitles = (page: Page) => page.locator('section[aria-labelledby="results-heading"] h3 a');
 
+/** The filter panel starts collapsed below 768 px; open it before using a filter. */
+async function openFilters(page: Page) {
+  const panel = page.locator("details.filters");
+  if (!(await panel.evaluate((d: HTMLDetailsElement) => d.open))) await panel.locator("summary").click();
+}
 function query(page: Page): URLSearchParams {
   return new URL(page.url()).searchParams;
 }
@@ -13,6 +19,7 @@ function query(page: Page): URLSearchParams {
 test("filter and sort changes update the URL and survive a reload", async ({ page }) => {
   await page.goto("/trains");
   await waitForExplorer(page);
+  await openFilters(page);
   await expect(page).toHaveURL(/\/trains$/);
   const all = await cardTitles(page).count();
   expect(all).toBeGreaterThan(3);
@@ -36,6 +43,7 @@ test("filter and sort changes update the URL and survive a reload", async ({ pag
 
   await page.reload();
   await waitForExplorer(page);
+  await openFilters(page);
   expect(page.url()).toBe(url);
   await expect(page.locator("#filter-type-high_speed")).toBeChecked();
   await expect(page.locator("#filter-min-speed")).toHaveValue("300");
@@ -48,6 +56,7 @@ test("filter and sort changes update the URL and survive a reload", async ({ pag
 test("a shared URL opens the filtered view", async ({ page }) => {
   await page.goto("/trains?q=shinkansen&country=jp");
   await waitForExplorer(page);
+  await openFilters(page);
   await expect(page.locator("#train-search")).toHaveValue("shinkansen");
   await expect(page.locator("#filter-country-jp")).toBeChecked();
   const titles = await cardTitles(page).allTextContents();
@@ -57,6 +66,7 @@ test("a shared URL opens the filtered view", async ({ page }) => {
 test("search text updates the URL; no matches offers Clear all filters", async ({ page }) => {
   await page.goto("/trains");
   await waitForExplorer(page);
+  await openFilters(page);
   const all = await cardTitles(page).count();
 
   await page.locator("#filter-country-de").check();

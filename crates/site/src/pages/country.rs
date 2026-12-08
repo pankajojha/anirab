@@ -10,7 +10,7 @@
 use atlas_core::a2ui::{project_status_label, train_type_label};
 use atlas_core::catalog::{group_by_country, Catalog};
 use atlas_core::format::format_optional;
-use atlas_core::schema::IsoAlpha2;
+use atlas_core::schema::{IsoAlpha2, TrainType};
 use dioxus::prelude::*;
 
 use crate::components::{Badge, BadgeVariant, Card, CardContent, CardHeader};
@@ -29,8 +29,11 @@ pub struct CountryTrainView {
     pub id: String,
     pub name: String,
     pub href: String,
+    pub slug: String,
     pub operator: String,
     pub type_label: String,
+    pub kind: TrainType,
+    pub art: &'static str,
     /// "320 km/h (199 mph)" or "Not available".
     pub top_speed: String,
 }
@@ -71,8 +74,11 @@ impl CountryView {
                     id: t.id.clone(),
                     name: t.name.clone(),
                     href: train_path(&t.slug),
+                    slug: t.slug.clone(),
                     operator: format_optional(catalog.operator(&t.operator_id), |o| o.name.clone()),
                     type_label: train_type_label(t.r#type).to_owned(),
+                    kind: t.r#type,
+                    art: crate::art::train_art(t.r#type),
                     top_speed: format_optional(t.top_speed_kmh, |k| format_speed(*k)),
                 })
                 .collect(),
@@ -80,6 +86,38 @@ impl CountryView {
             route_ids,
         })
     }
+}
+
+/// Countries with at least this many trains list them in type groups.
+const GROUPING_MIN_TRAINS: usize = 8;
+
+/// Heading and members for a train type on a long country page.
+fn type_group(kind: TrainType) -> (u8, &'static str) {
+    match kind {
+        TrainType::HighSpeed | TrainType::Maglev | TrainType::Intercity => (0, "Premium and intercity"),
+        TrainType::Sleeper => (1, "Overnight express"),
+        TrainType::Regional | TrainType::Commuter => (2, "Suburban and regional"),
+        TrainType::Heritage => (3, "Heritage hill railways"),
+        TrainType::Luxury => (4, "Luxury tourist trains"),
+    }
+}
+
+/// Train cards grouped by type, in a fixed order. One unnamed group when the
+/// country has few trains.
+pub fn train_groups(trains: &[CountryTrainView]) -> Vec<(Option<&'static str>, Vec<CountryTrainView>)> {
+    if trains.len() < GROUPING_MIN_TRAINS {
+        return vec![(None, trains.to_vec())];
+    }
+    let mut groups: Vec<(u8, &'static str, Vec<CountryTrainView>)> = Vec::new();
+    for t in trains {
+        let (rank, name) = type_group(t.kind);
+        match groups.iter_mut().find(|g| g.0 == rank) {
+            Some(g) => g.2.push(t.clone()),
+            None => groups.push((rank, name, vec![t.clone()])),
+        }
+    }
+    groups.sort_by_key(|g| g.0);
+    groups.into_iter().map(|(_, name, ts)| (Some(name), ts)).collect()
 }
 
 /// Page entry: looks the country up in the embedded Catalog.
@@ -115,6 +153,13 @@ pub fn CountryDetail(view: CountryView) -> Element {
                     span { "Trains in {v.name}" }
                 }
                 p { class: "text-muted-foreground", "{summary}" }
+                if v.code == "IN" {
+                    nav { "aria-label": "India timetable", class: "mt-2 flex flex-col gap-2 rounded-lg border border-border bg-card p-4 sm:flex-row sm:flex-wrap sm:items-center",
+                        p { class: "font-medium", "Looking for a specific train? Browse the full Indian Railways timetable." }
+                        a { href: "/in", class: "inline-flex items-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", "India timetable" }
+                        a { href: "/in/types", class: "inline-flex items-center rounded-md border border-border px-4 py-2 text-sm font-medium hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", "All trains by category" }
+                    }
+                }
             }
 
             section { class: SECTION, "aria-labelledby": "country-map-heading",
@@ -127,9 +172,14 @@ pub fn CountryDetail(view: CountryView) -> Element {
                 if v.trains.is_empty() {
                     p { "No trains in service are listed for {v.name} yet." }
                 } else {
-                    ResponsiveGrid {
-                        for t in v.trains.iter() {
-                            CountryTrainCard { key: "{t.id}", train: t.clone() }
+                    for (name, group) in train_groups(&v.trains) {
+                        if let Some(name) = name {
+                            h3 { key: "{name}", class: "mb-2 mt-6 text-lg font-semibold", "data-train-group": "{name}", "{name}" }
+                        }
+                        ResponsiveGrid {
+                            for t in group.iter() {
+                                CountryTrainCard { key: "{t.id}", train: t.clone() }
+                            }
                         }
                     }
                     p { class: "mt-3 text-sm text-muted-foreground",
@@ -166,7 +216,8 @@ fn CountryTrainCard(train: CountryTrainView) -> Element {
     let t = train;
     rsx! {
         div { "data-train-card": "{t.id}",
-            Card { class: "h-full",
+            Card { class: "h-full overflow-hidden",
+                crate::art::TrainVisual { slug: t.slug.clone(), art: t.art, class: "-mt-6" }
                 CardHeader {
                     h3 { class: "text-lg font-semibold leading-tight",
                         a { href: "{t.href}", class: "underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring", "{t.name}" }

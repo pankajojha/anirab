@@ -2,11 +2,15 @@
 //!
 //! Output pages contain no inline `<script>` or `style` attributes, so they
 //! satisfy the CSP `script-src 'self' 'wasm-unsafe-eval'; style-src 'self'`.
-//! The only script is the external module `/assets/boot.js`.
+//! The scripts are the external classic `/assets/theme.js` (applies the
+//! saved theme before first paint), the external module `/assets/boot.js`, and
+//! on two pages one small deferred file: `/assets/support.js` (form prefill)
+//! and `/assets/docs.js` (copy buttons). Both pages work without them.
 
 use dioxus::prelude::*;
 
 use crate::catalog_data::catalog;
+use crate::layout::{Layout, Section};
 use crate::pages::{Page, PageProps};
 use crate::routes::SiteRoute;
 
@@ -22,20 +26,69 @@ pub fn render_body(route: &SiteRoute) -> String {
     dioxus::ssr::render(&vdom)
 }
 
+/// External theme script: a classic (non-module, non-deferred) script in
+/// `<head>` so the saved theme is applied before first paint.
+pub const THEME_SCRIPT: &str = "/assets/theme.js";
+
+/// Meta description shared by every page.
+pub const DESCRIPTION: &str = "i love train: passenger trains by country with speeds, features, classes, indicative prices, and trains in development.";
+
+/// Marker the Worker replaces with its page HTML in `shell.html`.
+pub const SHELL_CONTENT_MARKER: &str = "<!--PAGE-CONTENT-->";
+/// Title placeholder the Worker replaces in `shell.html`.
+pub const SHELL_TITLE_MARKER: &str = "{{TITLE}}";
+
 /// Renders a complete HTML document for one route.
 pub fn render_document(route: &SiteRoute) -> String {
     let title = escape_html(&route.title(catalog()));
-    let body = render_body(route);
-    let extra_head = extra_head(route);
+    document(&title, &render_body(route), &extra_head(route))
+}
+
+/// Page-specific external script, if the route has one.
+pub fn page_script(route: &SiteRoute) -> Option<&'static str> {
+    match route {
+        SiteRoute::Support => Some("/assets/support.js"),
+        SiteRoute::Docs => Some("/assets/docs.js"),
+        _ => None,
+    }
+}
+
+/// Renders `shell.html`: the full page layout with the title
+/// `{{TITLE}} · i love train` and `<main id="main">` holding exactly
+/// [`SHELL_CONTENT_MARKER`]. The Worker fetches this file from static assets
+/// and substitutes both markers to render dynamic (India timetable) pages.
+pub fn render_shell() -> String {
+    const PLACEHOLDER: &str = "SHELL-CONTENT-PLACEHOLDER";
+    let mut vdom = VirtualDom::new_with_props(ShellPage, ShellProps { placeholder: PLACEHOLDER.to_owned() });
+    vdom.rebuild_in_place();
+    let body = dioxus::ssr::render(&vdom).replace(PLACEHOLDER, SHELL_CONTENT_MARKER);
+    let title = format!("{SHELL_TITLE_MARKER} \u{b7} {}", crate::layout::SITE_NAME);
+    document(&title, &body, "<meta name=\"robots\" content=\"noindex\">\n")
+}
+
+#[derive(Props, Clone, PartialEq)]
+struct ShellProps {
+    placeholder: String,
+}
+
+#[component]
+fn ShellPage(props: ShellProps) -> Element {
+    rsx! {
+        Layout { current: Section::India, "{props.placeholder}" }
+    }
+}
+
+fn document(title: &str, body: &str, extra_head: &str) -> String {
     format!(
         "<!DOCTYPE html>\n\
-<html lang=\"en\">\n\
+<html lang=\"en\" class=\"no-js\" data-theme=\"purple\">\n\
 <head>\n\
 <meta charset=\"utf-8\">\n\
 <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
 <title>{title}</title>\n\
-<meta name=\"description\" content=\"Passenger trains by country: speeds, features, classes, indicative prices, and trains in development.\">\n\
+<meta name=\"description\" content=\"{DESCRIPTION}\">\n\
 <link rel=\"icon\" href=\"/assets/favicon.svg\" type=\"image/svg+xml\">\n\
+<script src=\"{THEME_SCRIPT}\"></script>\n\
 <link rel=\"stylesheet\" href=\"{STYLESHEET}\">\n\
 <script type=\"module\" src=\"{BOOT_SCRIPT}\"></script>\n\
 {extra_head}</head>\n\
@@ -46,11 +99,15 @@ pub fn render_document(route: &SiteRoute) -> String {
 
 /// Per-route `<head>` tags. The 404 page is served for any missing path, so
 /// search engines must not index it.
-fn extra_head(route: &SiteRoute) -> &'static str {
-    match route {
-        SiteRoute::NotFound => "<meta name=\"robots\" content=\"noindex\">\n",
-        _ => "",
+fn extra_head(route: &SiteRoute) -> String {
+    let mut head = String::new();
+    if matches!(route, SiteRoute::NotFound | SiteRoute::SupportSent | SiteRoute::SupportError) {
+        head.push_str("<meta name=\"robots\" content=\"noindex\">\n");
     }
+    if let Some(src) = page_script(route) {
+        head.push_str(&format!("<script src=\"{src}\" defer></script>\n"));
+    }
+    head
 }
 
 /// Contents of `/assets/boot.js`. `client` holds the hashed URL paths of the
@@ -107,9 +164,38 @@ mod tests {
             assert!(html.contains("<summary"), "{file}: mobile menu button");
             assert!(!html.contains("style="), "{file}: inline style attribute");
             assert!(!html.contains("<style"), "{file}: inline style element");
-            assert_eq!(html.matches("<script").count(), 1, "{file}: only boot.js");
+            let extra = usize::from(page_script(&route).is_some());
+            assert_eq!(html.matches("<script").count(), 2 + extra, "{file}: theme.js, boot.js and at most one page script");
+            if let Some(src) = page_script(&route) {
+                assert!(html.contains(&format!("<script src=\"{src}\" defer></script>")), "{file}: {src}");
+            }
+            assert!(html.contains("<script src=\"/assets/theme.js\"></script>"));
             assert!(html.contains("<script type=\"module\" src=\"/assets/boot.js\"></script>"));
+            let theme = html.find("/assets/theme.js").unwrap();
+            assert!(theme < html.find("/assets/tailwind.css").unwrap(), "{file}: theme.js before the stylesheet");
+            assert!(html.contains("aria-label=\"i love train, home\""), "{file}: logo name");
+            assert!(html.contains("data-theme-option"), "{file}: theme switcher");
+            assert!(!html.contains("World Train Atlas"), "{file}: old brand");
         }
+    }
+
+    #[test]
+    fn shell_has_exact_markers_and_full_layout() {
+        let html = render_shell();
+        assert!(html.contains("<title>{{TITLE}} \u{b7} i love train</title>"), "title marker");
+        assert!(html.contains("<meta name=\"robots\" content=\"noindex\">"));
+        assert_eq!(html.matches(SHELL_CONTENT_MARKER).count(), 1);
+        assert_eq!(html.matches(SHELL_TITLE_MARKER).count(), 1);
+        let open = html.find("<main id=\"main\"").expect("main");
+        let inner_start = open + html[open..].find('>').unwrap() + 1;
+        let inner_end = html.find("</main>").unwrap();
+        assert_eq!(&html[inner_start..inner_end], SHELL_CONTENT_MARKER, "main holds only the marker");
+        assert!(!html.contains("SHELL-CONTENT-PLACEHOLDER"));
+        for needle in ["/assets/theme.js", "/assets/boot.js", "/assets/tailwind.css", "<header", "<footer", "href=\"/in\"", "href=\"#main\""] {
+            assert!(html.contains(needle), "shell: {needle}");
+        }
+        assert!(!html.contains("style=") && !html.contains("<style"));
+        assert_eq!(html.matches("<script").count(), 2);
     }
 
     #[test]

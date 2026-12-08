@@ -11,7 +11,8 @@
 //! 3. Copy the WASM client from the `dx build` public dir (everything except
 //!    its generated `index.html`, which has an inline loader script, and
 //!    `.br` files), and write `assets/boot.js` pointing at its hashed files.
-//! 4. Write one HTML file per route.
+//! 4. Write one HTML file per route, plus `shell.html` (layout with `{{TITLE}}`
+//!    and `<!--PAGE-CONTENT-->` markers for the Worker's dynamic pages).
 //!
 //! `--litert` (optional LiteRT ranker, task 8.13) copies the output of
 //! `npm run litert` to `dist/assets/litert/`. Without it no LiteRT files
@@ -21,7 +22,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use site::catalog_data::catalog;
-use site::render::{boot_script, render_document};
+use site::render::{boot_script, render_document, render_shell};
 use site::routes::all_routes;
 
 struct Args {
@@ -141,6 +142,8 @@ fn run() -> Result<(), String> {
         }
         fs::write(&path, render_document(route)).map_err(|e| format!("write {}: {e}", path.display()))?;
     }
+    // Template for Worker-rendered pages (India timetable): see render_shell.
+    fs::write(args.out.join("shell.html"), render_shell()).map_err(|e| format!("write shell.html: {e}"))?;
     println!("rendered {} pages to {}", routes.len(), args.out.display());
     Ok(())
 }

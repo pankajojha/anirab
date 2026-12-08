@@ -13,7 +13,7 @@ name = "site"
 default_platform = "web"
 
 [web.app]
-title = "World Train Atlas"
+title = "i love train"
 
 [web.watcher]
 reload_html = true

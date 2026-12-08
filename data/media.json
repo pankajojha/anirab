@@ -1,0 +1,469 @@
+{
+  "rajdhani-express": {
+    "photos": [
+      {
+        "file": "img/photos/rajdhani-express-1.jpg",
+        "thumb": "img/photos/rajdhani-express-1-thumb.jpg",
+        "alt": "Dibrugarh Rajdhani Express waiting at New Delhi station",
+        "title": "Dibrugarh Rajdhani Express in New Delhi",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Dibrugarh_Rajdhani_Express_in_New_Delhi.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/rajdhani-express-2.jpg",
+        "thumb": "img/photos/rajdhani-express-2-thumb.jpg",
+        "alt": "Bangalore Rajdhani Express at Guntakal Junction",
+        "title": "Bangalore Rajdhani Express at Guntakal Junction",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bangalore_Rajdhani_Express_at_Guntakal_Junction.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/rajdhani-express-3.jpg",
+        "thumb": "img/photos/rajdhani-express-3-thumb.jpg",
+        "alt": "First AC coach interior of the 12309 Rajdhani Express",
+        "title": "12309 Rajdhani Express - AC 1st Class - H1",
+        "author": "Superfast1111",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:12309_Rajdhani_Express_-_AC_1st_Class_-_H1.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": [
+      {
+        "kind": "link",
+        "url": "https://commons.wikimedia.org/wiki/File:Rajdhani_Express_arriving_in_Prayagraj_Junction_station.webm",
+        "title": "Rajdhani Express arriving in Prayagraj Junction station",
+        "author": "Psubhashish",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rajdhani_Express_arriving_in_Prayagraj_Junction_station.webm"
+      }
+    ]
+  },
+  "shatabdi-express": {
+    "photos": [
+      {
+        "file": "img/photos/shatabdi-express-1.jpg",
+        "thumb": "img/photos/shatabdi-express-1-thumb.jpg",
+        "alt": "Bhopal Shatabdi Express at New Delhi station",
+        "title": "Bhopal Shatabdi Express, New Delhi, 2008 (4)",
+        "author": "Bahnfrend",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Bhopal_Shatabdi_Express,_New_Delhi,_2008_(4).JPG",
+        "width": 1024,
+        "height": 680
+      },
+      {
+        "file": "img/photos/shatabdi-express-2.jpg",
+        "thumb": "img/photos/shatabdi-express-2-thumb.jpg",
+        "alt": "Chennai Central–Mysuru Shatabdi Express at Mysuru station",
+        "title": "Chennai Central – Mysuru Shatabdi Express at Mysore railway station",
+        "author": "Vijethnbharadwaj",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Chennai_Central_%E2%80%93_Mysuru_Shatabdi_Express_at_Mysore_railway_station.jpg",
+        "width": 1024,
+        "height": 576
+      }
+    ],
+    "videos": []
+  },
+  "duronto-express": {
+    "photos": [
+      {
+        "file": "img/photos/duronto-express-1.jpg",
+        "thumb": "img/photos/duronto-express-1-thumb.jpg",
+        "alt": "Howrah–New Delhi Duronto Express at Mughalsarai Junction",
+        "title": "Howrah-New Delhi Duronto Express on Platform 6 of Mughalsarai Junction",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Howrah-New_Delhi_Duronto_Express_on_Platform_6_of_Mughalsarai_Junction.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/duronto-express-2.jpg",
+        "thumb": "img/photos/duronto-express-2-thumb.jpg",
+        "alt": "Nagpur Duronto Express at Mumbai CST",
+        "title": "12290 Nagpur Duronto Express at Mumbai CST station",
+        "author": "Superfast1111",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:12290_Nagpur_Duronto_Express_at_Mumbai_CST_station.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": []
+  },
+  "garib-rath": {
+    "photos": [
+      {
+        "file": "img/photos/garib-rath-1.jpg",
+        "thumb": "img/photos/garib-rath-1-thumb.jpg",
+        "alt": "Amritsar–Saharsa Garib Rath Express at a platform",
+        "title": "Amritsar-Saharsa Garib Rath Express",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Amritsar-Saharsa_Garib_Rath_Express.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/garib-rath-2.jpg",
+        "thumb": "img/photos/garib-rath-2-thumb.jpg",
+        "alt": "AC 3-tier coach interior of the Garib Rath Express",
+        "title": "AC 3 tier coach of Amritsar-Saharsa Garib Rath Express",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:AC_3_tier_coach_of_Amritsar-Saharsa_Garib_Rath_Express.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": []
+  },
+  "jan-shatabdi": {
+    "photos": [
+      {
+        "file": "img/photos/jan-shatabdi-1.jpg",
+        "thumb": "img/photos/jan-shatabdi-1-thumb.jpg",
+        "alt": "Dadar–Madgaon Jan Shatabdi Express at Madgaon station",
+        "title": "12052 Dadar Madgaon Jan Shatabdi Express at Madgaon Station",
+        "author": "Superfast1111",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:12052_Dadar_Madgaon_Jan_Shatabdi_Express_at_Madgaon_Station.jpg",
+        "width": 1024,
+        "height": 583
+      },
+      {
+        "file": "img/photos/jan-shatabdi-2.jpg",
+        "thumb": "img/photos/jan-shatabdi-2-thumb.jpg",
+        "alt": "AC chair car interior of the Jan Shatabdi Express",
+        "title": "12052 Dadar Madgaon Jan Shatabdi Express - AC Chair Car",
+        "author": "Superfast1111",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:12052_Dadar_Madgaon_Jan_Shatabdi_Express_-_AC_Chair_Car.jpg",
+        "width": 1024,
+        "height": 583
+      }
+    ],
+    "videos": []
+  },
+  "humsafar-express": {
+    "photos": [
+      {
+        "file": "img/photos/humsafar-express-1.jpg",
+        "thumb": "img/photos/humsafar-express-1-thumb.jpg",
+        "alt": "Humsafar Express at Nagpur station",
+        "title": "Humsafar Express at Nagpur",
+        "author": "Suresh Khole",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Humsafar_Express_at_Nagpur.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/humsafar-express-2.jpg",
+        "thumb": "img/photos/humsafar-express-2-thumb.jpg",
+        "alt": "Humsafar Express passing Tundla",
+        "title": "Humsafar Express At tundla",
+        "author": "Sid Sharma5911",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Humsafar_Express_At_tundla.jpg",
+        "width": 1024,
+        "height": 499
+      }
+    ],
+    "videos": []
+  },
+  "tejas-express": {
+    "photos": [
+      {
+        "file": "img/photos/tejas-express-2.jpg",
+        "thumb": "img/photos/tejas-express-2-thumb.jpg",
+        "alt": "New Delhi–Lucknow Tejas Express in New Delhi",
+        "title": "New Delhi-Lucknow Tejas Express in New Delhi",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:New_Delhi-Lucknow_Tejas_Express_in_New_Delhi.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": []
+  },
+  "sampark-kranti-express": {
+    "photos": [
+      {
+        "file": "img/photos/sampark-kranti-express-1.jpg",
+        "thumb": "img/photos/sampark-kranti-express-1-thumb.jpg",
+        "alt": "Uttar Sampark Kranti Express hauled by a WAP-7 electric locomotive",
+        "title": "12445 Uttar Sampark Kranti Express with Howrah based WAP 7",
+        "author": "Superfast1111",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:12445_Uttar_Sampark_Kranti_Express_with_Howrah_based_WAP_7.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/sampark-kranti-express-2.jpg",
+        "thumb": "img/photos/sampark-kranti-express-2-thumb.jpg",
+        "alt": "Karnataka Sampark Kranti Express",
+        "title": "Karnataka Sampark Kranti Express 1",
+        "author": "Superfast1111",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Karnataka_Sampark_Kranti_Express_1.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": []
+  },
+  "namo-bharat": {
+    "photos": [
+      {
+        "file": "img/photos/namo-bharat-1.jpg",
+        "thumb": "img/photos/namo-bharat-1-thumb.jpg",
+        "alt": "Namo Bharat train at Guldhar station",
+        "title": "Namo Bharat Train at Guldhar Station",
+        "author": "Anshumalii",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Namo_Bharat_Train_at_Guldhar_Station.jpg",
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "file": "img/photos/namo-bharat-2.jpg",
+        "thumb": "img/photos/namo-bharat-2-thumb.jpg",
+        "alt": "Namo Bharat (RRTS) train",
+        "title": "RRTS train",
+        "author": "Ravi Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:RRTS_train.jpg",
+        "width": 1024,
+        "height": 770
+      }
+    ],
+    "videos": []
+  },
+  "darjeeling-himalayan-railway": {
+    "photos": [
+      {
+        "file": "img/photos/darjeeling-himalayan-railway-1.jpg",
+        "thumb": "img/photos/darjeeling-himalayan-railway-1-thumb.jpg",
+        "alt": "Darjeeling Himalayan Railway toy train in the hills",
+        "title": "Darjeeling Himalayan Railway,toy train (1)",
+        "author": "Syed Sajidul Islam",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Darjeeling_Himalayan_Railway,toy_train_(1).jpg",
+        "width": 1024,
+        "height": 622
+      },
+      {
+        "file": "img/photos/darjeeling-himalayan-railway-2.jpg",
+        "thumb": "img/photos/darjeeling-himalayan-railway-2-thumb.jpg",
+        "alt": "Darjeeling railway station with the toy train",
+        "title": "Darjeeling railway station 02",
+        "author": "Bernard Gagnon",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Darjeeling_railway_station_02.jpg",
+        "width": 1024,
+        "height": 682
+      }
+    ],
+    "videos": [
+      {
+        "kind": "link",
+        "url": "https://commons.wikimedia.org/wiki/File:Darjeeling_toy_train.webm",
+        "title": "Darjeeling toy train",
+        "author": "Gannu03",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Darjeeling_toy_train.webm"
+      }
+    ]
+  },
+  "kalka-shimla-railway": {
+    "photos": [
+      {
+        "file": "img/photos/kalka-shimla-railway-1.jpg",
+        "thumb": "img/photos/kalka-shimla-railway-1-thumb.jpg",
+        "alt": "Kalka-Shimla Railway train on a hillside",
+        "title": "Kalka-Shimla Railway (1)",
+        "author": "Anup Sadi",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kalka-Shimla_Railway_(1).jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/kalka-shimla-railway-2.jpg",
+        "thumb": "img/photos/kalka-shimla-railway-2-thumb.jpg",
+        "alt": "Train at Summer Hill station on the Kalka–Shimla Railway",
+        "title": "Train at Summer Hill railway station on the Kalka–Shimla Railway,1",
+        "author": "Rajani Gairshail",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Train_at_Summer_Hill_railway_station_on_the_Kalka%E2%80%93Shimla_Railway,1.jpg",
+        "width": 1024,
+        "height": 576
+      }
+    ],
+    "videos": [
+      {
+        "kind": "link",
+        "url": "https://commons.wikimedia.org/wiki/File:Kalka-Shimla_train.webm",
+        "title": "Kalka-Shimla train",
+        "author": "Mbatman99",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Kalka-Shimla_train.webm"
+      }
+    ]
+  },
+  "nilgiri-mountain-railway": {
+    "photos": [
+      {
+        "file": "img/photos/nilgiri-mountain-railway-1.jpg",
+        "thumb": "img/photos/nilgiri-mountain-railway-1-thumb.jpg",
+        "alt": "Nilgiri Mountain Railway train on a bridge",
+        "title": "Nilgiri Mountain Railway on Bridge, May 2010",
+        "author": "Stephan Niewolik",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Nilgiri_Mountain_Railway_on_Bridge,_May_2010.JPG",
+        "width": 1024,
+        "height": 683
+      },
+      {
+        "file": "img/photos/nilgiri-mountain-railway-2.jpg",
+        "thumb": "img/photos/nilgiri-mountain-railway-2-thumb.jpg",
+        "alt": "The Nilgiri Mountain Railway train in the hills",
+        "title": "The Nilgiri Mountain Railway",
+        "author": "Prakhar",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:The_Nilgiri_Mountain_Railway.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": []
+  },
+  "matheran-hill-railway": {
+    "photos": [
+      {
+        "file": "img/photos/matheran-hill-railway-1.jpg",
+        "thumb": "img/photos/matheran-hill-railway-1-thumb.jpg",
+        "alt": "Steam-era engine of the Matheran Hill Railway",
+        "title": "Matheran Railway Engine",
+        "author": "Le Priyavrat",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Matheran_Railway_Engine.jpg",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "file": "img/photos/matheran-hill-railway-2.jpg",
+        "thumb": "img/photos/matheran-hill-railway-2-thumb.jpg",
+        "alt": "Old locomotive of the Matheran Hill Railway",
+        "title": "Old Matheran Railway Engine",
+        "author": "Le Priyavrat",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Old_Matheran_Railway_Engine.jpg",
+        "width": 1024,
+        "height": 768
+      }
+    ],
+    "videos": []
+  },
+  "palace-on-wheels": {
+    "photos": [
+      {
+        "file": "img/photos/palace-on-wheels-1.jpg",
+        "thumb": "img/photos/palace-on-wheels-1-thumb.jpg",
+        "alt": "Palace on Wheels luxury train at Jaipur",
+        "title": "Palace on Wheels luxury train at Jaipur India",
+        "author": "Photos Worldwide",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Palace_on_Wheels_luxury_train_at_Jaipur_India.jpg",
+        "width": 1024,
+        "height": 576
+      },
+      {
+        "file": "img/photos/palace-on-wheels-2.jpg",
+        "thumb": "img/photos/palace-on-wheels-2-thumb.jpg",
+        "alt": "Deluxe cabin of the Palace on Wheels",
+        "title": "Deluxe 'Ruby' room of Palace on wheels luxury train-India",
+        "author": "Photos Worldwide",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Deluxe_%27Ruby%27_room_of_Palace_on_wheels_luxury_train-India.jpg",
+        "width": 1024,
+        "height": 576
+      }
+    ],
+    "videos": []
+  },
+  "maharajas-express": {
+    "photos": [
+      {
+        "file": "img/photos/maharajas-express-1.jpg",
+        "thumb": "img/photos/maharajas-express-1-thumb.jpg",
+        "alt": "Maharajas' Express luxury train",
+        "title": "Maharajas' Express",
+        "author": "Aswin Krishna Poyil",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Maharajas%27_Express.jpg",
+        "width": 1024,
+        "height": 682
+      }
+    ],
+    "videos": []
+  },
+  "vande-bharat": {
+    "photos": [],
+    "videos": [
+      {
+        "kind": "link",
+        "url": "https://commons.wikimedia.org/wiki/File:Visakhapatnam_Bhubaneswar_Vande_Bharat_Express_aerial_video.webm",
+        "title": "Visakhapatnam Bhubaneswar Vande Bharat Express aerial video",
+        "author": "Saiphani02",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Visakhapatnam_Bhubaneswar_Vande_Bharat_Express_aerial_video.webm"
+      }
+    ]
+  }
+}

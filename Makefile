@@ -21,6 +21,7 @@ test:
 	cargo test -p site --features ssr
 	cd infra && npm test
 	cd a2ui-renderer && npm test
+	cd edge && npm test
 
 build: build-site build-lambdas
 
@@ -49,9 +50,17 @@ build-site-litert:
 build-lambdas:
 	cargo lambda build --release --arm64 -p mcp -p refresh
 
-# Preflight, test, build the site, then cdk deploy (Lambdas are compiled by
-# cargo-lambda inside cdk deploy). See scripts/deploy.sh.
-deploy:
+# Production: Cloudflare (Workers Static Assets + KV + D1 + Cron, free plan).
+# Builds the site, compiles crates/edge to Wasm, and runs `cf deploy` in
+# edge/. Needs a signed-in `cf` (cf auth whoami). See docs/architecture/cloudflare-architecture.html.
+deploy: build-site
+	cd edge && npm ci --no-fund --no-audit && npm test && npm run deploy < /dev/null
+	BASE_URL=$(BASE_URL) ./e2e/smoke.sh
+
+# Original AWS design (CloudFront + Lambda via CDK); not the live deployment.
+# Preflight, test, build the site, then cdk deploy. See scripts/deploy.sh.
+.PHONY: deploy-aws
+deploy-aws:
 	ALERT_EMAIL=$(ALERT_EMAIL) ./scripts/deploy.sh
 
 # Post-deploy checks; env overrides: WWW_URL, MCP_URL, SKIP_*_CHECKS (e2e/smoke.sh).

@@ -4,10 +4,11 @@
   "description": "Tailwind build and vendored static assets for crates/site",
   "type": "module",
   "scripts": {
-    "css": "tailwindcss -i ./tailwind.css -o ./assets/tailwind.css --minify",
+    "css": "node ./scripts/check-contrast.mjs > /dev/null && tailwindcss -i ./tailwind.css -o ./assets/tailwind.css --minify",
     "map": "esbuild ./js/map.src.js --bundle --format=esm --minify --target=es2020 --outfile=./assets/js/map.js",
     "vendor": "node ./scripts/vendor-assets.mjs",
-    "litert": "node ./scripts/build-litert.mjs"
+    "litert": "node ./scripts/build-litert.mjs",
+    "contrast": "node ./scripts/check-contrast.mjs"
   },
   "devDependencies": {
     "@litertjs/core": "2.6.0",

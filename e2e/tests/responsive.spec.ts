@@ -2,12 +2,15 @@
 //
 // Each page type is opened at 320, 768, 1280 and 2560 px wide and must not
 // scroll horizontally once the WASM islands have mounted. Below 768 px card
-// grids are a single column and the navigation sits behind a "Menu" button;
-// from 768 px the full navigation is shown and the button is hidden.
+// grids are a single column. The navigation sits behind a "Menu" button below
+// 1200 px (the header also holds the theme switcher) and is shown in full from
+// 1200 px.
 import { expect, test, type Page } from "@playwright/test";
 
 const WIDTHS = [320, 768, 1280, 2560] as const;
 const HEIGHT = 900;
+/** Tailwind `lg`: the full navigation replaces the Menu button. */
+const NAV_BREAKPOINT = 1200;
 
 const PAGES = [
   "/",
@@ -54,7 +57,7 @@ for (const width of WIDTHS) {
       await open(page, "/");
       const menu = page.locator("header summary", { hasText: "Menu" });
       const desktopNav = page.locator('header nav[aria-label="Main"]').first();
-      if (width < 768) {
+      if (width < NAV_BREAKPOINT) {
         await expect(menu).toBeVisible();
         await expect(desktopNav).toBeHidden();
         const mobileNav = page.locator('header details[data-nav-menu] nav[aria-label="Main"]');
@@ -63,10 +66,13 @@ for (const width of WIDTHS) {
         await expect(mobileNav).toBeVisible();
         await expect(mobileNav.getByRole("link", { name: "Trains" })).toBeVisible();
         await expect(mobileNav.getByRole("link", { name: "Deals" })).toBeVisible();
+        await expect(mobileNav.getByRole("link", { name: "India timetable" })).toBeVisible();
+        await expect(page.getByRole("radio", { name: "Midnight" })).toBeVisible();
       } else {
         await expect(menu).toBeHidden();
         await expect(desktopNav).toBeVisible();
         await expect(desktopNav.getByRole("link", { name: "In development" })).toBeVisible();
+        await expect(desktopNav.getByRole("link", { name: "India timetable" })).toBeVisible();
       }
     });
 
